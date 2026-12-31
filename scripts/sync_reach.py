@@ -1060,8 +1060,14 @@ def build_alerts(
 
 CLIP_FARM_URL = "https://contentrewards.com/clip-farm"
 DISCOVER_BASE_URL = "https://contentrewards.com/c/discover"
-# Default Discover feed + targeted queries matching user's exact niches
-DISCOVER_QUERIES = ["", "podcast", "gaming", "gta", "watermark", "logo", "ishowspeed", "repost"]
+DISCOVER_NEWEST_URL = "https://contentrewards.com/c/discover?section=new&sort=newest"
+# Always poll ?section=new&sort=newest FIRST so every newly launched campaign is caught immediately!
+DISCOVER_FEED_URLS = [
+    DISCOVER_NEWEST_URL,
+    DISCOVER_BASE_URL,
+]
+# Targeted niche queries matching user's exact niches
+DISCOVER_QUERIES = ["podcast", "gaming", "gta", "watermark", "logo", "ishowspeed", "repost"]
 
 
 def _clean_cr_money_text(text: str) -> str:
@@ -1336,10 +1342,10 @@ def fetch_clip_farm_campaigns() -> list[dict[str, Any]]:
 
 
 def fetch_discover_campaigns() -> list[dict[str, Any]]:
-    """Fetch public live campaigns from contentrewards.com/c/discover + niche queries."""
+    """Fetch public live campaigns from ?section=new&sort=newest FIRST, then Discover + niche queries."""
     dedup: dict[str, dict[str, Any]] = {}
-    for q in DISCOVER_QUERIES:
-        url = f"{DISCOVER_BASE_URL}?q={urllib.parse.quote_plus(q)}" if q else DISCOVER_BASE_URL
+    urls = list(DISCOVER_FEED_URLS) + [f"{DISCOVER_BASE_URL}?q={urllib.parse.quote_plus(q)}" for q in DISCOVER_QUERIES if q]
+    for url in urls:
         try:
             req = urllib.request.Request(
                 url,
@@ -1355,7 +1361,7 @@ def fetch_discover_campaigns() -> list[dict[str, Any]]:
                 if item:
                     dedup[cid] = item
         except Exception as exc:
-            print(f"  [DISCOVER q={q!r}] WARN: {exc}", file=sys.stderr)
+            print(f"  [DISCOVER {url}] WARN: {exc}", file=sys.stderr)
             continue
     return list(dedup.values())
 

@@ -231,9 +231,10 @@
       <div class="section-head">
         <div>
           <h2>🆕 Latest Launches — क्या नया आया? (IST Timeline)</h2>
-          <p class="muted">पिछले <strong>3 घंटे, 7 घंटे, 10 घंटे, 24 घंटे, आज (Today), कल (Yesterday)</strong> या किसी भी खास तारीख को launch हुए नए campaigns — exact IST समय के साथ।</p>
+          <p class="muted"><strong>Content Rewards Newest Feed</strong> (<code>?section=new&amp;sort=newest</code>) + <strong>Clip Farm</strong> + <strong>Reach</strong> — हर 15 मिनट में auto-sync।</p>
         </div>
-        <div class="btn-row-tight">
+        <div class="btn-row-tight" style="flex-wrap:wrap">
+          <a class="btn btn-sm btn-ghost" href="https://contentrewards.com/c/discover?section=new&amp;sort=newest" target="_blank" rel="noopener">🔗 CR Newest Feed ↗</a>
           <input type="date" id="launchTabDate" aria-label="Pick date in timeline" />
           <select id="launchTabCat">
             <option value="all">सभी Niches</option>
@@ -249,6 +250,16 @@
             <option value="entertainment">🎬 Movies / Lifestyle</option>
           </select>
         </div>
+      </div>
+      <div class="time-filter-bar" id="launchTabWindowBar" role="group" aria-label="Latest launches window">
+        <span class="time-bar-label">⚡ Quick Window (IST):</span>
+        <button class="time-chip lt-chip active" data-lt="all">सभी Groups</button>
+        <button class="time-chip lt-chip" data-lt="3h">⚡ Last 3 Hours</button>
+        <button class="time-chip lt-chip" data-lt="7h">🔥 Last 7 Hours</button>
+        <button class="time-chip lt-chip" data-lt="10h">⏱️ Last 10 Hours</button>
+        <button class="time-chip lt-chip" data-lt="24h">📅 Last 24 Hours</button>
+        <button class="time-chip lt-chip" data-lt="today">🌞 आज (Today)</button>
+        <button class="time-chip lt-chip" data-lt="yesterday">🌙 कल (Yesterday)</button>
       </div>
       <div id="launchesSummaryStrip" class="kpi-grid" style="margin-bottom:16px"></div>
       <div id="launchesTimeline" class="timeline-groups"></div>

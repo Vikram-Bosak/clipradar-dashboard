@@ -43,6 +43,7 @@
     alerts: [],
     activeCategory: "all",
     activeTimeWindow: "all",
+    launchTabWindow: "all",
     exactDate: "",
     activeView: "campaigns",
     lang: loadStore(STORE_KEYS.lang, "hi"),
@@ -446,9 +447,20 @@
     `;
 
     let groups;
+    const ltLabels = {
+      "3h": "⚡ पिछले 3 घंटे (Last 3 Hours)",
+      "7h": "🔥 पिछले 7 घंटे (Last 7 Hours)",
+      "10h": "⏱️ पिछले 10 घंटे (Last 10 Hours)",
+      "24h": "📅 पिछले 24 घंटे (Last 24 Hours)",
+      today: "🌞 आज Launch हुए (Today IST)",
+      yesterday: "🌙 कल Launch हुए (Yesterday IST)",
+    };
     if (pickDate) {
       const dayList = live.filter((c) => matchesTimeWindow(c, "all", pickDate));
       groups = [{ title: `📆 ${pickDate} को Launch हुए Campaigns (${dayList.length})`, items: dayList }];
+    } else if (state.launchTabWindow && state.launchTabWindow !== "all") {
+      const filtered = exactPool.filter((c) => matchesTimeWindow(c, state.launchTabWindow, ""));
+      groups = [{ title: `${ltLabels[state.launchTabWindow] || state.launchTabWindow} · ${filtered.length}`, items: filtered }];
     } else {
       const shownIds = new Set();
       const takeUnique = (arr) => arr.filter((x) => {
@@ -1404,7 +1416,23 @@
       renderCampaigns();
     });
 
-    $("launchTabDate")?.addEventListener("change", renderLaunchesTimeline);
+    document.querySelectorAll(".lt-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.launchTabWindow = btn.dataset.lt;
+        if ($("launchTabDate")) $("launchTabDate").value = "";
+        document.querySelectorAll(".lt-chip").forEach((b) => b.classList.toggle("active", b === btn));
+        renderLaunchesTimeline();
+      });
+    });
+    $("launchTabDate")?.addEventListener("change", () => {
+      if ($("launchTabDate").value) {
+        state.launchTabWindow = "all";
+        document.querySelectorAll(".lt-chip").forEach((b) => b.classList.remove("active"));
+      } else {
+        document.querySelector('.lt-chip[data-lt="all"]')?.classList.add("active");
+      }
+      renderLaunchesTimeline();
+    });
     $("launchTabCat")?.addEventListener("change", renderLaunchesTimeline);
 
     // Filters

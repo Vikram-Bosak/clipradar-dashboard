@@ -1,6 +1,50 @@
 {
-  "updatedAt": "2026-12-31T13:11:24Z",
+  "updatedAt": "2026-12-31T13:57:59Z",
   "alerts": [
+    {
+      "id": "burn:cr:f0ae8d65-caff-47e3-ac24-c5264a0c8880:2026-12-31T13:57:59Z",
+      "type": "budget_burn",
+      "severity": "info",
+      "campaignId": "cr:f0ae8d65-caff-47e3-ac24-c5264a0c8880",
+      "category": "sports",
+      "title": "📉 बजट कम हुआ: Clash x HOH \"Guess The Secret Lebron Teammate\"",
+      "message": "पिछले sync से $270 खर्च हुआ · अब $851 बचा है (65.97% used)।",
+      "url": "https://contentrewards.com/c/campaigns/f0ae8d65-caff-47e3-ac24-c5264a0c8880",
+      "timestamp": "2026-12-31T13:57:59Z"
+    },
+    {
+      "id": "burn:cr:f354afb5-bc73-4090-b723-35f65dbba276:2026-12-31T13:57:59Z",
+      "type": "budget_burn",
+      "severity": "info",
+      "campaignId": "cr:f354afb5-bc73-4090-b723-35f65dbba276",
+      "category": "entertainment",
+      "title": "📉 बजट कम हुआ: Topps x Clipfarm",
+      "message": "पिछले sync से $72 खर्च हुआ · अब $4,770 बचा है (94.57% used)।",
+      "url": "https://contentrewards.com/c/campaigns/f354afb5-bc73-4090-b723-35f65dbba276",
+      "timestamp": "2026-12-31T13:57:59Z"
+    },
+    {
+      "id": "new:cr:d2443ce7-3895-488c-9e40-2cbe93ae934e:2026-12-31T13:57:59Z",
+      "type": "new_campaign",
+      "severity": "high",
+      "campaignId": "cr:d2443ce7-3895-488c-9e40-2cbe93ae934e",
+      "category": "entertainment",
+      "title": "🚀 नया Campaign (ENTERTAINMENT): [VIRAL] XSHOT V4 Clipping",
+      "message": "कुल बजट $5,000 · $1 per 1K views · Instagram, TikTok, YouTube",
+      "url": "https://contentrewards.com/c/campaigns/d2443ce7-3895-488c-9e40-2cbe93ae934e",
+      "timestamp": "2026-12-31T13:57:59Z"
+    },
+    {
+      "id": "burn:cr:1db63081-715e-4e04-9b11-fbc1d4e8e700:2026-12-31T13:57:59Z",
+      "type": "budget_burn",
+      "severity": "info",
+      "campaignId": "cr:1db63081-715e-4e04-9b11-fbc1d4e8e700",
+      "category": "business",
+      "title": "📉 बजट कम हुआ: ForgeGUI [UNLIMITED]",
+      "message": "पिछले sync से $56 खर्च हुआ · अब $5,055 बचा है (98.32% used)।",
+      "url": "https://contentrewards.com/c/campaigns/1db63081-715e-4e04-9b11-fbc1d4e8e700",
+      "timestamp": "2026-12-31T13:57:59Z"
+    },
     {
       "id": "burn:reach:GirliesCup:2026-12-31T13:11:24Z",
       "type": "budget_burn",
