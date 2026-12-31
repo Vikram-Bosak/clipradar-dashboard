@@ -1,6 +1,237 @@
 {
-  "updatedAt": "2026-12-31T17:35:53Z",
+  "updatedAt": "2026-12-31T22:50:37Z",
   "alerts": [
+    {
+      "id": "burn:reach:TapCaps:2026-12-31T22:50:37Z",
+      "type": "budget_burn",
+      "severity": "info",
+      "campaignId": "reach:TapCaps",
+      "category": "logo",
+      "title": "📉 बजट कम हुआ: $10,000 TapCaps Clipping Campaign",
+      "message": "पिछले sync से $357 खर्च हुआ · अब $176 बचा है (98.2% used)।",
+      "url": "https://reachclipping.com/TapCaps",
+      "timestamp": "2026-12-31T22:50:37Z"
+    },
+    {
+      "id": "burn:cr:32ed6e76-8908-4c67-a3b4-bf4b1983ed4a:2026-12-31T22:50:37Z",
+      "type": "budget_burn",
+      "severity": "info",
+      "campaignId": "cr:32ed6e76-8908-4c67-a3b4-bf4b1983ed4a",
+      "category": "logo",
+      "title": "📉 बजट कम हुआ: Kitsch x Friends of Normie",
+      "message": "पिछले sync से $231 खर्च हुआ · अब $6,732 बचा है (32.68% used)।",
+      "url": "https://contentrewards.com/c/campaigns/32ed6e76-8908-4c67-a3b4-bf4b1983ed4a",
+      "timestamp": "2026-12-31T22:50:37Z"
+    },
+    {
+      "id": "burn:cr:222867c0-d182-4a4a-bfc9-9d30c13b3079:2026-12-31T22:50:37Z",
+      "type": "budget_burn",
+      "severity": "info",
+      "campaignId": "cr:222867c0-d182-4a4a-bfc9-9d30c13b3079",
+      "category": "youtuber",
+      "title": "📉 बजट कम हुआ: Bad Taste Clipping",
+      "message": "पिछले sync से $96 खर्च हुआ · अब $756 बचा है (87.4% used)।",
+      "url": "https://contentrewards.com/c/campaigns/222867c0-d182-4a4a-bfc9-9d30c13b3079",
+      "timestamp": "2026-12-31T22:50:37Z"
+    },
+    {
+      "id": "burn:cr:20d56579-a0c2-46dd-96d3-3f68df810602:2026-12-31T22:50:37Z",
+      "type": "budget_burn",
+      "severity": "info",
+      "campaignId": "cr:20d56579-a0c2-46dd-96d3-3f68df810602",
+      "category": "logo",
+      "title": "📉 बजट कम हुआ: Modo Rips Clipping",
+      "message": "पिछले sync से $61 खर्च हुआ · अब $115,458 बचा है (3.78% used)।",
+      "url": "https://contentrewards.com/c/campaigns/20d56579-a0c2-46dd-96d3-3f68df810602",
+      "timestamp": "2026-12-31T22:50:37Z"
+    },
+    {
+      "id": "burn:cr:cfdca3fe-26df-4679-bae7-7ed4542a2703:2026-12-31T22:50:37Z",
+      "type": "budget_burn",
+      "severity": "info",
+      "campaignId": "cr:cfdca3fe-26df-4679-bae7-7ed4542a2703",
+      "category": "podcast",
+      "title": "📉 बजट कम हुआ: Gurudev Podcast Clipping",
+      "message": "पिछले sync से $80 खर्च हुआ · अब $4,970 बचा है (48.22% used)।",
+      "url": "https://contentrewards.com/c/campaigns/cfdca3fe-26df-4679-bae7-7ed4542a2703",
+      "timestamp": "2026-12-31T22:50:37Z"
+    },
+    {
+      "id": "burn:cr:f354afb5-bc73-4090-b723-35f65dbba276:2026-12-31T22:50:37Z",
+      "type": "budget_burn",
+      "severity": "info",
+      "campaignId": "cr:f354afb5-bc73-4090-b723-35f65dbba276",
+      "category": "entertainment",
+      "title": "📉 बजट कम हुआ: Topps x Clipfarm",
+      "message": "पिछले sync से $84 खर्च हुआ · अब $4,650 बचा है (94.71% used)।",
+      "url": "https://contentrewards.com/c/campaigns/f354afb5-bc73-4090-b723-35f65dbba276",
+      "timestamp": "2026-12-31T22:50:37Z"
+    },
+    {
+      "id": "burn:cr:188c3e39-7850-4896-94df-e7a5be0cfec3:2026-12-31T22:50:37Z",
+      "type": "budget_burn",
+      "severity": "info",
+      "campaignId": "cr:188c3e39-7850-4896-94df-e7a5be0cfec3",
+      "category": "logo",
+      "title": "📉 बजट कम हुआ: Boxabl Official Clipping",
+      "message": "पिछले sync से $108 खर्च हुआ · अब $75,160 बचा है (31.71% used)।",
+      "url": "https://contentrewards.com/c/campaigns/188c3e39-7850-4896-94df-e7a5be0cfec3",
+      "timestamp": "2026-12-31T22:50:37Z"
+    },
+    {
+      "id": "burn:cr:6cde2caf-af73-43a9-8821-c6ee0621d4e7:2026-12-31T22:50:37Z",
+      "type": "budget_burn",
+      "severity": "info",
+      "campaignId": "cr:6cde2caf-af73-43a9-8821-c6ee0621d4e7",
+      "category": "podcast",
+      "title": "📉 बजट कम हुआ: Brandi Carlile | Clipping",
+      "message": "पिछले sync से $150 खर्च हुआ · अब $3,695 बचा है (3.89% used)।",
+      "url": "https://contentrewards.com/c/campaigns/6cde2caf-af73-43a9-8821-c6ee0621d4e7",
+      "timestamp": "2026-12-31T22:50:37Z"
+    },
+    {
+      "id": "burn:cr:d2443ce7-3895-488c-9e40-2cbe93ae934e:2026-12-31T22:50:37Z",
+      "type": "budget_burn",
+      "severity": "info",
+      "campaignId": "cr:d2443ce7-3895-488c-9e40-2cbe93ae934e",
+      "category": "entertainment",
+      "title": "📉 बजट कम हुआ: [VIRAL] XSHOT V4 Clipping",
+      "message": "पिछले sync से $526 खर्च हुआ · अब $3,934 बचा है (21.32% used)।",
+      "url": "https://contentrewards.com/c/campaigns/d2443ce7-3895-488c-9e40-2cbe93ae934e",
+      "timestamp": "2026-12-31T22:50:37Z"
+    },
+    {
+      "id": "new:cr:8d3ea365-38c8-4aec-aa03-cd1f97a3fad3:2026-12-31T22:50:37Z",
+      "type": "new_campaign",
+      "severity": "high",
+      "campaignId": "cr:8d3ea365-38c8-4aec-aa03-cd1f97a3fad3",
+      "category": "gaming",
+      "title": "🚀 नया Campaign (GAMING): TrollHeim: Gnomes Clipping",
+      "message": "कुल बजट $4,000 · $2 per 1K views · Instagram, TikTok, YouTube",
+      "url": "https://contentrewards.com/c/campaigns/8d3ea365-38c8-4aec-aa03-cd1f97a3fad3",
+      "timestamp": "2026-12-31T22:50:37Z"
+    },
+    {
+      "id": "burn:cr:1db63081-715e-4e04-9b11-fbc1d4e8e700:2026-12-31T22:50:37Z",
+      "type": "budget_burn",
+      "severity": "info",
+      "campaignId": "cr:1db63081-715e-4e04-9b11-fbc1d4e8e700",
+      "category": "business",
+      "title": "📉 बजट कम हुआ: ForgeGUI [UNLIMITED]",
+      "message": "पिछले sync से $191 खर्च हुआ · अब $4,215 बचा है (98.6% used)।",
+      "url": "https://contentrewards.com/c/campaigns/1db63081-715e-4e04-9b11-fbc1d4e8e700",
+      "timestamp": "2026-12-31T22:50:37Z"
+    },
+    {
+      "id": "burn:cr:9e1b1db7-348a-4818-897e-3baf9590a71e:2026-12-31T22:50:37Z",
+      "type": "budget_burn",
+      "severity": "info",
+      "campaignId": "cr:9e1b1db7-348a-4818-897e-3baf9590a71e",
+      "category": "gaming",
+      "title": "📉 बजट कम हुआ: GTA 6 x Foltyn",
+      "message": "पिछले sync से $102 खर्च हुआ · अब $1,834 बचा है (59.23% used)।",
+      "url": "https://contentrewards.com/c/campaigns/9e1b1db7-348a-4818-897e-3baf9590a71e",
+      "timestamp": "2026-12-31T22:50:37Z"
+    },
+    {
+      "id": "burn:cr:aa0b3e29-0080-42c8-9e0d-a1cce1d3a738:2026-12-31T22:50:37Z",
+      "type": "budget_burn",
+      "severity": "info",
+      "campaignId": "cr:aa0b3e29-0080-42c8-9e0d-a1cce1d3a738",
+      "category": "entertainment",
+      "title": "📉 बजट कम हुआ: SEGA - STRANGER THAN HEAVEN Minami Story Trailer",
+      "message": "पिछले sync से $268 खर्च हुआ · अब $20,686 बचा है (55.19% used)।",
+      "url": "https://contentrewards.com/c/campaigns/aa0b3e29-0080-42c8-9e0d-a1cce1d3a738",
+      "timestamp": "2026-12-31T22:50:37Z"
+    },
+    {
+      "id": "burn:cr:5e1554aa-c435-4ae9-8430-7f251f60bc13:2026-12-31T22:50:37Z",
+      "type": "budget_burn",
+      "severity": "info",
+      "campaignId": "cr:5e1554aa-c435-4ae9-8430-7f251f60bc13",
+      "category": "logo",
+      "title": "📉 बजट कम हुआ: My Mini Pregnant Doll V5 Clipping",
+      "message": "पिछले sync से $429 खर्च हुआ · अब $13,538 बचा है (54.87% used)।",
+      "url": "https://contentrewards.com/c/campaigns/5e1554aa-c435-4ae9-8430-7f251f60bc13",
+      "timestamp": "2026-12-31T22:50:37Z"
+    },
+    {
+      "id": "burn:cr:edf90ec0-6bcc-41ba-b97a-3d61fd421467:2026-12-31T22:50:37Z",
+      "type": "budget_burn",
+      "severity": "info",
+      "campaignId": "cr:edf90ec0-6bcc-41ba-b97a-3d61fd421467",
+      "category": "podcast",
+      "title": "📉 बजट कम हुआ: Bringing Extinct Animals Back to Life",
+      "message": "पिछले sync से $380 खर्च हुआ · अब $5,519 बचा है (72.4% used)।",
+      "url": "https://contentrewards.com/c/campaigns/edf90ec0-6bcc-41ba-b97a-3d61fd421467",
+      "timestamp": "2026-12-31T22:50:37Z"
+    },
+    {
+      "id": "new:cr:9f4f7819-8e57-486e-8d69-f86f90a41038:2026-12-31T22:50:37Z",
+      "type": "new_campaign",
+      "severity": "high",
+      "campaignId": "cr:9f4f7819-8e57-486e-8d69-f86f90a41038",
+      "category": "entertainment",
+      "title": "🚀 नया Campaign (ENTERTAINMENT): Street Interviews: Clip the Wildest Answers",
+      "message": "कुल बजट $1,000 · $1.50 per 1K views · Facebook, Instagram, TikTok, YouTube",
+      "url": "https://contentrewards.com/c/campaigns/9f4f7819-8e57-486e-8d69-f86f90a41038",
+      "timestamp": "2026-12-31T22:50:37Z"
+    },
+    {
+      "id": "burn:cr:de90f251-a49f-420d-af26-1da73ba09e8f:2026-12-31T22:50:37Z",
+      "type": "budget_burn",
+      "severity": "info",
+      "campaignId": "cr:de90f251-a49f-420d-af26-1da73ba09e8f",
+      "category": "other",
+      "title": "📉 बजट कम हुआ: Clips Hablando - 1$ por cada 1000 visitas",
+      "message": "पिछले sync से $954 खर्च हुआ · अब $1,295 बचा है (87.05% used)।",
+      "url": "https://contentrewards.com/c/campaigns/de90f251-a49f-420d-af26-1da73ba09e8f",
+      "timestamp": "2026-12-31T22:50:37Z"
+    },
+    {
+      "id": "burn:cr:0ac1cf8c-9b76-4ae4-843a-bc81b4797440:2026-12-31T22:50:37Z",
+      "type": "budget_burn",
+      "severity": "info",
+      "campaignId": "cr:0ac1cf8c-9b76-4ae4-843a-bc81b4797440",
+      "category": "entertainment",
+      "title": "📉 बजट कम हुआ: Listable Slideshows",
+      "message": "पिछले sync से $83 खर्च हुआ · अब $14,716 बचा है (26.41% used)।",
+      "url": "https://contentrewards.com/c/campaigns/0ac1cf8c-9b76-4ae4-843a-bc81b4797440",
+      "timestamp": "2026-12-31T22:50:37Z"
+    },
+    {
+      "id": "burn:cr:2549ea0b-bead-4e60-aeab-78c351446dfc:2026-12-31T22:50:37Z",
+      "type": "budget_burn",
+      "severity": "info",
+      "campaignId": "cr:2549ea0b-bead-4e60-aeab-78c351446dfc",
+      "category": "entertainment",
+      "title": "📉 बजट कम हुआ: Ziggy [Viral Slideshows]",
+      "message": "पिछले sync से $118 खर्च हुआ · अब $5,847 बचा है (61.02% used)।",
+      "url": "https://contentrewards.com/c/campaigns/2549ea0b-bead-4e60-aeab-78c351446dfc",
+      "timestamp": "2026-12-31T22:50:37Z"
+    },
+    {
+      "id": "crit:cr:586210f7-cf29-438c-886d-66f18f73839a:2026-12-31T22:50:37Z",
+      "type": "critical_budget",
+      "severity": "danger",
+      "campaignId": "cr:586210f7-cf29-438c-886d-66f18f73839a",
+      "category": "entertainment",
+      "title": "🚨 90%+ बजट खत्म: Trades By Sci",
+      "message": "सिर्फ़ $353 बचा है ($4,000 में से, 91.17% spent)।",
+      "url": "https://contentrewards.com/c/campaigns/586210f7-cf29-438c-886d-66f18f73839a",
+      "timestamp": "2026-12-31T22:50:37Z"
+    },
+    {
+      "id": "low:cr:3e947a48-1ff4-42b3-a7e6-33539fa36c9b:2026-12-31T22:50:37Z",
+      "type": "low_budget",
+      "severity": "warning",
+      "campaignId": "cr:3e947a48-1ff4-42b3-a7e6-33539fa36c9b",
+      "category": "sports",
+      "title": "⚠️ 70%+ बजट खत्म: Coach RAC | Savannah Banana Baseball Edits",
+      "message": "अब $729 बचा है ($3,000 में से, 75.7% spent)।",
+      "url": "https://contentrewards.com/c/campaigns/3e947a48-1ff4-42b3-a7e6-33539fa36c9b",
+      "timestamp": "2026-12-31T22:50:37Z"
+    },
     {
       "id": "burn:cr:ab601e43-9404-4375-8e1e-2b49db1aef26:2026-12-31T17:35:53Z",
       "type": "budget_burn",
@@ -1418,50 +1649,6 @@
       "title": "Fresh Budget: $30,000 CORE Pool Campaign",
       "message": "$30,000 remaining of $30,000 (0.0% used) · $30,000 pool, split by share of approved views",
       "url": "https://reachclipping.com/CORE30k",
-      "timestamp": "2026-12-31T09:35:36Z"
-    },
-    {
-      "id": "low:reach:MikiAgrawal:2026-12-31",
-      "type": "low_budget",
-      "severity": "warning",
-      "campaignId": "reach:MikiAgrawal",
-      "category": "podcast",
-      "title": "Low Budget Alert: $1,600 Mindful Podcast x Miki Agrawal Campaign",
-      "message": "Only $473 left (71.6% spent). Act fast or skip.",
-      "url": "https://reachclipping.com/MikiAgrawal",
-      "timestamp": "2026-12-31T09:35:36Z"
-    },
-    {
-      "id": "low:reach:DoubleCoverage:2026-12-31",
-      "type": "low_budget",
-      "severity": "warning",
-      "campaignId": "reach:DoubleCoverage",
-      "category": "youtuber",
-      "title": "Low Budget Alert: $5,000 Double Coverage x Shannon Briggs Clipping Campaign",
-      "message": "Only $16 left (99.7% spent). Act fast or skip.",
-      "url": "https://reachclipping.com/DoubleCoverage",
-      "timestamp": "2026-12-31T09:35:36Z"
-    },
-    {
-      "id": "fresh:reach:JasonTheWeen:2026-12-31",
-      "type": "fresh_budget",
-      "severity": "info",
-      "campaignId": "reach:JasonTheWeen",
-      "category": "youtuber",
-      "title": "Fresh Budget: $9,000 Jason Pool Campaign",
-      "message": "$9,000 remaining of $9,000 (0.0% used) · $9,000 pool, split by share of approved views",
-      "url": "https://reachclipping.com/JasonTheWeen",
-      "timestamp": "2026-12-31T09:35:36Z"
-    },
-    {
-      "id": "low:reach:ThreadGuy:2026-12-31",
-      "type": "low_budget",
-      "severity": "warning",
-      "campaignId": "reach:ThreadGuy",
-      "category": "podcast",
-      "title": "Low Budget Alert: $10,000 ThreadGuy Clipping Campaign",
-      "message": "Only $0 left (100.0% spent). Act fast or skip.",
-      "url": "https://reachclipping.com/ThreadGuy",
       "timestamp": "2026-12-31T09:35:36Z"
     }
   ]
