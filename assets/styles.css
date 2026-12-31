@@ -242,6 +242,129 @@ code, .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
 }
 .alert-banner-actions { display: flex; gap: 6px; }
 
+/* Launch Time Filter Bar (IST) */
+.time-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  margin-bottom: 12px;
+}
+.time-bar-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--blue);
+  margin-right: 4px;
+}
+.time-chip {
+  background: var(--bg-card);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.14s;
+}
+.time-chip:hover { color: var(--text); border-color: var(--border-strong); }
+.time-chip.active {
+  background: rgba(34, 197, 94, 0.18);
+  color: #dcfce7;
+  border-color: rgba(34, 197, 94, 0.65);
+}
+.time-chip .count {
+  font-size: 10.5px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.18);
+  color: var(--text);
+}
+.date-pick-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+.date-pick-wrap input[type="date"] {
+  background: transparent;
+  border: none;
+  padding: 2px;
+  font-size: 11.5px;
+  color: var(--text);
+  color-scheme: dark;
+}
+.clear-date-btn {
+  background: transparent;
+  border: none;
+  color: var(--red);
+  cursor: pointer;
+  font-size: 12px;
+  padding: 0 2px;
+}
+
+.launch-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+  border-radius: 6px;
+  padding: 2px 7px;
+  margin-top: 5px;
+}
+.launch-stamp.old {
+  color: var(--dim);
+  background: rgba(148, 163, 184, 0.08);
+  border-color: var(--border);
+}
+
+/* Latest Launches Timeline Groups */
+.timeline-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.tl-group {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.tl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 8px;
+}
+.tl-head h3 {
+  margin: 0;
+  font-size: 15.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tl-empty {
+  font-size: 13px;
+  color: var(--dim);
+  padding: 8px 0 2px;
+}
+
 /* Category Bar */
 .category-bar {
   display: flex;

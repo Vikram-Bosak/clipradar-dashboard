@@ -42,6 +42,8 @@
     payload: null,
     alerts: [],
     activeCategory: "all",
+    activeTimeWindow: "all",
+    exactDate: "",
     activeView: "campaigns",
     lang: loadStore(STORE_KEYS.lang, "hi"),
     tracker: loadStore(STORE_KEYS.tracker, {}),
@@ -311,10 +313,183 @@
     return state.alerts.filter((a) => !state.seenAlerts.has(a.id));
   }
 
+  function getCampaignTimestamp(c) {
+    // Prefer exact server launch time (launchedAt); fallback to firstSeenAt only if missing
+    const iso = c.launchedAt || c.firstSeenAt || "";
+    const ms = iso ? new Date(iso).getTime() : 0;
+    return { iso, ms: Number.isFinite(ms) ? ms : 0, isExact: Boolean(c.launchedAt) };
+  }
+
+  function istDateStr(ms) {
+    if (!ms) return "";
+    // Format YYYY-MM-DD in Asia/Kolkata (IST)
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Kolkata",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).formatToParts(new Date(ms));
+    const map = {};
+    parts.forEach((p) => { map[p.type] = p.value; });
+    return `${map.year}-${map.month}-${map.day}`;
+  }
+
+  function fmtIstDateTime(ms) {
+    if (!ms) return "—";
+    return new Intl.DateTimeFormat("en-IN", {
+      timeZone: "Asia/Kolkata",
+      day: "2-digit",
+      month: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+    }).format(new Date(ms)) + " IST";
+  }
+
+  function getIstDayBounds() {
+    const nowMs = Date.now();
+    const today = istDateStr(nowMs);
+    const yesterday = istDateStr(nowMs - 86_400_000);
+    return { nowMs, today, yesterday };
+  }
+
+  function matchesTimeWindow(c, windowKey, exactDate) {
+    const { iso, ms } = getCampaignTimestamp(c);
+    if (!ms) return windowKey === "all" && !exactDate;
+    const { nowMs, today, yesterday } = getIstDayBounds();
+    const ageHrs = (nowMs - ms) / 3_600_000;
+    const cDay = istDateStr(ms);
+
+    if (exactDate) return cDay === exactDate;
+    if (windowKey === "all") return true;
+    if (windowKey === "3h") return ageHrs >= -0.1 && ageHrs <= 3;
+    if (windowKey === "7h") return ageHrs >= -0.1 && ageHrs <= 7;
+    if (windowKey === "10h") return ageHrs >= -0.1 && ageHrs <= 10;
+    if (windowKey === "24h") return ageHrs >= -0.1 && ageHrs <= 24;
+    if (windowKey === "today") return cDay === today;
+    if (windowKey === "yesterday") return cDay === yesterday;
+    return true;
+  }
+
+  function launchStampHtml(c) {
+    const { iso, ms, isExact } = getCampaignTimestamp(c);
+    if (!ms) return "";
+    const ageHrs = (Date.now() - ms) / 3_600_000;
+    const isFresh = isExact && ageHrs <= 24;
+    const prefix = isExact ? "🕒 Launch" : "👁️ Tracked";
+    return `<div class="launch-stamp ${isFresh ? "" : "old"}">${prefix}: ${esc(timeAgo(iso))} · ${esc(fmtIstDateTime(ms))}</div>`;
+  }
+
+  function renderTimeCounts() {
+    const statusMode = $("filterStatus")?.value || "live";
+    const sourceMode = $("filterSource")?.value || "all";
+    const pool = getAllCampaigns().filter((c) => {
+      if (statusMode !== "all" && c.status !== statusMode) return false;
+      if (sourceMode !== "all" && c.source !== sourceMode) return false;
+      return true;
+    });
+    const keys = { all: pool.length, "3h": 0, "7h": 0, "10h": 0, "24h": 0, today: 0, yesterday: 0 };
+    for (const c of pool) {
+      if (matchesTimeWindow(c, "3h", "")) keys["3h"] += 1;
+      if (matchesTimeWindow(c, "7h", "")) keys["7h"] += 1;
+      if (matchesTimeWindow(c, "10h", "")) keys["10h"] += 1;
+      if (matchesTimeWindow(c, "24h", "")) keys["24h"] += 1;
+      if (matchesTimeWindow(c, "today", "")) keys.today += 1;
+      if (matchesTimeWindow(c, "yesterday", "")) keys.yesterday += 1;
+    }
+    if ($("tcAll")) $("tcAll").textContent = keys.all;
+    if ($("tc3h")) $("tc3h").textContent = keys["3h"];
+    if ($("tc7h")) $("tc7h").textContent = keys["7h"];
+    if ($("tc10h")) $("tc10h").textContent = keys["10h"];
+    if ($("tc24h")) $("tc24h").textContent = keys["24h"];
+    if ($("tcToday")) $("tcToday").textContent = keys.today;
+    if ($("tcYesterday")) $("tcYesterday").textContent = keys.yesterday;
+    if ($("launches24hCount")) $("launches24hCount").textContent = keys["24h"];
+  }
+
+  function renderLaunchesTimeline() {
+    const wrap = $("launchesTimeline");
+    const strip = $("launchesSummaryStrip");
+    if (!wrap || !strip) return;
+
+    const pickDate = $("launchTabDate")?.value || "";
+    const catFilter = $("launchTabCat")?.value || "all";
+
+    let live = getAllCampaigns().filter((c) => c.status === "live");
+    if (catFilter === "core") {
+      live = live.filter((c) => (c.categories || [c.primaryCategory]).some((x) => CORE_NICHES.has(x)));
+    } else if (catFilter !== "all") {
+      live = live.filter((c) => (c.categories || [c.primaryCategory]).includes(catFilter));
+    }
+
+    // Sort strictly by exact launch timestamp (exact launchedAt first, then firstSeenAt)
+    live.sort((a, b) => {
+      const ta = getCampaignTimestamp(a);
+      const tb = getCampaignTimestamp(b);
+      if (ta.isExact !== tb.isExact) return ta.isExact ? -1 : 1;
+      return tb.ms - ta.ms;
+    });
+
+    const exactPool = live.filter((c) => c.launchedAt);
+    const c3h = exactPool.filter((c) => matchesTimeWindow(c, "3h", ""));
+    const c7h = exactPool.filter((c) => matchesTimeWindow(c, "7h", ""));
+    const c10h = exactPool.filter((c) => matchesTimeWindow(c, "10h", ""));
+    const c24h = exactPool.filter((c) => matchesTimeWindow(c, "24h", ""));
+    const cToday = exactPool.filter((c) => matchesTimeWindow(c, "today", ""));
+    const cYest = exactPool.filter((c) => matchesTimeWindow(c, "yesterday", ""));
+
+    strip.innerHTML = `
+      <div class="kpi-card accent-green"><span class="kpi-label">⚡ पिछले 3 घंटे (3h)</span><strong class="kpi-value">${c3h.length}</strong><span class="kpi-sub">बिल्कुल fresh launches</span></div>
+      <div class="kpi-card accent-blue"><span class="kpi-label">🔥 पिछले 7 घंटे (7h)</span><strong class="kpi-value">${c7h.length}</strong><span class="kpi-sub">जल्दी join करने का मौका</span></div>
+      <div class="kpi-card accent-blue"><span class="kpi-label">⏱️ पिछले 10 घंटे (10h)</span><strong class="kpi-value">${c10h.length}</strong><span class="kpi-sub">Same-day wave</span></div>
+      <div class="kpi-card accent-purple"><span class="kpi-label">🌞 आज (Today IST)</span><strong class="kpi-value">${cToday.length}</strong><span class="kpi-sub">कल (Yesterday): ${cYest.length}</span></div>
+    `;
+
+    let groups;
+    if (pickDate) {
+      const dayList = live.filter((c) => matchesTimeWindow(c, "all", pickDate));
+      groups = [{ title: `📆 ${pickDate} को Launch हुए Campaigns (${dayList.length})`, items: dayList }];
+    } else {
+      const shownIds = new Set();
+      const takeUnique = (arr) => arr.filter((x) => {
+        if (shownIds.has(x.id)) return false;
+        shownIds.add(x.id);
+        return true;
+      });
+      const g3 = takeUnique(c3h);
+      const g7 = takeUnique(c7h);
+      const g10 = takeUnique(c10h);
+      const g24 = takeUnique(c24h);
+      const gYest = takeUnique(cYest);
+      const gEarlier = exactPool.filter((x) => !shownIds.has(x.id)).slice(0, 12);
+      const gReach = live.filter((c) => !c.launchedAt);
+
+      groups = [
+        { title: `⚡ पिछले 3 घंटे (Last 3 Hours) · ${g3.length}`, items: g3 },
+        { title: `🔥 3 से 7 घंटे पहले (Last 7 Hours) · ${g7.length}`, items: g7 },
+        { title: `⏱️ 7 से 10 घंटे पहले (Last 10 Hours) · ${g10.length}`, items: g10 },
+        { title: `📅 10 से 24 घंटे पहले (Last 24 Hours) · ${g24.length}`, items: g24 },
+        { title: `🌙 कल (Yesterday IST) · ${gYest.length}`, items: gYest },
+        { title: `🗓️ इससे पहले Launch हुए (Top 12) · ${gEarlier.length}`, items: gEarlier },
+        { title: `🔵 Reach Clipping (Exact launch time website पर नहीं, tracked time से) · ${gReach.length}`, items: gReach },
+      ];
+    }
+
+    wrap.innerHTML = groups.map((g) => `
+      <div class="tl-group">
+        <div class="tl-head"><h3>${esc(g.title)}</h3></div>
+        ${g.items.length ? `<div class="campaign-grid">${g.items.map(buildCardHtml).join("")}</div>` : `<div class="tl-empty">इस समय में कोई नया campaign launch नहीं मिला। (Auto-sync हर ~15 मिनट में नया चेक करता है!)</div>`}
+      </div>
+    `).join("");
+    bindCardEvents(wrap);
+  }
+
   function renderAll() {
     renderKPIs();
+    renderTimeCounts();
     renderCategories();
     renderCampaigns();
+    renderLaunchesTimeline();
     renderClippersFeed();
     renderWatchlist();
     renderEarnings();
@@ -568,6 +743,7 @@
         if (ag !== agencyMode) return false;
       }
       if (statusMode !== "all" && c.status !== statusMode) return false;
+      if (!matchesTimeWindow(c, state.activeTimeWindow, state.exactDate)) return false;
       if (formatMode !== "all" && (c.campaignFormat || (c.dealType === "pool" ? "pool" : "clipping")) !== formatMode) return false;
 
       if (state.activeCategory === "core") {
@@ -618,7 +794,12 @@
       if (sortBy === "budget_desc") return Number(b.budget?.total || 0) - Number(a.budget?.total || 0);
       if (sortBy === "creators_asc") return Number(a.creatorCount ?? 9e9) - Number(b.creatorCount ?? 9e9);
       if (sortBy === "mvr_asc") return Number(a.mvr || 9e9) - Number(b.mvr || 9e9);
-      if (sortBy === "newest") return new Date(b.firstSeenAt || 0) - new Date(a.firstSeenAt || 0);
+      if (sortBy === "newest") {
+        const ta = getCampaignTimestamp(a);
+        const tb = getCampaignTimestamp(b);
+        if (ta.isExact !== tb.isExact) return ta.isExact ? -1 : 1;
+        return tb.ms - ta.ms;
+      }
       return 0;
     });
 
@@ -676,6 +857,7 @@
               ${c.submissionCount != null ? ` · 🎞️ ${fmtNum(c.submissionCount)} clips` : ""}
               ${c.submitWindow && c.submitWindow !== "Check brief" ? ` · Submit: <strong>${esc(c.submitWindow)}</strong> में` : ""}
             </div>
+            ${launchStampHtml(c)}
           </div>
 
           <div class="budget-box">
@@ -1187,16 +1369,62 @@
       });
     });
 
+    // Time window chips (3h / 7h / 10h / 24h / Today / Yesterday / Date)
+    document.querySelectorAll(".time-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeTimeWindow = btn.dataset.time;
+        state.exactDate = "";
+        if ($("filterExactDate")) $("filterExactDate").value = "";
+        $("btnClearDate")?.classList.add("hidden");
+        document.querySelectorAll(".time-chip").forEach((b) => b.classList.toggle("active", b === btn));
+        if (btn.dataset.time !== "all") $("sortBy").value = "newest";
+        renderCampaigns();
+      });
+    });
+
+    $("filterExactDate")?.addEventListener("change", (e) => {
+      state.exactDate = e.target.value || "";
+      $("btnClearDate")?.classList.toggle("hidden", !state.exactDate);
+      if (state.exactDate) {
+        state.activeTimeWindow = "all";
+        document.querySelectorAll(".time-chip").forEach((b) => b.classList.remove("active"));
+        $("sortBy").value = "newest";
+      } else {
+        document.querySelector('.time-chip[data-time="all"]')?.classList.add("active");
+      }
+      renderCampaigns();
+    });
+
+    $("btnClearDate")?.addEventListener("click", () => {
+      state.exactDate = "";
+      $("filterExactDate").value = "";
+      $("btnClearDate").classList.add("hidden");
+      state.activeTimeWindow = "all";
+      document.querySelectorAll(".time-chip").forEach((b) => b.classList.toggle("active", b.dataset.time === "all"));
+      renderCampaigns();
+    });
+
+    $("launchTabDate")?.addEventListener("change", renderLaunchesTimeline);
+    $("launchTabCat")?.addEventListener("change", renderLaunchesTimeline);
+
     // Filters
     ["searchInput", "filterSource", "filterAgency", "filterStatus", "filterFormat", "filterDealType", "filterPlatform", "filterLogo", "filterApp", "filterBudget", "sortBy"].forEach((id) => {
       $(id)?.addEventListener(id === "searchInput" ? "input" : "change", () => {
-        if (id === "filterStatus" || id === "filterSource") renderCategories();
+        if (id === "filterStatus" || id === "filterSource") {
+          renderTimeCounts();
+          renderCategories();
+        }
         renderCampaigns();
       });
     });
 
     const resetAllFilters = () => {
       state.activeCategory = "all";
+      state.activeTimeWindow = "all";
+      state.exactDate = "";
+      if ($("filterExactDate")) $("filterExactDate").value = "";
+      $("btnClearDate")?.classList.add("hidden");
+      document.querySelectorAll(".time-chip").forEach((b) => b.classList.toggle("active", b.dataset.time === "all"));
       $("searchInput").value = "";
       $("filterSource").value = "all";
       if ($("filterAgency")) $("filterAgency").value = "all";
@@ -1208,6 +1436,7 @@
       $("filterApp").value = "all";
       $("filterBudget").value = "all";
       $("sortBy").value = "remaining_desc";
+      renderTimeCounts();
       renderCategories();
       renderCampaigns();
     };

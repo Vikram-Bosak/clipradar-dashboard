@@ -48,6 +48,7 @@
     <!-- Primary Workspace Tabs -->
     <nav class="main-tabs" role="tablist">
       <button class="tab-btn active" data-view="campaigns" role="tab">📡 Live Campaigns</button>
+      <button class="tab-btn" data-view="launches" role="tab">🆕 Latest Launches <span class="tab-badge" id="launches24hCount">0</span></button>
       <button class="tab-btn" data-view="clippers" role="tab">🎬 Clippers Feed <span class="tab-badge" id="clippersFeedCount">0</span></button>
       <button class="tab-btn" data-view="watchlist" role="tab">⭐ मेरा Tracker <span class="tab-badge" id="trackerCount">0</span></button>
       <button class="tab-btn" data-view="earnings" role="tab">💰 Clips &amp; कमाई</button>
@@ -98,6 +99,23 @@
           <button class="btn btn-sm btn-ghost" id="btnViewBannerAlert">देखें</button>
           <button class="btn btn-sm btn-ghost" id="btnDismissBanner">✕</button>
         </div>
+      </div>
+
+      <!-- Time Window / Launch Filter Bar (IST) -->
+      <div class="time-filter-bar" id="timeFilterBar" role="group" aria-label="Launch time filters">
+        <span class="time-bar-label">🕒 Launch समय (IST):</span>
+        <button class="time-chip active" data-time="all">सभी Time <span class="count" id="tcAll">0</span></button>
+        <button class="time-chip" data-time="3h">⚡ Last 3 Hours <span class="count" id="tc3h">0</span></button>
+        <button class="time-chip" data-time="7h">🔥 Last 7 Hours <span class="count" id="tc7h">0</span></button>
+        <button class="time-chip" data-time="10h">⏱️ Last 10 Hours <span class="count" id="tc10h">0</span></button>
+        <button class="time-chip" data-time="24h">📅 Last 24 Hours <span class="count" id="tc24h">0</span></button>
+        <button class="time-chip" data-time="today">🌞 आज (Today) <span class="count" id="tcToday">0</span></button>
+        <button class="time-chip" data-time="yesterday">🌙 कल (Yesterday) <span class="count" id="tcYesterday">0</span></button>
+        <label class="date-pick-wrap" title="किसी भी खास तारीख के campaigns देखें (IST)">
+          <span>📆 तारीख:</span>
+          <input type="date" id="filterExactDate" aria-label="Exact launch date" />
+          <button type="button" class="clear-date-btn hidden" id="btnClearDate" title="Date साफ करें">✕</button>
+        </label>
       </div>
 
       <!-- Category Chips -->
@@ -183,12 +201,12 @@
 
           <select id="sortBy" aria-label="Sort by">
             <option value="remaining_desc">Sort: सबसे ज़्यादा बचा Budget</option>
+            <option value="newest">Sort: सबसे नया Launch (Exact Time)</option>
             <option value="freshness">Sort: सबसे Fresh (% कम खर्च)</option>
             <option value="cpm_desc">Sort: सबसे ज़्यादा CPM ($/1K)</option>
             <option value="budget_desc">Sort: सबसे बड़ा Total Budget</option>
             <option value="creators_asc">Sort: सबसे कम Competition (Clippers)</option>
             <option value="mvr_asc">Sort: सबसे कम Min Views (MVR)</option>
-            <option value="newest">Sort: सबसे नया आया हुआ</option>
           </select>
 
           <button class="btn btn-sm btn-ghost" id="btnResetFilters">Reset</button>
@@ -206,6 +224,34 @@
         <p>😕 इस filter के हिसाब से कोई campaign नहीं मिला।</p>
         <button class="btn btn-primary" id="btnEmptyReset">सभी Live Campaigns दिखाएं</button>
       </div>
+    </section>
+
+    <!-- View: Latest Launches Timeline (3h / 7h / 10h / 24h / Today / Yesterday / Date) -->
+    <section id="view-launches" class="view">
+      <div class="section-head">
+        <div>
+          <h2>🆕 Latest Launches — क्या नया आया? (IST Timeline)</h2>
+          <p class="muted">पिछले <strong>3 घंटे, 7 घंटे, 10 घंटे, 24 घंटे, आज (Today), कल (Yesterday)</strong> या किसी भी खास तारीख को launch हुए नए campaigns — exact IST समय के साथ।</p>
+        </div>
+        <div class="btn-row-tight">
+          <input type="date" id="launchTabDate" aria-label="Pick date in timeline" />
+          <select id="launchTabCat">
+            <option value="all">सभी Niches</option>
+            <option value="core">⭐ मेरे मेन Niches</option>
+            <option value="podcast">🎙️ Podcast</option>
+            <option value="logo">🏷️ Logo / Watermark</option>
+            <option value="gaming">🎮 Gaming / GTA</option>
+            <option value="youtuber">📺 YouTubers &amp; Streamers</option>
+            <option value="sports">🏀 Sports &amp; MMA</option>
+            <option value="music">🎵 Music &amp; Edits</option>
+            <option value="reposting">🔁 Reposting</option>
+            <option value="business">💼 Business &amp; Tech</option>
+            <option value="entertainment">🎬 Movies / Lifestyle</option>
+          </select>
+        </div>
+      </div>
+      <div id="launchesSummaryStrip" class="kpi-grid" style="margin-bottom:16px"></div>
+      <div id="launchesTimeline" class="timeline-groups"></div>
     </section>
 
     <!-- View: Global Other Clippers Video Feed (YouTube-style) -->
