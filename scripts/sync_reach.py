@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import html as html_lib
 import json
+import math
 import os
 import re
 import sys
@@ -342,8 +343,21 @@ def build_competitor_search(title: str, creator: str, slug: str, hashtags: list[
     primary_tag = clean_tags[0] if clean_tags else re.sub(r"[^A-Za-z0-9]", "", creator or slug)
     clean_creator = re.sub(r"\s*Campaign.*$", "", creator or slug, flags=re.I).strip()
 
-    # Build sharp search query from mandatory campaign hashtag(s) + creator
-    if clean_tags:
+    # Smart disambiguation for short/generic tags so YouTube returns real clipper uploads
+    generic_overrides = {
+        "core": "CORE streamer clips",
+        "reach": "Reach Clipping campaign",
+        "doublecoverage": "Double Coverage Shannon Briggs clips",
+        "absorberfortnite": "Absorber Fortnite clips",
+        "mikiagrawal": "Miki Agrawal Mindful Podcast",
+        "themindfulpodcast": "The Mindful Podcast Miki Agrawal",
+        "hamdensisters": "Hamden Sisters",
+    }
+    first_key = re.sub(r"[^a-z0-9]", "", primary_tag.lower())
+    if first_key in generic_overrides:
+        yt_query = generic_overrides[first_key]
+        plain_query = yt_query
+    elif clean_tags:
         yt_query = " ".join(f"#{t}" for t in clean_tags[:2])
         plain_query = " ".join(clean_tags[:2])
     else:
@@ -373,7 +387,206 @@ def build_competitor_search(title: str, creator: str, slug: str, hashtags: list[
     }
 
 
-def fetch_youtube_competitor_clips(api_key: str, query: str, max_results: int = 6) -> list[dict[str, Any]]:
+YT_BROWSER_UA = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+)
+# YouTube search `sp=` tokens: This Month + Sort by Views / Upload Date (Recent)
+YT_SP_MONTH_VIEWS = "CAMSBggEEAEYAQ%3D%3D"
+YT_SP_MONTH_RECENT = "CAISBAgCEAE%3D"
+
+
+def _parse_yt_views(text: str) -> int:
+    if not text:
+        return 0
+    s = text.lower().replace(",", "").replace("views", "").replace("view", "").strip()
+    m = re.search(r"([\d.]+)\s*([kmb])?", s)
+    if not m:
+        return 0
+    val = float(m.group(1))
+    mult = {"k": 1_000, "m": 1_000_000, "b": 1_000_000_000}.get(m.group(2) or "", 1)
+    return int(val * mult)
+
+
+def _parse_yt_age_days(text: str) -> float | None:
+    if not text:
+        return None
+    s = text.lower().strip()
+    if "just now" in s or "moment" in s or "streamed" in s and "min" in s:
+        return 0.05
+    m = re.search(r"(\d+)\s*(min|minute|minutes|h|hr|hrs|hour|hours|d|day|days|w|wk|wks|week|weeks|mo|month|months|y|yr|year|years)\b", s)
+    if not m:
+        return None
+    n = int(m.group(1))
+    unit = m.group(2)
+    if unit.startswith("min"):
+        return max(0.05, n / 1440.0)
+    if unit.startswith("h"):
+        return max(0.05, n / 24.0)
+    if unit.startswith("d"):
+        return float(n)
+    if unit.startswith("w"):
+        return float(n * 7)
+    if unit.startswith("mo"):
+        return float(n * 30)
+    if unit.startswith("y"):
+        return float(n * 365)
+    return None
+
+
+def _parse_yt_duration_sec(text: str) -> int:
+    if not text:
+        return 0
+    parts = [p.strip() for p in text.split(":") if p.strip().isdigit()]
+    secs = 0
+    for p in parts:
+        secs = secs * 60 + int(p)
+    return secs
+
+
+def _compute_viral_score(views: int, age_days: float, duration_sec: int) -> tuple[int, float]:
+    safe_days = max(age_days, 0.5)
+    vpd = round(views / safe_days, 1)
+    vel_score = min(78.0, math.log10(max(vpd, 1.0)) * 14.5)
+    recency_bonus = max(0.0, 12.0 * (1.0 - min(age_days, 30.0) / 30.0))
+    if 0 < duration_sec <= 90:
+        clip_bonus = 10.0
+    elif 90 < duration_sec <= 240:
+        clip_bonus = 6.0
+    else:
+        clip_bonus = 2.0
+    return int(round(min(100.0, vel_score + recency_bonus + clip_bonus))), vpd
+
+
+def _fetch_yt_html(url: str, timeout: int = 18) -> str:
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": YT_BROWSER_UA, "Accept-Language": "en-US,en;q=0.9"},
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.read().decode("utf-8", errors="replace")
+
+
+def _parse_yt_initial_data(page_html: str, query: str) -> list[dict[str, Any]]:
+    m = re.search(r"var ytInitialData\s*=\s*(\{.*?\});\s*</script>", page_html, re.DOTALL)
+    if not m:
+        return []
+    try:
+        data = json.loads(m.group(1))
+    except json.JSONDecodeError:
+        return []
+
+    items: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+
+    def add_clip(vid: str, title: str, channel: str, views_txt: str, pub_txt: str, dur_txt: str, is_short_hint: bool = False) -> None:
+        if not vid or vid in seen_ids or not title:
+            return
+        age_days = _parse_yt_age_days(pub_txt)
+        eff_age = age_days if age_days is not None else 15.0
+        views = _parse_yt_views(views_txt)
+        dur_sec = _parse_yt_duration_sec(dur_txt)
+        if is_short_hint and dur_sec == 0:
+            dur_sec = 45
+            dur_txt = dur_txt or "Short"
+        score, vpd = _compute_viral_score(views, eff_age, dur_sec)
+        clip_kind = "short_clip" if (is_short_hint or (0 < dur_sec <= 90)) else ("mini_clip" if 0 < dur_sec <= 240 else "long_video")
+        seen_ids.add(vid)
+        items.append({
+            "videoId": vid,
+            "platform": "YouTube",
+            "title": html_lib.unescape(title)[:130],
+            "channel": html_lib.unescape(channel or "YouTube Creator")[:60],
+            "publishedText": pub_txt or "Recent",
+            "ageDays": round(eff_age, 2),
+            "durationText": dur_txt or "",
+            "durationSec": dur_sec,
+            "clipKind": clip_kind,
+            "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+            "url": f"https://www.youtube.com/shorts/{vid}" if clip_kind == "short_clip" else f"https://www.youtube.com/watch?v={vid}",
+            "views": views,
+            "viewsText": views_txt or f"{views:,} views",
+            "viewsPerDay": vpd,
+            "viralScore": score,
+            "query": query,
+            "likes": 0,
+        })
+
+    def walk(node: object) -> None:
+        if isinstance(node, dict):
+            vr = node.get("videoRenderer")
+            if isinstance(vr, dict):
+                vid = (vr.get("videoId") or "").strip()
+                title = "".join(r.get("text", "") for r in vr.get("title", {}).get("runs", [])).strip()
+                views_txt = (
+                    vr.get("viewCountText", {}).get("simpleText")
+                    or vr.get("shortViewCountText", {}).get("simpleText")
+                    or ""
+                )
+                pub_txt = vr.get("publishedTimeText", {}).get("simpleText") or ""
+                dur_txt = vr.get("lengthText", {}).get("simpleText") or ""
+                channel = "".join(r.get("text", "") for r in vr.get("ownerText", {}).get("runs", [])).strip()
+                nav_url = str(vr.get("navigationEndpoint", {}).get("commandMetadata", {}).get("webCommandMetadata", {}).get("url", ""))
+                add_clip(vid, title, channel, views_txt, pub_txt, dur_txt, is_short_hint="/shorts/" in nav_url)
+                return
+
+            # Also parse YouTube Shorts shelf cards (`shortsLockupViewModel`)
+            sl = node.get("shortsLockupViewModel")
+            if isinstance(sl, dict):
+                vid = (
+                    sl.get("onTap", {})
+                    .get("innertubeCommand", {})
+                    .get("reelWatchEndpoint", {})
+                    .get("videoId", "")
+                    .strip()
+                )
+                if not vid:
+                    m_vid = re.search(r"([A-Za-z0-9_-]{11})", str(sl.get("entityId", "")))
+                    if m_vid:
+                        vid = m_vid.group(1)
+                meta = sl.get("overlayMetadata", {})
+                title = str(meta.get("primaryText", {}).get("content", "")).strip()
+                views_txt = str(meta.get("secondaryText", {}).get("content", "")).strip()
+                add_clip(vid, title, "YouTube Shorts", views_txt, "Recent Short", "Short", is_short_hint=True)
+                return
+
+            for val in node.values():
+                if isinstance(val, (dict, list)):
+                    walk(val)
+        elif isinstance(node, list):
+            for el in node:
+                walk(el)
+
+    walk(data)
+    items.sort(key=lambda x: (x["viralScore"], x["viewsPerDay"], x["views"]), reverse=True)
+    return items
+
+
+def fetch_youtube_competitor_no_key(query: str, max_results: int = 10) -> list[dict[str, Any]]:
+    """Zero-API-key YouTube Shorts & video scanner (same ytInitialData method as yt-ranking-tracker)."""
+    if not query:
+        return []
+    encoded = urllib.parse.quote_plus(query)
+    collected: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for sp in (YT_SP_MONTH_VIEWS, YT_SP_MONTH_RECENT):
+        url = f"https://www.youtube.com/results?search_query={encoded}&sp={sp}"
+        try:
+            page_html = _fetch_yt_html(url, timeout=18)
+            rows = _parse_yt_initial_data(page_html, query)
+            for r in rows:
+                if r["videoId"] not in seen:
+                    seen.add(r["videoId"])
+                    collected.append(r)
+        except Exception:
+            continue
+        if len(collected) >= max_results:
+            break
+    collected.sort(key=lambda x: (x["viralScore"], x["viewsPerDay"], x["views"]), reverse=True)
+    return collected[:max_results]
+
+
+def fetch_youtube_competitor_clips(api_key: str, query: str, max_results: int = 8) -> list[dict[str, Any]]:
     if not api_key or not query:
         return []
     search_url = (
@@ -804,7 +1017,9 @@ def main() -> int:
 
     yt_api_key = os.getenv("YOUTUBE_API_KEY", "").strip()
     if yt_api_key:
-        print("YOUTUBE_API_KEY detected: fetching live competitor YouTube Shorts for active campaigns...")
+        print("YOUTUBE_API_KEY detected: using official YouTube Data API v3 for competitor clips.")
+    else:
+        print("Using zero-API-key YouTube ytInitialData scanner (like yt-ranking-tracker) for competitor Shorts!")
 
     campaigns: list[dict[str, Any]] = []
     errors = 0
@@ -816,10 +1031,32 @@ def main() -> int:
             item["lastSyncedAt"] = now_iso
             item["isNew"] = (prev is None) if len(prev_map) > 0 else False
 
-            if yt_api_key and item["status"] == "live":
-                q = (item.get("competitorSearch") or {}).get("query", "")
-                yt_clips = fetch_youtube_competitor_clips(yt_api_key, q, max_results=6)
-                item["competitorClips"] = yt_clips or (prev.get("competitorClips", []) if prev else [])
+            if item["status"] == "live":
+                cs = item.get("competitorSearch") or {}
+                q = cs.get("query", "")
+                if yt_api_key:
+                    yt_clips = fetch_youtube_competitor_clips(yt_api_key, q, max_results=10)
+                else:
+                    # Prefer hashtag query; also fallback to creator clips if sparse
+                    yt_clips = fetch_youtube_competitor_no_key(q, max_results=10)
+                    if len(yt_clips) < 4 and item.get("creator"):
+                        extra = fetch_youtube_competitor_no_key(f"{item['creator']} clips", max_results=6)
+                        seen_vids = {v["videoId"] for v in yt_clips}
+                        for ev in extra:
+                            if ev["videoId"] not in seen_vids:
+                                yt_clips.append(ev)
+                                seen_vids.add(ev["videoId"])
+                        yt_clips = yt_clips[:10]
+
+                prev_clips = prev.get("competitorClips", []) if prev else []
+                prev_vids = {v.get("videoId") for v in prev_clips}
+                if yt_clips:
+                    for v in yt_clips:
+                        v["isNew"] = (v.get("videoId") not in prev_vids) if prev_vids else False
+                        v.setdefault("firstSeenAt", now_iso)
+                    item["competitorClips"] = yt_clips
+                else:
+                    item["competitorClips"] = prev_clips
             elif prev and prev.get("competitorClips"):
                 item["competitorClips"] = prev.get("competitorClips", [])
 

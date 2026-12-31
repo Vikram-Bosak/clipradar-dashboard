@@ -298,12 +298,156 @@
     renderKPIs();
     renderCategories();
     renderCampaigns();
+    renderClippersFeed();
     renderWatchlist();
     renderEarnings();
     renderSettings();
     renderAlertBanner();
     renderAlertsDrawer();
     if (state.openCampaignId) openDetailDrawer(state.openCampaignId);
+  }
+
+  function getAllCompetitorVideos() {
+    const out = [];
+    const liveCampaigns = (state.payload?.campaigns || []).filter((c) => c.status === "live");
+    for (const c of liveCampaigns) {
+      for (const v of c.competitorClips || []) {
+        out.push({
+          ...v,
+          campaignId: c.id,
+          campaignSlug: c.slug,
+          campaignTitle: c.title,
+          campaignCategory: c.primaryCategory,
+          campaignTag: (c.hashtags || [])[0] || "",
+          csLinks: c.competitorSearch?.links || {},
+        });
+      }
+    }
+    return out;
+  }
+
+  function buildYtVideoCardHtml(v, showCampaignChip = true) {
+    const score = Number(v.viralScore || 0);
+    const kind = v.clipKind || "long_video";
+    const kindLabel = kind === "short_clip" ? "SHORT" : kind === "mini_clip" ? "MINI" : "VIDEO";
+    const kindCls = kind === "short_clip" ? "" : kind === "mini_clip" ? "mini" : "long";
+    const isSaved = (state.inspo[v.campaignId] || []).some((x) => x.url === v.url);
+    const dur = v.durationText || (kind === "short_clip" ? "Short" : "");
+    const viewsLabel = v.viewsText || (v.views ? `${fmtNum(v.views)} views` : "—");
+    const vpdLabel = v.viewsPerDay ? `${fmtNum(v.viewsPerDay)}/day` : "";
+
+    return `
+      <article class="yt-card ${v.isNew ? "is-new" : ""}">
+        <a class="yt-thumb-link" href="${esc(v.url)}" target="_blank" rel="noopener">
+          <img src="${esc(v.thumbnail)}" alt="${esc(v.title)}" loading="lazy" />
+          <div class="yt-play-hover"><div class="yt-play-circle">▶</div></div>
+          <div class="yt-top-badges">
+            <span class="yt-score-pill ${score < 50 ? "mid" : ""}">🔥 ${score}</span>
+            <div style="display:flex;gap:4px;">
+              ${v.isNew ? `<span class="badge badge-new">NEW</span>` : ""}
+              <span class="yt-kind-pill ${kindCls}">${kindLabel}</span>
+            </div>
+          </div>
+          ${dur ? `<span class="yt-dur-pill">${esc(dur)}</span>` : ""}
+        </a>
+        <div class="yt-body">
+          <a class="yt-title" href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.title)}</a>
+          <div class="yt-channel">
+            <span>${esc(v.channel || "YouTube Creator")}</span>
+            <span>${esc(v.publishedText || "")}</span>
+          </div>
+          <div class="yt-stats">
+            <strong>${esc(viewsLabel)}</strong>
+            ${vpdLabel ? `· <span>${esc(vpdLabel)}</span>` : ""}
+          </div>
+          ${showCampaignChip ? `<button class="yt-camp-chip" data-cf-open-camp="${esc(v.campaignId)}">${esc(v.campaignSlug)} ${esc(v.campaignTag)}</button>` : ""}
+          <div class="yt-actions">
+            <a class="btn btn-sm btn-primary" href="${esc(v.url)}" target="_blank" rel="noopener">▶ देखें</a>
+            <div class="btn-row-tight">
+              <button class="btn btn-sm btn-ghost" data-cf-save="${esc(v.videoId)}" data-cf-camp="${esc(v.campaignId)}" data-cf-url="${esc(v.url)}" data-cf-title="${esc(v.title)}" title="Save inspiration">${isSaved ? "✅" : "⭐"}</button>
+              ${v.csLinks?.instagramTag ? `<a class="btn btn-sm btn-ghost" href="${esc(v.csLinks.instagramTag)}" target="_blank" rel="noopener" title="IG Reels">IG</a>` : ""}
+              ${v.csLinks?.tiktokTag ? `<a class="btn btn-sm btn-ghost" href="${esc(v.csLinks.tiktokTag)}" target="_blank" rel="noopener" title="TikTok">TT</a>` : ""}
+            </div>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function bindYtVideoEvents(container) {
+    container.querySelectorAll("[data-cf-open-camp]").forEach((btn) => {
+      btn.addEventListener("click", () => openDetailDrawer(btn.dataset.cfOpenCamp));
+    });
+    container.querySelectorAll("[data-cf-save]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cid = btn.dataset.cfCamp;
+        const url = btn.dataset.cfUrl;
+        const note = btn.dataset.cfTitle.slice(0, 60);
+        const arr = state.inspo[cid] || [];
+        const exists = arr.findIndex((x) => x.url === url);
+        if (exists >= 0) {
+          arr.splice(exists, 1);
+          showToast("Saved inspiration से हटाया");
+        } else {
+          arr.unshift({ url, note, platform: "YT Short", savedAt: new Date().toISOString() });
+          showToast("⭐ Inspiration save हो गई!");
+        }
+        state.inspo[cid] = arr;
+        saveStore(STORE_KEYS.inspo, state.inspo);
+        renderClippersFeed();
+        if (state.openCampaignId === cid) openDetailDrawer(cid, "otherClippersSection");
+      });
+    });
+  }
+
+  function renderClippersFeed() {
+    const grid = $("cfGrid");
+    if (!grid) return;
+    const allVideos = getAllCompetitorVideos();
+    $("clippersFeedCount").textContent = allVideos.length;
+
+    // Populate campaign selector once while preserving current value
+    const campSel = $("cfCampaign");
+    const curCamp = campSel.value || "all";
+    const liveCampaigns = (state.payload?.campaigns || []).filter((c) => c.status === "live");
+    campSel.innerHTML = `<option value="all">Campaign: सभी Live (${allVideos.length} videos)</option>` +
+      liveCampaigns.map((c) => `<option value="${esc(c.id)}">${esc(c.slug)} (${(c.competitorClips || []).length} clips)</option>`).join("");
+    if ([...campSel.options].some((o) => o.value === curCamp)) campSel.value = curCamp;
+
+    const q = $("cfSearch").value.trim().toLowerCase();
+    const campFilter = campSel.value;
+    const catFilter = $("cfCategory").value;
+    const kindFilter = $("cfKind").value;
+    const sortBy = $("cfSort").value;
+
+    let list = allVideos.filter((v) => {
+      if (campFilter !== "all" && v.campaignId !== campFilter) return false;
+      if (catFilter !== "all" && v.campaignCategory !== catFilter) return false;
+      if (kindFilter === "new_only" && !v.isNew) return false;
+      if (["short_clip", "mini_clip", "long_video"].includes(kindFilter) && v.clipKind !== kindFilter) return false;
+      if (q) {
+        const hay = `${v.title} ${v.channel} ${v.campaignTitle} ${v.campaignSlug} ${v.campaignTag} ${v.query}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    list.sort((a, b) => {
+      if (sortBy === "vpd") return Number(b.viewsPerDay || 0) - Number(a.viewsPerDay || 0);
+      if (sortBy === "views") return Number(b.views || 0) - Number(a.views || 0);
+      if (sortBy === "newest") return Number(a.ageDays || 999) - Number(b.ageDays || 999);
+      return Number(b.viralScore || 0) - Number(a.viralScore || 0);
+    });
+
+    $("cfCount").textContent = `${list.length} auto-fetched videos दिख रहे हैं (${liveCampaigns.length} live campaigns से)`;
+    if (!list.length) {
+      grid.innerHTML = "";
+      $("cfEmpty").classList.remove("hidden");
+      return;
+    }
+    $("cfEmpty").classList.add("hidden");
+    grid.innerHTML = list.map((v) => buildYtVideoCardHtml(v, true)).join("");
+    bindYtVideoEvents(grid);
   }
 
   function renderKPIs() {
@@ -656,16 +800,14 @@
     const savedInspo = state.inspo[id] || [];
 
     const ytGridHtml = ytClips.length
-      ? `<div class="clippers-grid">${ytClips.map((v) => `
-          <a class="clip-ref-card" href="${esc(v.url)}" target="_blank" rel="noopener">
-            <img class="clip-ref-thumb" src="${esc(v.thumbnail)}" alt="${esc(v.title)}" loading="lazy" />
-            <div class="clip-ref-info">
-              <div class="clip-ref-title">${esc(v.title)}</div>
-              <div class="clip-ref-meta">${esc(v.channel)} · ${fmtNum(v.views)} views</div>
-            </div>
-          </a>
-        `).join("")}</div>`
-      : `<p class="muted" style="margin-top:8px;font-size:12px;">💡 नीचे के 1-click बटन से तुरंत YouTube Shorts, Instagram Reels &amp; TikTok पर इस campaign के <code>${esc(cs.query)}</code> clips देखें। <em>(GitHub Secret में free <code>YOUTUBE_API_KEY</code> डालते ही top YouTube Shorts यहाँ सीधे thumbnail + views के साथ दिखने लगेंगे!)</em></p>`;
+      ? `<div class="yt-video-grid compact">${ytClips.map((v) => buildYtVideoCardHtml({
+          ...v,
+          campaignId: c.id,
+          campaignSlug: c.slug,
+          campaignTag: (c.hashtags || [])[0] || "",
+          csLinks: cs.links || {},
+        }, false)).join("")}</div>`
+      : `<p class="muted" style="margin-top:8px;font-size:12px;">💡 इस campaign के लिए अभी अगले auto-sync में YouTube Shorts अपने-आप आ जाएंगे। तब तक नीचे के 1-click बटन से तुरंत YouTube/IG/TikTok पर देखें!</p>`;
 
     const inspoListHtml = savedInspo.length
       ? `<div class="saved-inspo-list">${savedInspo.map((item, idx) => `
@@ -825,6 +967,8 @@
         openDetailDrawer(id, "otherClippersSection");
       });
     });
+
+    bindYtVideoEvents($("drawerBody"));
 
     $("detailOverlay").classList.remove("hidden");
     $("detailDrawer").classList.remove("hidden");
@@ -996,6 +1140,21 @@
     $("btnResetFilters").addEventListener("click", resetAllFilters);
     $("btnEmptyReset").addEventListener("click", resetAllFilters);
     $("trackerStatusFilter").addEventListener("change", renderWatchlist);
+
+    // Clippers Video Feed Filters
+    ["cfSearch", "cfCampaign", "cfCategory", "cfKind", "cfSort"].forEach((id) => {
+      $(id)?.addEventListener(id === "cfSearch" ? "input" : "change", renderClippersFeed);
+    });
+    const resetCf = () => {
+      $("cfSearch").value = "";
+      $("cfCampaign").value = "all";
+      $("cfCategory").value = "all";
+      $("cfKind").value = "all";
+      $("cfSort").value = "score";
+      renderClippersFeed();
+    };
+    $("btnCfReset")?.addEventListener("click", resetCf);
+    $("btnCfEmptyReset")?.addEventListener("click", resetCf);
 
     // Drawers & Modals
     $("btnCloseDrawer").addEventListener("click", closeDrawers);

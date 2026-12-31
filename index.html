@@ -48,6 +48,7 @@
     <!-- Primary Workspace Tabs -->
     <nav class="main-tabs" role="tablist">
       <button class="tab-btn active" data-view="campaigns" role="tab">📡 Live Campaigns</button>
+      <button class="tab-btn" data-view="clippers" role="tab">🎬 Clippers Feed <span class="tab-badge" id="clippersFeedCount">0</span></button>
       <button class="tab-btn" data-view="watchlist" role="tab">⭐ मेरा Tracker <span class="tab-badge" id="trackerCount">0</span></button>
       <button class="tab-btn" data-view="earnings" role="tab">💰 Clips &amp; कमाई</button>
       <button class="tab-btn" data-view="settings" role="tab">⚙️ Sync &amp; Backup</button>
@@ -174,6 +175,60 @@
       <div id="emptyState" class="empty-state hidden">
         <p>😕 इस filter के हिसाब से कोई campaign नहीं मिला।</p>
         <button class="btn btn-primary" id="btnEmptyReset">सभी Live Campaigns दिखाएं</button>
+      </div>
+    </section>
+
+    <!-- View: Global Other Clippers Video Feed (YouTube-style) -->
+    <section id="view-clippers" class="view">
+      <div class="section-head">
+        <div>
+          <h2>🎬 दूसरे Clippers के Videos (Auto Feed)</h2>
+          <p class="muted">हर campaign के ज़रूरी hashtags &amp; keywords से <strong>YouTube Shorts &amp; Videos</strong> अपने-आप fetch होते हैं — बिल्कुल YouTube जैसे video interface में देखें (बिना किसी API key के!)।</p>
+        </div>
+        <span class="badge badge-live-dot" id="clippersStatusPill">● AUTO SCAN</span>
+      </div>
+
+      <section class="filters-panel">
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input type="search" id="cfSearch" placeholder="Search करें: video title, channel नाम, campaign, #hashtag…" autocomplete="off" />
+        </div>
+        <div class="filter-row">
+          <select id="cfCampaign" aria-label="Campaign">
+            <option value="all">Campaign: सभी Live</option>
+          </select>
+          <select id="cfCategory" aria-label="Category">
+            <option value="all">Niche: सभी</option>
+            <option value="podcast">🎙️ Podcast</option>
+            <option value="logo">🏷️ Logo / Brand</option>
+            <option value="gaming">🎮 Gaming / GTA</option>
+            <option value="youtuber">📺 YouTubers &amp; Streamers</option>
+          </select>
+          <select id="cfKind" aria-label="Video Type">
+            <option value="all">Type: सभी Videos</option>
+            <option value="short_clip">⚡ सिर्फ़ Shorts (≤90s)</option>
+            <option value="mini_clip">🎬 Mini Clips (≤4m)</option>
+            <option value="long_video">📺 Long Videos</option>
+            <option value="new_only">🆕 सिर्फ़ नए Videos</option>
+          </select>
+          <select id="cfSort" aria-label="Sort">
+            <option value="score">Sort: Viral Score</option>
+            <option value="vpd">Sort: तेज़ Views/Day</option>
+            <option value="views">Sort: सबसे ज़्यादा Views</option>
+            <option value="newest">Sort: सबसे नया (Recent)</option>
+          </select>
+          <button class="btn btn-sm btn-ghost" id="btnCfReset">Reset</button>
+        </div>
+        <div class="results-meta">
+          <span id="cfCount">Videos लोड हो रहे हैं…</span>
+          <span class="meta-hint">Source: <strong>Zero-key YouTube Scanner</strong> (ytInitialData — ठीक <code>yt-ranking-tracker</code> जैसा!)</span>
+        </div>
+      </section>
+
+      <div id="cfGrid" class="yt-video-grid"></div>
+      <div id="cfEmpty" class="empty-state hidden">
+        <p>इस filter पर अभी कोई competitor video नहीं मिला।</p>
+        <button class="btn btn-primary" id="btnCfEmptyReset">सभी Videos दिखाएं</button>
       </div>
     </section>
 
