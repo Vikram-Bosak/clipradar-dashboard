@@ -1,8 +1,11 @@
 (() => {
   "use strict";
 
+  const CORE_NICHES = new Set(["podcast", "logo", "gaming", "youtuber"]);
+
   const CATEGORY_META = {
     all: { label: "सभी Campaigns", icon: "🌐", cls: "cat-other" },
+    core: { label: "मेरे मेन Niches", icon: "⭐", cls: "cat-other" },
     podcast: { label: "Podcast", icon: "🎙️", cls: "cat-podcast" },
     logo: { label: "Logo / Watermark", icon: "🏷️", cls: "cat-logo" },
     gaming: { label: "Gaming / GTA", icon: "🎮", cls: "cat-gaming" },
@@ -10,7 +13,8 @@
     sports: { label: "Sports & MMA", icon: "🏀", cls: "cat-sports" },
     music: { label: "Music & Edits", icon: "🎵", cls: "cat-music" },
     reposting: { label: "Reposting", icon: "🔁", cls: "cat-reposting" },
-    business: { label: "Business & Finance", icon: "💼", cls: "cat-business" },
+    business: { label: "Business & Tech", icon: "💼", cls: "cat-business" },
+    entertainment: { label: "Movies / Lifestyle", icon: "🎬", cls: "cat-entertainment" },
     other: { label: "Other", icon: "📦", cls: "cat-other" },
   };
 
@@ -488,7 +492,24 @@
     $("unreadAlertsCount").textContent = getUnreadAlerts().length;
   }
 
+  function renderAgencyOptions() {
+    const sel = $("filterAgency");
+    if (!sel) return;
+    const cur = sel.value || "all";
+    const counts = {};
+    for (const c of getAllCampaigns()) {
+      if (c.status !== "live") continue;
+      const ag = c.agency || (c.source === "reachclipping" ? "Reach" : c.source === "clipfarm" ? "Clip Farm" : c.creator || "Other");
+      counts[ag] = (counts[ag] || 0) + 1;
+    }
+    const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+    sel.innerHTML = `<option value="all">Agency: सभी (${sorted.length})</option>` +
+      sorted.map(([name, cnt]) => `<option value="${esc(name)}">${esc(name)} (${cnt})</option>`).join("");
+    if ([...sel.options].some((o) => o.value === cur)) sel.value = cur;
+  }
+
   function renderCategories() {
+    renderAgencyOptions();
     const statusMode = $("filterStatus").value;
     const sourceMode = $("filterSource")?.value || "all";
     const pool = getAllCampaigns().filter((c) => {
@@ -496,22 +517,25 @@
       if (sourceMode !== "all" && c.source !== sourceMode) return false;
       return true;
     });
-    const counts = { all: pool.length };
-    Object.keys(CATEGORY_META).forEach((k) => { if (k !== "all") counts[k] = 0; });
+    const counts = { all: pool.length, core: 0 };
+    Object.keys(CATEGORY_META).forEach((k) => { if (k !== "all" && k !== "core") counts[k] = 0; });
 
     for (const c of pool) {
       const cats = Array.isArray(c.categories) && c.categories.length ? c.categories : [c.primaryCategory || "other"];
-      new Set(cats).forEach((cat) => {
+      const unique = new Set(cats);
+      if ([...unique].some((x) => CORE_NICHES.has(x))) counts.core += 1;
+      unique.forEach((cat) => {
         counts[cat] = (counts[cat] || 0) + 1;
       });
     }
 
     $("categoryBar").innerHTML = Object.keys(CATEGORY_META)
-      .filter((key) => key === "all" || counts[key] > 0 || ["podcast", "logo", "gaming", "youtuber", "sports", "music", "reposting"].includes(key))
+      .filter((key) => key === "all" || key === "core" || counts[key] > 0)
       .map((key) => {
         const meta = CATEGORY_META[key];
         const active = state.activeCategory === key ? "active" : "";
-        return `<button class="cat-chip ${active}" data-cat="${key}">${meta.icon} ${esc(meta.label)} <span class="count">${counts[key] || 0}</span></button>`;
+        const extraCls = key === "core" ? "core-focus" : "";
+        return `<button class="cat-chip ${extraCls} ${active}" data-cat="${key}">${meta.icon} ${esc(meta.label)} <span class="count">${counts[key] || 0}</span></button>`;
       })
       .join("");
 
@@ -527,6 +551,7 @@
   function getFilteredCampaigns() {
     const q = $("searchInput").value.trim().toLowerCase();
     const sourceMode = $("filterSource")?.value || "all";
+    const agencyMode = $("filterAgency")?.value || "all";
     const statusMode = $("filterStatus").value;
     const formatMode = $("filterFormat")?.value || "all";
     const dealType = $("filterDealType").value;
@@ -538,10 +563,17 @@
 
     let list = getAllCampaigns().filter((c) => {
       if (sourceMode !== "all" && c.source !== sourceMode) return false;
+      if (agencyMode !== "all") {
+        const ag = c.agency || (c.source === "reachclipping" ? "Reach" : c.source === "clipfarm" ? "Clip Farm" : c.creator || "Other");
+        if (ag !== agencyMode) return false;
+      }
       if (statusMode !== "all" && c.status !== statusMode) return false;
       if (formatMode !== "all" && (c.campaignFormat || (c.dealType === "pool" ? "pool" : "clipping")) !== formatMode) return false;
 
-      if (state.activeCategory !== "all") {
+      if (state.activeCategory === "core") {
+        const cats = c.categories || [c.primaryCategory];
+        if (!cats.some((x) => CORE_NICHES.has(x))) return false;
+      } else if (state.activeCategory !== "all") {
         const cats = c.categories || [c.primaryCategory];
         if (!cats.includes(state.activeCategory)) return false;
       }
@@ -621,7 +653,7 @@
           <div class="thumb-badges-top">
             <div class="badges-row">
               ${isEnded ? `<span class="badge badge-ended">खत्म</span>` : `<span class="badge badge-live-dot">● LIVE</span>`}
-              ${c.source === "clipfarm" ? `<span class="badge badge-hub-clipfarm">🟠 Clip Farm</span>` : c.source === "reachclipping" ? `<span class="badge badge-hub-reach">🔵 Reach</span>` : `<span class="badge badge-manual">MANUAL</span>`}
+              ${c.source === "clipfarm" ? `<span class="badge badge-hub-clipfarm">🟠 Clip Farm</span>` : c.source === "discover" ? `<span class="badge badge-hub-discover">🟣 ${esc(c.agency || "Discover")}</span>` : c.source === "reachclipping" ? `<span class="badge badge-hub-reach">🔵 Reach</span>` : `<span class="badge badge-manual">MANUAL</span>`}
               ${c.isNew ? `<span class="badge badge-new">नया</span>` : ""}
             </div>
             <span class="badge ${c.dealType === "pool" ? "badge-pool" : "badge-cpm"}">${esc(payShort)}</span>
@@ -1120,6 +1152,7 @@
     $("syncInfoList").innerHTML = `
       <div class="kv-row"><span>आख़िरी Auto-Sync</span><strong class="mono">${esc(state.payload?.updatedAt || "—")}</strong></div>
       <div class="kv-row"><span>कुल Live Campaigns</span><strong>${s.liveCount ?? "—"}</strong></div>
+      <div class="kv-row"><span>🟣 CR Discover (Live)</span><strong>${s.bySource?.discover ?? 0}</strong></div>
       <div class="kv-row"><span>🟠 Clip Farm (Live)</span><strong>${s.bySource?.clipfarm ?? 0}</strong></div>
       <div class="kv-row"><span>🔵 Reach Clipping (Live)</span><strong>${s.bySource?.reachclipping ?? 0}</strong></div>
       <div class="kv-row"><span>पुरानें (Archive)</span><strong>${s.endedCount ?? "—"}</strong></div>
@@ -1155,7 +1188,7 @@
     });
 
     // Filters
-    ["searchInput", "filterSource", "filterStatus", "filterFormat", "filterDealType", "filterPlatform", "filterLogo", "filterApp", "filterBudget", "sortBy"].forEach((id) => {
+    ["searchInput", "filterSource", "filterAgency", "filterStatus", "filterFormat", "filterDealType", "filterPlatform", "filterLogo", "filterApp", "filterBudget", "sortBy"].forEach((id) => {
       $(id)?.addEventListener(id === "searchInput" ? "input" : "change", () => {
         if (id === "filterStatus" || id === "filterSource") renderCategories();
         renderCampaigns();
@@ -1166,6 +1199,7 @@
       state.activeCategory = "all";
       $("searchInput").value = "";
       $("filterSource").value = "all";
+      if ($("filterAgency")) $("filterAgency").value = "all";
       $("filterStatus").value = "live";
       $("filterFormat").value = "all";
       $("filterDealType").value = "all";

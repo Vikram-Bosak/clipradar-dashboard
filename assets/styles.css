@@ -426,10 +426,21 @@ select:focus, input:focus, textarea:focus { border-color: var(--blue); }
 .cat-music { background: rgba(236, 72, 153, 0.22); color: #fbcfe8; border: 1px solid rgba(236, 72, 153, 0.45); }
 .cat-reposting { background: rgba(20, 184, 166, 0.22); color: #99f6e4; border: 1px solid rgba(20, 184, 166, 0.45); }
 .cat-business { background: rgba(99, 102, 241, 0.22); color: #c7d2fe; border: 1px solid rgba(99, 102, 241, 0.45); }
+.cat-entertainment { background: rgba(244, 63, 94, 0.22); color: #fecdd3; border: 1px solid rgba(244, 63, 94, 0.45); }
 .cat-other { background: rgba(148, 163, 184, 0.2); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.35); }
 
 .badge-hub-clipfarm { background: rgba(255, 98, 7, 0.9); color: #fff; }
+.badge-hub-discover { background: rgba(147, 51, 234, 0.9); color: #fff; }
 .badge-hub-reach { background: rgba(21, 138, 243, 0.9); color: #fff; }
+.cat-chip.core-focus {
+  border-color: rgba(250, 204, 21, 0.5);
+  color: #fef08a;
+}
+.cat-chip.core-focus.active {
+  background: rgba(250, 204, 21, 0.18);
+  color: #fef9c3;
+  border-color: rgba(250, 204, 21, 0.8);
+}
 .badge-format { background: rgba(15, 23, 42, 0.85); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.35); }
 
 .badge-logo-banned { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }

@@ -117,10 +117,15 @@
 
         <div class="filter-row">
           <select id="filterSource" aria-label="Hub Source">
-            <option value="all">Hub: सभी (Reach + Clip Farm)</option>
+            <option value="all">Hub: सभी (CR Discover + Clip Farm + Reach)</option>
+            <option value="discover">🟣 Content Rewards Discover</option>
             <option value="clipfarm">🟠 Clip Farm (Content Rewards)</option>
             <option value="reachclipping">🔵 Reach Clipping</option>
-            <option value="manual">🟣 Manual Entry</option>
+            <option value="manual">✨ Manual Entry</option>
+          </select>
+
+          <select id="filterAgency" aria-label="Agency">
+            <option value="all">Agency: सभी Agencies</option>
           </select>
 
           <select id="filterStatus" aria-label="Status">
@@ -232,6 +237,7 @@
             <option value="music">🎵 Music / Song &amp; Edits</option>
             <option value="reposting">🔁 Reposting</option>
             <option value="business">💼 Business &amp; Finance</option>
+            <option value="entertainment">🎬 Movies / Lifestyle</option>
           </select>
           <select id="cfKind" aria-label="Video Type">
             <option value="all">Type: सभी Videos</option>

@@ -64,13 +64,19 @@ CATEGORY_RULES: list[tuple[str, list[str]]] = [
     ("business", [
         "business", "finance", "crypto", "investing", "trading", "startup",
         "venture", "saas", "ai tool", "higgsfield", "boxabl", "pbinvesting",
+        "technology", "ios app", "mobile app", "coaching", "consulting",
+    ]),
+    ("entertainment", [
+        "entertainment", "movie", "movies", "film", "trailer", "tv show",
+        "documentary", "netflix", "lifestyle", "health", "wellness", "beauty",
+        "news", "politics", "current events", "language learning", "education",
     ]),
     ("youtuber", [
         "ishowspeed", "speed", "jasontheween", "jason", "yugi", "yusuf",
         "yusuf7n", "lacy", "yourrage", "silky", "emiru", "marlon", "lanah",
         "hamden sisters", "sisters", "youtuber", "creator", "vlog", "core",
         "tjr", "hunter vess", "pilat", "reach clipping", "stevewilldoit",
-        "bad taste", "sorted food", "jake paul", "fomo", "airrack",
+        "bad taste", "sorted food", "jake paul", "fomo", "airrack", "streamer",
     ]),
 ]
 
@@ -255,10 +261,12 @@ def detect_categories(slug: str, title: str, creator: str, summary_text: str, lo
         primary = "gaming"
     elif "logo" in matched and any(k in primary_blob for k in ("buffalo wild wings", "bww", "expedia", "jbl", "tapcaps", "girlies cup", "boxabl", "kitsch", "modo rips", "topps")):
         primary = "logo"
-    elif "business" in matched and "finance" in secondary_blob:
+    elif "business" in matched and any(k in secondary_blob for k in ("finance", "trading", "technology", "ios app", "mobile app", "business")):
         primary = "business"
     elif "youtuber" in matched:
         primary = "youtuber"
+    elif "entertainment" in matched:
+        primary = "entertainment"
     elif matched:
         primary = matched[0]
     else:
@@ -1051,206 +1059,305 @@ def build_alerts(
 
 
 CLIP_FARM_URL = "https://contentrewards.com/clip-farm"
+DISCOVER_BASE_URL = "https://contentrewards.com/c/discover"
+# Default Discover feed + targeted queries matching user's exact niches
+DISCOVER_QUERIES = ["", "podcast", "gaming", "gta", "watermark", "logo", "ishowspeed", "repost"]
+
+
+def _clean_cr_money_text(text: str) -> str:
+    return re.sub(r"\$\s*\$+", "$", str(text or "")).replace("\u2066", "").replace("\u2069", "").strip()
+
+
+def _extract_cr_campaigns_from_html(page_html: str) -> list[dict[str, Any]]:
+    found: dict[str, dict[str, Any]] = {}
+    for m in re.finditer(r"self\.__next_f\.push\(\[\d+,(\".*?\")\]\)</script>", page_html, re.S):
+        s = m.group(1)
+        if "budgetTotalRaw" not in s:
+            continue
+        try:
+            dec = json.loads(s)
+        except json.JSONDecodeError:
+            continue
+        for cm in re.finditer(r'"campaigns":\[', dec):
+            try:
+                arr, _ = json.JSONDecoder().raw_decode(dec[cm.end() - 1:])
+                if isinstance(arr, list):
+                    for c in arr:
+                        if isinstance(c, dict) and c.get("id") and "budgetTotalRaw" in c:
+                            found[str(c["id"])] = c
+            except (json.JSONDecodeError, ValueError):
+                continue
+    return list(found.values())
+
+
+def _normalize_cr_campaign(raw: dict[str, Any], default_source: str = "discover") -> dict[str, Any] | None:
+    cid = str(raw.get("id") or "").strip()
+    if not cid:
+        return None
+    title = _clean_cr_money_text(raw.get("title") or "")
+    desc = str(raw.get("description") or "").strip()
+    brand = _clean_cr_money_text(raw.get("brand") or "")
+    handle = str(raw.get("organizationProfileHandle") or "").strip().lower()
+    is_clipfarm = handle == "clip-farm" or "clip farm" in brand.lower() or default_source == "clipfarm"
+    source_key = "clipfarm" if is_clipfarm else "discover"
+    source_name = "Clip Farm (Content Rewards)" if is_clipfarm else (f"{brand} (CR Discover)" if brand else "Content Rewards Discover")
+
+    group = raw.get("group") or {}
+    group_name = _clean_cr_money_text(group.get("name") or "")
+    native_cat = str(raw.get("category") or "").strip()
+    raw_type = str(raw.get("type") or "cpm").lower()
+    deal_type = "pool" if "pool" in raw_type or "pool" in title.lower() else "per_view"
+
+    budget_total = float(raw.get("budgetTotalRaw") or 0.0)
+    budget_spent = float(raw.get("budgetSpentRaw") or 0.0)
+    budget_rem = float(
+        raw.get("availableBudgetRaw")
+        if raw.get("availableBudgetRaw") is not None
+        else max(0.0, budget_total - budget_spent)
+    )
+    spent_pct = float(
+        raw.get("progressPercentage")
+        if raw.get("progressPercentage") is not None
+        else (round(min(100.0, (budget_spent / budget_total) * 100.0), 1) if budget_total > 0 else 0.0)
+    )
+
+    rate_raw = _clean_cr_money_text(raw.get("ratePer1kLabel") or "")
+    cpm_val = float(raw.get("payoutSortRaw") or 0.0)
+    cpm = cpm_val if cpm_val > 0 else None
+    max_cents = raw.get("maxPayoutCents")
+    max_payout = round(float(max_cents) / 100.0, 2) if max_cents else None
+    pay_label = (
+        f"{rate_raw} per 1K views"
+        if rate_raw and deal_type != "pool"
+        else (
+            f"${budget_total:,.0f} prize pool"
+            if deal_type == "pool"
+            else (f"${cpm:.2f} per 1K views" if cpm else "Per view")
+        )
+    )
+
+    plat_map = {
+        "tiktok": "TikTok",
+        "instagram": "Instagram",
+        "youtube": "YouTube",
+        "x": "X",
+        "twitter": "X",
+        "facebook": "Facebook",
+    }
+    platforms = []
+    for p in (raw.get("platforms") or []):
+        label = plat_map.get(str(p).lower())
+        if label and label not in platforms:
+            platforms.append(label)
+
+    blob_low = f"{title} {desc} {native_cat}".lower()
+    if "watermark" in blob_low or "logo required" in blob_low or "must include logo" in blob_low:
+        logo_rule = "required"
+    elif "no logo" in blob_low or "without logo" in blob_low:
+        logo_rule = "banned"
+    else:
+        logo_rule = "unspecified"
+
+    creator = (
+        group_name
+        or brand
+        or re.split(r"\s+x\s+|\s+Official|\s+Pool|\s+Clipping|\s+Watermark|\s+Reposting", title, maxsplit=1)[0].strip()
+        or "Content Rewards"
+    )
+    primary_cat, cats = detect_categories(cid, f"{title} {native_cat}", creator, desc, logo_rule)
+
+    # Respect native Content Rewards categories cleanly
+    nc_low = native_cat.lower()
+    if "podcast" in nc_low:
+        if "podcast" not in cats:
+            cats.append("podcast")
+        primary_cat = "podcast"
+    elif nc_low in ("gaming", "roblox", "fortnite", "minecraft", "esports"):
+        if "gaming" not in cats:
+            cats.append("gaming")
+        if primary_cat in ("other", "entertainment"):
+            primary_cat = "gaming"
+    elif nc_low in ("streamer",):
+        if "youtuber" not in cats:
+            cats.append("youtuber")
+        if primary_cat in ("other", "entertainment"):
+            primary_cat = "youtuber"
+    elif nc_low in ("sports",):
+        if "sports" not in cats:
+            cats.append("sports")
+        if primary_cat in ("other", "entertainment"):
+            primary_cat = "sports"
+    elif "music" in nc_low or "hip-hop" in nc_low:
+        if "music" not in cats:
+            cats.append("music")
+        if primary_cat in ("other", "entertainment"):
+            primary_cat = "music"
+    elif nc_low in ("consumer brand", "beauty brand"):
+        if "logo" not in cats:
+            cats.append("logo")
+        if primary_cat in ("other", "entertainment"):
+            primary_cat = "logo"
+    elif nc_low in ("finance", "trading", "business", "technology", "ios app", "mobile app", "coaching & consulting"):
+        if "business" not in cats:
+            cats.append("business")
+        if primary_cat in ("other", "entertainment"):
+            primary_cat = "business"
+    elif nc_low in ("movies & tv", "documentary", "lifestyle", "health & wellness", "news & politics", "politics", "current events", "language learning", "entertainment"):
+        if "entertainment" not in cats:
+            cats.append("entertainment")
+        if primary_cat == "other":
+            primary_cat = "entertainment"
+
+    ordered_cats = [primary_cat] + [x for x in cats if x != primary_cat]
+
+    launched_ms = raw.get("launchedAtMs")
+    launched_iso = ""
+    if launched_ms:
+        try:
+            launched_iso = datetime.fromtimestamp(float(launched_ms) / 1000.0, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        except (ValueError, OSError):
+            launched_iso = ""
+
+    clean_tag_base = re.sub(r"[^A-Za-z0-9]", "", title.split(" ")[0] if source_key == "discover" else creator)[:24]
+    inferred_tags = [f"#{clean_tag_base}"] if clean_tag_base else []
+    for m_hash in re.finditer(r"#([A-Za-z0-9_]{2,35})", f"{title} {desc}"):
+        t = f"#{m_hash.group(1)}"
+        if t not in inferred_tags:
+            inferred_tags.append(t)
+
+    yt_q = re.sub(r"\b(Campaign|Official|Clipping|Pool|Wave\s*\d+|Reposting|x\s+ClipFarm)\b", "", title, flags=re.I)
+    yt_q = re.sub(r'["“”()]+', " ", yt_q)
+    yt_q = re.sub(r"\s+", " ", yt_q).strip()
+
+    req_list = []
+    if desc:
+        for s in re.split(r"(?<=[.!?])\s+", desc.replace("\n", " ").strip()):
+            if s.strip():
+                req_list.append(s.strip())
+    if logo_rule == "required":
+        req_list.append("Brand logo / watermark must be included in the video.")
+    if raw.get("requiresApplication"):
+        req_list.append("Application required before posting (pre-approval needed).")
+    req_list.append(f"Platforms: {', '.join(platforms) or 'Check Content Rewards brief'}.")
+    req_list.append("Full rules & source assets are inside the Content Rewards campaign page (Join to unlock).")
+
+    red_flags = []
+    if raw.get("requiresApplication"):
+        red_flags.append("Pre-approval / Application required before submitting clips.")
+    if logo_rule == "required":
+        red_flags.append("Watermark / Logo MUST stay visible on every clip.")
+    if spent_pct >= 70:
+        red_flags.append(f"Low budget warning: {spent_pct:.1f}% already spent (${budget_rem:,.0f} remaining).")
+    red_flags.append("Other creators' submissions are hidden by Content Rewards (use Other Clippers YT/IG/TT finder below).")
+
+    slug_short = cid[:8]
+    cs = build_competitor_search(title, creator, slug_short, inferred_tags)
+    if yt_q:
+        cs["query"] = yt_q
+        q_enc = urllib.parse.quote_plus(yt_q)
+        cs["links"]["youtubeViral"] = f"https://www.youtube.com/results?search_query={q_enc}&sp=CAMSAggE"
+        cs["links"]["youtubeLatest"] = f"https://www.youtube.com/results?search_query={q_enc}&sp=CAISBAgCEAE%253D"
+
+    return {
+        "id": f"cr:{cid}",
+        "slug": slug_short,
+        "source": source_key,
+        "sourceName": source_name,
+        "agency": brand or ("Clip Farm" if is_clipfarm else "Content Rewards"),
+        "title": title,
+        "creator": creator,
+        "nativeCategory": native_cat,
+        "status": "live",
+        "dealType": deal_type,
+        "campaignFormat": detect_campaign_format(title, desc, deal_type, logo_rule),
+        "requiresApplication": bool(raw.get("requiresApplication")),
+        "isVerified": bool(raw.get("isVerified", False)),
+        "creatorCount": int(raw.get("creatorCountRaw") or 0),
+        "submissionCount": int(raw.get("submissionCountRaw") or 0),
+        "primaryCategory": primary_cat,
+        "categories": ordered_cats,
+        "url": f"https://contentrewards.com/c/campaigns/{cid}",
+        "whopUrl": "https://whop.com/clip-farm-official/" if is_clipfarm else "",
+        "discordUrl": "https://discord.gg/clipfarm" if is_clipfarm else "",
+        "thumbnail": str(raw.get("thumbnail") or ""),
+        "payLabel": pay_label,
+        "cpm": cpm,
+        "minPayout": None,
+        "maxPayout": max_payout,
+        "mvr": None,
+        "budget": {
+            "total": round(budget_total, 2),
+            "spent": round(budget_spent, 2),
+            "remaining": round(budget_rem, 2),
+            "spentPct": round(spent_pct, 2),
+            "currency": "USD",
+            "hasLiveApi": True,
+            "source": "content-rewards",
+            "updatedAt": utc_now_iso(),
+        },
+        "platforms": platforms,
+        "logoRule": logo_rule,
+        "aspectRatio": "9:16",
+        "duration": "Check brief",
+        "captionsRequired": True,
+        "submitWindow": "Check brief",
+        "audienceReq": "See Content Rewards brief",
+        "hashtags": inferred_tags[:4],
+        "requirements": req_list[:10],
+        "finalRules": [],
+        "redFlags": red_flags,
+        "hooks": [],
+        "resources": [
+            {"label": "Clip Farm Page ↗", "url": CLIP_FARM_URL} if is_clipfarm else {"label": "CR Discover ↗", "url": DISCOVER_BASE_URL},
+        ],
+        "competitorSearch": cs,
+        "competitorClips": [],
+        "summary": desc[:320],
+        "faq": "",
+        "launchedAt": launched_iso,
+    }
 
 
 def fetch_clip_farm_campaigns() -> list[dict[str, Any]]:
-    """Fetch public live campaigns from contentrewards.com/clip-farm (Next.js RSC JSON)."""
+    """Fetch public live campaigns from contentrewards.com/clip-farm."""
     req = urllib.request.Request(
         CLIP_FARM_URL,
-        headers={
-            "User-Agent": YT_BROWSER_UA,
-            "Accept-Language": "en-US,en;q=0.9",
-        },
+        headers={"User-Agent": YT_BROWSER_UA, "Accept-Language": "en-US,en;q=0.9"},
     )
     with urllib.request.urlopen(req, timeout=20) as resp:
         page_html = resp.read().decode("utf-8", errors="ignore")
-
-    marker = "initialPage\\\":{\\\"campaigns\\\":["
-    i = page_html.find(marker)
-    if i == -1:
-        print("  Clip Farm initialPage JSON marker not found.", file=sys.stderr)
-        return []
-
-    chunk_start = page_html.rfind("self.__next_f.push(", 0, i)
-    chunk_end = page_html.find("</script>", i)
-    chunk = page_html[chunk_start:chunk_end]
-    m = re.search(r'self\.__next_f\.push\(\[\d+,(".*")\]\)\s*$', chunk, re.S)
-    if not m:
-        print("  Clip Farm push payload regex failed.", file=sys.stderr)
-        return []
-
-    decoded = json.loads(m.group(1))
-    j = decoded.find('"initialPage":')
-    if j == -1:
-        return []
-    page_obj, _ = json.JSONDecoder().raw_decode(decoded[j + len('"initialPage":'):])
-    raw_camps = page_obj.get("campaigns", [])
-
-    # Also inspect public metadata array for status hints (all items in initialPage are live)
-    items: list[dict[str, Any]] = []
+    raw_camps = _extract_cr_campaigns_from_html(page_html)
+    out = []
     for raw in raw_camps:
-        cid = str(raw.get("id") or "").strip()
-        if not cid:
+        item = _normalize_cr_campaign(raw, default_source="clipfarm")
+        if item:
+            out.append(item)
+    return out
+
+
+def fetch_discover_campaigns() -> list[dict[str, Any]]:
+    """Fetch public live campaigns from contentrewards.com/c/discover + niche queries."""
+    dedup: dict[str, dict[str, Any]] = {}
+    for q in DISCOVER_QUERIES:
+        url = f"{DISCOVER_BASE_URL}?q={urllib.parse.quote_plus(q)}" if q else DISCOVER_BASE_URL
+        try:
+            req = urllib.request.Request(
+                url,
+                headers={"User-Agent": YT_BROWSER_UA, "Accept-Language": "en-US,en;q=0.9"},
+            )
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                page_html = resp.read().decode("utf-8", errors="ignore")
+            for raw in _extract_cr_campaigns_from_html(page_html):
+                cid = str(raw.get("id") or "").strip()
+                if not cid or cid in dedup:
+                    continue
+                item = _normalize_cr_campaign(raw, default_source="discover")
+                if item:
+                    dedup[cid] = item
+        except Exception as exc:
+            print(f"  [DISCOVER q={q!r}] WARN: {exc}", file=sys.stderr)
             continue
-        title = str(raw.get("title") or "").strip()
-        desc = str(raw.get("description") or "").strip()
-        group = raw.get("group") or {}
-        group_name = str(group.get("name") or "").strip()
-        native_cat = str(raw.get("category") or "").strip()
-        raw_type = str(raw.get("type") or "cpm").lower()
-        deal_type = "pool" if "pool" in raw_type or "pool" in title.lower() else "per_view"
-
-        budget_total = float(raw.get("budgetTotalRaw") or 0.0)
-        budget_spent = float(raw.get("budgetSpentRaw") or 0.0)
-        budget_rem = float(raw.get("availableBudgetRaw") if raw.get("availableBudgetRaw") is not None else max(0.0, budget_total - budget_spent))
-        spent_pct = float(raw.get("progressPercentage") if raw.get("progressPercentage") is not None else (round(min(100.0, (budget_spent / budget_total) * 100.0), 1) if budget_total > 0 else 0.0))
-
-        rate_raw = str(raw.get("ratePer1kLabel") or "").replace("\u2066", "").replace("\u2069", "").strip()
-        cpm_val = float(raw.get("payoutSortRaw") or 0.0)
-        cpm = cpm_val if cpm_val > 0 else None
-        max_cents = raw.get("maxPayoutCents")
-        max_payout = round(float(max_cents) / 100.0, 2) if max_cents else None
-        pay_label = f"{rate_raw} per 1K views" if rate_raw and deal_type != "pool" else (
-            f"${budget_total:,.0f} prize pool" if deal_type == "pool" else (f"${cpm:.2f} per 1K views" if cpm else "Per view")
-        )
-
-        plat_map = {"tiktok": "TikTok", "instagram": "Instagram", "youtube": "YouTube", "x": "X", "twitter": "X", "facebook": "Facebook"}
-        platforms = []
-        for p in (raw.get("platforms") or []):
-            label = plat_map.get(str(p).lower())
-            if label and label not in platforms:
-                platforms.append(label)
-
-        # Infer logo / watermark rule from title + description
-        blob_low = f"{title} {desc}".lower()
-        if "watermark" in blob_low or "logo required" in blob_low or "must include logo" in blob_low:
-            logo_rule = "required"
-        elif "no logo" in blob_low or "without logo" in blob_low:
-            logo_rule = "banned"
-        else:
-            logo_rule = "unspecified"
-
-        creator = group_name or re.split(r"\s+x\s+|\s+Official|\s+Pool|\s+Clipping|\s+Watermark|\s+Reposting", title, maxsplit=1)[0].strip() or "Clip Farm"
-        primary_cat, cats = detect_categories(cid, f"{title} {native_cat}", creator, desc, logo_rule)
-        # Ensure native Content Rewards category hints are included cleanly
-        if native_cat.lower() in ("podcasts", "podcast") and "podcast" not in cats:
-            cats.append("podcast")
-        if native_cat.lower() == "sports" and "sports" not in cats:
-            cats.append("sports")
-        if native_cat.lower() in ("business", "finance") and "business" not in cats:
-            cats.append("business")
-        if primary_cat == "other" and cats:
-            primary_cat = cats[0]
-
-        launched_ms = raw.get("launchedAtMs")
-        launched_iso = ""
-        if launched_ms:
-            try:
-                launched_iso = datetime.fromtimestamp(float(launched_ms) / 1000.0, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-            except (ValueError, OSError):
-                launched_iso = ""
-
-        # Extract concise search hashtags/keywords from title for Other Clippers finder
-        clean_tag_base = re.sub(r"[^A-Za-z0-9]", "", creator)[:24]
-        inferred_tags = [f"#{clean_tag_base}"] if clean_tag_base else []
-        for m_hash in re.finditer(r"#([A-Za-z0-9_]{2,35})", f"{title} {desc}"):
-            t = f"#{m_hash.group(1)}"
-            if t not in inferred_tags:
-                inferred_tags.append(t)
-
-        # Build sharp YouTube competitor query
-        yt_q = re.sub(r"\b(Campaign|Official|Clipping|Pool|Wave\s*\d+|Reposting|x\s+ClipFarm)\b", "", title, flags=re.I)
-        yt_q = re.sub(r'["“”()]+', " ", yt_q)
-        yt_q = re.sub(r"\s+", " ", yt_q).strip()
-
-        req_list = []
-        if desc:
-            for s in re.split(r"(?<=[.!?])\s+", desc.replace("\n", " ").strip()):
-                if s.strip():
-                    req_list.append(s.strip())
-        if logo_rule == "required":
-            req_list.append("Brand logo / watermark must be included in the video.")
-        if raw.get("requiresApplication"):
-            req_list.append("Application required before posting (pre-approval needed).")
-        req_list.append(f"Platforms: {', '.join(platforms) or 'Check Content Rewards brief'}.")
-        req_list.append("Full rules & source assets are inside the Content Rewards campaign page (Join to unlock).")
-
-        red_flags = []
-        if raw.get("requiresApplication"):
-            red_flags.append("Pre-approval / Application required before submitting clips.")
-        if logo_rule == "required":
-            red_flags.append("Watermark / Logo MUST stay visible on every clip.")
-        if spent_pct >= 70:
-            red_flags.append(f"Low budget warning: {spent_pct:.1f}% already spent (${budget_rem:,.0f} remaining).")
-        red_flags.append("Other creators' submissions are hidden by Content Rewards (use Other Clippers YT/IG/TT finder below).")
-
-        slug_short = cid[:8]
-        cs = build_competitor_search(title, creator, slug_short, inferred_tags)
-        if yt_q:
-            cs["query"] = yt_q
-            q_enc = urllib.parse.quote_plus(yt_q)
-            cs["links"]["youtubeViral"] = f"https://www.youtube.com/results?search_query={q_enc}&sp=CAMSAggE"
-            cs["links"]["youtubeLatest"] = f"https://www.youtube.com/results?search_query={q_enc}&sp=CAISBAgCEAE%253D"
-
-        items.append({
-            "id": f"clipfarm:{cid}",
-            "slug": slug_short,
-            "source": "clipfarm",
-            "sourceName": "Clip Farm (Content Rewards)",
-            "title": title,
-            "creator": creator,
-            "nativeCategory": native_cat,
-            "status": "live",
-            "dealType": deal_type,
-            "campaignFormat": detect_campaign_format(title, desc, deal_type, logo_rule),
-            "requiresApplication": bool(raw.get("requiresApplication")),
-            "isVerified": bool(raw.get("isVerified", True)),
-            "creatorCount": int(raw.get("creatorCountRaw") or 0),
-            "submissionCount": int(raw.get("submissionCountRaw") or 0),
-            "primaryCategory": primary_cat,
-            "categories": cats,
-            "url": f"https://contentrewards.com/c/campaigns/{cid}",
-            "whopUrl": "https://whop.com/clip-farm-official/",
-            "discordUrl": "https://discord.gg/clipfarm",
-            "thumbnail": str(raw.get("thumbnail") or ""),
-            "payLabel": pay_label,
-            "cpm": cpm,
-            "minPayout": None,
-            "maxPayout": max_payout,
-            "mvr": None,
-            "budget": {
-                "total": round(budget_total, 2),
-                "spent": round(budget_spent, 2),
-                "remaining": round(budget_rem, 2),
-                "spentPct": round(spent_pct, 2),
-                "currency": "USD",
-                "hasLiveApi": True,
-                "source": "content-rewards",
-                "updatedAt": utc_now_iso(),
-            },
-            "platforms": platforms,
-            "logoRule": logo_rule,
-            "aspectRatio": "9:16",
-            "duration": "Check brief",
-            "captionsRequired": True,
-            "submitWindow": "Check brief",
-            "audienceReq": "See Content Rewards brief",
-            "hashtags": inferred_tags[:4],
-            "requirements": req_list[:10],
-            "finalRules": [],
-            "redFlags": red_flags,
-            "hooks": [],
-            "resources": [
-                {"label": "All Clip Farm Campaigns ↗", "url": CLIP_FARM_URL},
-            ],
-            "competitorSearch": cs,
-            "competitorClips": [],
-            "summary": desc[:320],
-            "faq": "",
-            "launchedAt": launched_iso,
-        })
-
-    return items
+    return list(dedup.values())
 
 
 def main() -> int:
@@ -1350,16 +1457,29 @@ def main() -> int:
             if prev:
                 campaigns.append(prev)
 
-    # Sync Clip Farm (Content Rewards) live campaigns
-    print(f"[{now_iso}] Fetching Clip Farm (contentrewards.com/clip-farm)...")
-    try:
-        cf_items = fetch_clip_farm_campaigns()
-        print(f"Found {len(cf_items)} live Clip Farm campaigns.")
-        for c_idx, item in enumerate(cf_items, 1):
-            prev = prev_map.get(item["id"])
+    # Sync Clip Farm + full Content Rewards Discover (deduped by campaign UUID & Reach URLs)
+    seen_cr_ids: set[str] = set()
+    reach_titles_norm = {re.sub(r"[^a-z0-9]", "", (c.get("title") or "").lower()) for c in campaigns if c.get("status") == "live"}
+
+    def ingest_cr_list(label: str, items_list: list[dict[str, Any]], fetch_yt_limit: int = 20) -> None:
+        yt_fetched = 0
+        had_cr_prev = any(k.startswith("cr:") or k.startswith("clipfarm:") for k in prev_map)
+        for c_idx, item in enumerate(items_list, 1):
+            cid = item["id"]
+            if cid in seen_cr_ids:
+                continue
+            # Avoid duplicating a live Reach campaign already listed directly from reachclipping.com
+            tnorm = re.sub(r"[^a-z0-9]", "", (item.get("title") or "").lower())
+            if item.get("agency", "").lower() == "reach" and tnorm in reach_titles_norm:
+                continue
+            seen_cr_ids.add(cid)
+
+            # Match previous state across old "clipfarm:<uuid>" or new "cr:<uuid>" id
+            legacy_id = cid.replace("cr:", "clipfarm:")
+            prev = prev_map.get(cid) or prev_map.get(legacy_id)
             item["firstSeenAt"] = prev.get("firstSeenAt", item.get("launchedAt") or now_iso) if prev else (item.get("launchedAt") or now_iso)
             item["lastSyncedAt"] = now_iso
-            item["isNew"] = (prev is None) if any(k.startswith("clipfarm:") for k in prev_map) else False
+            item["isNew"] = (prev is None) if had_cr_prev else False
 
             # Track budget delta since last sync
             if prev:
@@ -1384,33 +1504,51 @@ def main() -> int:
                 item["budget"].setdefault("totalDelta", 0.0)
                 item["budget"].setdefault("changedAt", "")
 
-            # Fetch zero-key YouTube competitor Shorts/videos for Clip Farm campaigns too
-            q = (item.get("competitorSearch") or {}).get("query", "")
-            if yt_api_key:
-                yt_clips = fetch_youtube_competitor_clips(yt_api_key, q, max_results=8)
-            else:
-                yt_clips = fetch_youtube_competitor_no_key(q, max_results=8)
+            # Prioritize zero-key YouTube competitor Shorts for core niches (keeps sync super fast!)
             prev_clips = prev.get("competitorClips", []) if prev else []
-            prev_vids = {v.get("videoId") for v in prev_clips}
-            if yt_clips:
-                for v in yt_clips:
-                    v["isNew"] = (v.get("videoId") not in prev_vids) if prev_vids else False
-                    v.setdefault("firstSeenAt", now_iso)
-                item["competitorClips"] = yt_clips
+            is_core = item["primaryCategory"] in ("podcast", "logo", "gaming", "youtuber", "sports")
+            should_fetch_yt = yt_fetched < fetch_yt_limit and (is_core or not prev_clips)
+            if should_fetch_yt:
+                q = (item.get("competitorSearch") or {}).get("query", "")
+                if yt_api_key:
+                    yt_clips = fetch_youtube_competitor_clips(yt_api_key, q, max_results=6)
+                else:
+                    yt_clips = fetch_youtube_competitor_no_key(q, max_results=6)
+                yt_fetched += 1
+                prev_vids = {v.get("videoId") for v in prev_clips}
+                if yt_clips:
+                    for v in yt_clips:
+                        v["isNew"] = (v.get("videoId") not in prev_vids) if prev_vids else False
+                        v.setdefault("firstSeenAt", now_iso)
+                    item["competitorClips"] = yt_clips
+                else:
+                    item["competitorClips"] = prev_clips
             else:
                 item["competitorClips"] = prev_clips
 
             campaigns.append(item)
-            print(
-                f"  [CLIPFARM {c_idx}/{len(cf_items)}] LIVE  | "
-                f"{item['primaryCategory']:9s} | {item['campaignFormat']:9s} | "
-                f"${item['budget']['remaining']:>8,.0f} left | {len(item['competitorClips']):2d} clips | {item['title'][:38]}"
-            )
+        print(f"  [{label}] Ingested {len(items_list)} campaigns (YT scanned: {yt_fetched}).")
+
+    print(f"[{now_iso}] Fetching Clip Farm (contentrewards.com/clip-farm)...")
+    try:
+        cf_items = fetch_clip_farm_campaigns()
+        ingest_cr_list("CLIPFARM", cf_items, fetch_yt_limit=18)
     except Exception as exc:
         errors += 1
         print(f"  [CLIPFARM] ERROR: {exc}", file=sys.stderr)
         for pid, pval in prev_map.items():
-            if pid.startswith("clipfarm:"):
+            if pval.get("source") == "clipfarm":
+                campaigns.append(pval)
+
+    print(f"[{now_iso}] Fetching Content Rewards Discover (all public + niche queries)...")
+    try:
+        disc_items = fetch_discover_campaigns()
+        ingest_cr_list("DISCOVER", disc_items, fetch_yt_limit=22)
+    except Exception as exc:
+        errors += 1
+        print(f"  [DISCOVER] ERROR: {exc}", file=sys.stderr)
+        for pid, pval in prev_map.items():
+            if pval.get("source") == "discover":
                 campaigns.append(pval)
 
     if not campaigns:
