@@ -1270,6 +1270,115 @@ select:focus, input:focus, textarea:focus { border-color: var(--blue); }
   white-space: pre;
 }
 
+/* Light / Day Mode Theme */
+[data-theme="light"] {
+  --bg: #f1f5f9;
+  --bg-elev: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f8fafc;
+  --border: rgba(15, 23, 42, 0.12);
+  --border-strong: rgba(15, 23, 42, 0.24);
+  --text: #0f172a;
+  --muted: #475569;
+  --dim: #64748b;
+  --blue: #0284c7;
+  --shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+}
+[data-theme="light"] .bg-glow {
+  background:
+    radial-gradient(640px 360px at 12% 0%, rgba(14, 165, 233, 0.10), transparent 60%),
+    radial-gradient(560px 340px at 88% 8%, rgba(168, 85, 247, 0.08), transparent 60%);
+}
+[data-theme="light"] .topbar {
+  background: rgba(255, 255, 255, 0.9);
+}
+[data-theme="light"] .badge-live {
+  background: rgba(22, 163, 74, 0.12);
+  color: #15803d;
+  border-color: rgba(22, 163, 74, 0.35);
+}
+[data-theme="light"] .tab-badge,
+[data-theme="light"] .pill-count {
+  background: rgba(2, 132, 199, 0.14);
+  color: #0369a1;
+}
+[data-theme="light"] .cat-chip.active {
+  background: rgba(2, 132, 199, 0.14);
+  color: #0c4a6e;
+  border-color: rgba(2, 132, 199, 0.55);
+}
+[data-theme="light"] .cat-chip.core-focus {
+  color: #854d0e;
+  border-color: rgba(202, 138, 4, 0.55);
+  background: rgba(254, 249, 195, 0.7);
+}
+[data-theme="light"] .cat-chip.core-focus.active {
+  background: #fef08a;
+  color: #713f12;
+}
+[data-theme="light"] .time-chip.active {
+  background: rgba(22, 163, 74, 0.14);
+  color: #14532d;
+  border-color: rgba(22, 163, 74, 0.55);
+}
+[data-theme="light"] .date-pick-wrap input[type="date"],
+[data-theme="light"] input[type="date"] {
+  color-scheme: light;
+}
+[data-theme="light"] .budget-box {
+  background: #f8fafc;
+}
+[data-theme="light"] .card-thumb-overlay {
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.05) 60%);
+}
+[data-theme="light"] .req-hi { color: #0f172a; }
+[data-theme="light"] .checklist li { color: #1e293b; }
+[data-theme="light"] .yt-stats strong { color: #1e293b; }
+[data-theme="light"] .cat-podcast { color: #6b21a8; background: rgba(168, 85, 247, 0.14); }
+[data-theme="light"] .cat-logo { color: #92400e; background: rgba(245, 158, 11, 0.18); }
+[data-theme="light"] .cat-gaming { color: #166534; background: rgba(34, 197, 94, 0.15); }
+[data-theme="light"] .cat-youtuber { color: #075985; background: rgba(56, 189, 248, 0.18); }
+[data-theme="light"] .cat-sports { color: #9a3412; background: rgba(249, 115, 22, 0.16); }
+[data-theme="light"] .cat-music { color: #9d174d; background: rgba(236, 72, 153, 0.15); }
+[data-theme="light"] .cat-reposting { color: #115e59; background: rgba(20, 184, 166, 0.16); }
+[data-theme="light"] .cat-business { color: #3730a3; background: rgba(99, 102, 241, 0.15); }
+[data-theme="light"] .cat-entertainment { color: #9f1239; background: rgba(244, 63, 94, 0.15); }
+[data-theme="light"] .badge-logo-banned { color: #b91c1c; background: rgba(239, 68, 68, 0.12); }
+[data-theme="light"] .badge-logo-ok { color: #15803d; background: rgba(34, 197, 94, 0.14); }
+[data-theme="light"] .badge-cpm { color: #0369a1; background: rgba(2, 132, 199, 0.14); }
+[data-theme="light"] .badge-pool { color: #3730a3; background: rgba(99, 102, 241, 0.14); }
+[data-theme="light"] .opp-strong { color: #166534; background: rgba(34, 197, 94, 0.16); }
+[data-theme="light"] .opp-ok { color: #92400e; background: rgba(245, 158, 11, 0.18); }
+[data-theme="light"] .opp-skip { color: #475569; background: rgba(148, 163, 184, 0.25); }
+[data-theme="light"] .launch-stamp { color: #15803d; background: rgba(22, 163, 74, 0.1); }
+[data-theme="light"] .launch-stamp.old { color: #64748b; background: rgba(148, 163, 184, 0.14); }
+[data-theme="light"] .account-route-pill { color: #5b21b6; background: rgba(139, 92, 246, 0.12); }
+[data-theme="light"] .eta-urgent { color: #b91c1c; }
+[data-theme="light"] .eta-mid { color: #92400e; }
+[data-theme="light"] .eta-safe { color: #15803d; }
+[data-theme="light"] .delta-burn { color: #b45309; }
+[data-theme="light"] .delta-up { color: #15803d; }
+[data-theme="light"] .detail-section.danger { background: rgba(254, 226, 226, 0.55); border-color: rgba(239, 68, 68, 0.35); }
+[data-theme="light"] .detail-section.danger h3 { color: #b91c1c; }
+[data-theme="light"] .detail-section.clippers { background: rgba(224, 242, 254, 0.55); }
+[data-theme="light"] .copy-chip { color: #0369a1; background: rgba(2, 132, 199, 0.1); }
+[data-theme="light"] .caption-preview,
+[data-theme="light"] .code-block { background: #f8fafc; color: #0f172a; }
+[data-theme="light"] .preset-btn.hot { color: #713f12; background: linear-gradient(135deg, rgba(253, 224, 71, 0.45), rgba(134, 239, 172, 0.35)); }
+[data-theme="light"] .toast { background: #0f172a; color: #fff; }
+[data-theme="light"] .floating-timer { background: #ffffff; color: #0f172a; }
+[data-theme="light"] .floating-timer .ft-clock { color: #0f172a; }
+[data-theme="light"] .floating-timer .ft-meta strong { color: #0f172a; }
+[data-theme="light"] .floating-timer.urgent { background: #fef3c7; }
+[data-theme="light"] .floating-timer.expired { background: #fee2e2; }
+[data-theme="light"] .yt-camp-chip { color: #0369a1; background: rgba(2, 132, 199, 0.1); }
+[data-theme="light"] .btn-ghost { background: rgba(15, 23, 42, 0.04); }
+[data-theme="light"] .btn-ghost:hover { background: rgba(15, 23, 42, 0.09); }
+[data-theme="light"] .lang-btn.active { background: rgba(2, 132, 199, 0.16); color: #0c4a6e; }
+[data-theme="light"] .alert-banner { background: linear-gradient(90deg, rgba(254, 243, 199, 0.9), rgba(224, 242, 254, 0.9)); }
+[data-theme="light"] .alert-item.unread { background: rgba(2, 132, 199, 0.08); }
+[data-theme="light"] .data-table th { background: #f1f5f9; color: #334155; }
+
 .footer {
   text-align: center;
   padding: 28px 20px 40px;

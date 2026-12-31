@@ -36,6 +36,7 @@
     checks: "clipradar_checks_v1",
     lang: "clipradar_lang_v1",
     inspo: "clipradar_inspo_v1",
+    theme: "clipradar_theme_v1",
   };
 
   const state = {
@@ -1512,6 +1513,22 @@
   }
 
   function bindEvents() {
+    // Day / Night (Light / Dark) Mode Toggle
+    const applyTheme = (mode) => {
+      const isLight = mode === "light";
+      document.documentElement.setAttribute("data-theme", isLight ? "light" : "dark");
+      if ($("themeIcon")) $("themeIcon").textContent = isLight ? "🌙" : "☀️";
+      if ($("themeText")) $("themeText").textContent = isLight ? "Night" : "Day";
+      try { localStorage.setItem(STORE_KEYS.theme, isLight ? "light" : "dark"); } catch {}
+    };
+    applyTheme(localStorage.getItem(STORE_KEYS.theme) || "dark");
+    $("btnThemeToggle")?.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") || "dark";
+      const next = cur === "light" ? "dark" : "light";
+      applyTheme(next);
+      showToast(next === "light" ? "☀️ Day (Light) Mode चालू!" : "🌙 Night (Dark) Mode चालू!");
+    });
+
     // Language toggle
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.lang === state.lang);
