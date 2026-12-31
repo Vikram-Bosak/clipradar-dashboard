@@ -58,6 +58,8 @@
     checks: loadStore(STORE_KEYS.checks, {}),
     inspo: loadStore(STORE_KEYS.inspo, {}),
     openCampaignId: null,
+    prevView: "campaigns",
+    showAllAgencies: false,
   };
 
   const $ = (id) => document.getElementById(id);
@@ -753,18 +755,49 @@
 
   function renderAgencyOptions() {
     const sel = $("filterAgency");
-    if (!sel) return;
-    const cur = sel.value || "all";
+    const bar = $("agencyBar");
+    const cur = sel?.value || "all";
+    const statusMode = $("filterStatus")?.value || "live";
     const counts = {};
+    let totalLive = 0;
     for (const c of getAllCampaigns()) {
-      if (c.status !== "live") continue;
+      if (statusMode !== "all" && c.status !== statusMode) continue;
+      totalLive += 1;
       const ag = c.agency || (c.source === "reachclipping" ? "Reach" : c.source === "clipfarm" ? "Clip Farm" : c.creator || "Other");
       counts[ag] = (counts[ag] || 0) + 1;
     }
     const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
-    sel.innerHTML = `<option value="all">Agency: सभी (${sorted.length})</option>` +
-      sorted.map(([name, cnt]) => `<option value="${esc(name)}">${esc(name)} (${cnt})</option>`).join("");
-    if ([...sel.options].some((o) => o.value === cur)) sel.value = cur;
+    if (sel) {
+      sel.innerHTML = `<option value="all">Agency: सभी (${sorted.length})</option>` +
+        sorted.map(([name, cnt]) => `<option value="${esc(name)}">${esc(name)} (${cnt})</option>`).join("");
+      if ([...sel.options].some((o) => o.value === cur)) sel.value = cur;
+    }
+    if (bar) {
+      const visible = state.showAllAgencies ? sorted : sorted.slice(0, 12);
+      const selectedVal = sel?.value || "all";
+      const moreBtn = sorted.length > 12
+        ? `<button class="agency-chip" id="btnToggleMoreAgencies">${state.showAllAgencies ? "कम दिखाएं ▲" : `+${sorted.length - 12} और Agencies ▼`}</button>`
+        : "";
+      bar.innerHTML =
+        `<span class="agency-bar-label">🏢 Agency:</span>` +
+        `<button class="agency-chip ${selectedVal === "all" ? "active" : ""}" data-agency="all">सभी Agencies <span class="count">${totalLive}</span></button>` +
+        visible.map(([name, cnt]) =>
+          `<button class="agency-chip ${selectedVal === name ? "active" : ""}" data-agency="${esc(name)}">${esc(name)} <span class="count">${cnt}</span></button>`
+        ).join("") +
+        moreBtn;
+
+      bar.querySelectorAll("[data-agency]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (sel) sel.value = btn.dataset.agency;
+          renderAgencyOptions();
+          renderCampaigns();
+        });
+      });
+      $("btnToggleMoreAgencies")?.addEventListener("click", () => {
+        state.showAllAgencies = !state.showAllAgencies;
+        renderAgencyOptions();
+      });
+    }
   }
 
   function renderCategories() {
@@ -1002,6 +1035,12 @@
   }
 
   function bindCardEvents(container) {
+    container.querySelectorAll(".card").forEach((card) => {
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("select, button, a, input, label")) return;
+        openDetailDrawer(card.dataset.id);
+      });
+    });
     container.querySelectorAll("[data-open-id]").forEach((btn) => {
       btn.addEventListener("click", () => openDetailDrawer(btn.dataset.openId));
     });
@@ -1083,23 +1122,39 @@
     };
   }
 
+  function showMainView(viewName) {
+    state.activeView = viewName;
+    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === viewName));
+    document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === `view-${viewName}`));
+  }
+
+  function closeDetailPage() {
+    state.openCampaignId = null;
+    const backTo = state.prevView && state.prevView !== "detail" ? state.prevView : "campaigns";
+    showMainView(backTo);
+    if (location.hash.startsWith("#campaign/")) {
+      history.replaceState(null, "", "#");
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   function openDetailDrawer(id, scrollToId = null) {
     const c = getAllCampaigns().find((item) => item.id === id);
     if (!c) return;
+    if (state.activeView !== "detail") {
+      state.prevView = state.activeView;
+    }
     state.openCampaignId = id;
     const meta = CATEGORY_META[c.primaryCategory] || CATEGORY_META.other;
     const b = c.budget || {};
     const t = state.tracker[id] || {};
     const savedChecks = state.checks[id] || {};
+    const agencyName = c.agency || (c.source === "reachclipping" ? "Reach" : c.source === "clipfarm" ? "Clip Farm" : c.creator || "Custom");
+    const payShort = c.cpm ? `$${c.cpm}/1K` : (c.dealType === "pool" ? "Pool Split" : "Per View");
 
-    $("drawerBadges").innerHTML = `
-      <span class="badge ${c.status === "live" ? "badge-live-dot" : "badge-ended"}">${c.status === "live" ? "● LIVE" : "खत्म"}</span>
-      <span class="badge ${meta.cls}">${meta.icon} ${esc(meta.label)}</span>
-      <span class="badge ${c.dealType === "pool" ? "badge-pool" : "badge-cpm"}">${c.dealType === "pool" ? "Pool Split" : "Per-View CPM"}</span>
-      ${logoBadgeHtml(c.logoRule)}
-    `;
-    $("drawerTitle").textContent = c.title;
-    $("drawerCreator").textContent = `${c.creator || c.sourceName} · ${c.payLabel}`;
+    const bd = window.ClipRadarPro?.getScoreBreakdown
+      ? window.ClipRadarPro.getScoreBreakdown(c)
+      : { score: 0, tier: "ok", verdictTitle: "Campaign Overview", verdictSummary: "", reasons: [] };
 
     const reqHtml = (c.requirements || []).length
       ? `<ul class="checklist">${c.requirements.map((r, i) => `
@@ -1145,14 +1200,14 @@
     const savedInspo = state.inspo[id] || [];
 
     const ytGridHtml = ytClips.length
-      ? `<div class="yt-video-grid compact">${ytClips.map((v) => buildYtVideoCardHtml({
+      ? `<div class="yt-video-grid">${ytClips.map((v) => buildYtVideoCardHtml({
           ...v,
           campaignId: c.id,
           campaignSlug: c.slug,
           campaignTag: (c.hashtags || [])[0] || "",
           csLinks: cs.links || {},
         }, false)).join("")}</div>`
-      : `<p class="muted" style="margin-top:8px;font-size:12px;">💡 इस campaign के लिए अभी अगले auto-sync में YouTube Shorts अपने-आप आ जाएंगे। तब तक नीचे के 1-click बटन से तुरंत YouTube/IG/TikTok पर देखें!</p>`;
+      : `<p class="muted" style="margin-top:8px;font-size:13px;">💡 इस campaign के लिए अभी अगले auto-sync में YouTube Shorts अपने-आप आ जाएंगे। तब तक ऊपर के 1-click बटन से तुरंत YouTube/IG/TikTok पर देखें!</p>`;
 
     const inspoListHtml = savedInspo.length
       ? `<div class="saved-inspo-list">${savedInspo.map((item, idx) => `
@@ -1169,7 +1224,7 @@
     const otherClippersHtml = `
       <div class="detail-section clippers" id="otherClippersSection">
         <h3>🕵️ दूसरे Clippers के Videos (Competitor Finder)</h3>
-        <p class="muted" style="font-size:12px;">इस campaign के ज़रूरी hashtags/keywords (<code>${esc(cs.query)}</code>) के हिसाब से public uploaded clips खोजें — देखें दूसरे clippers किस style, hook और caption में वीडियो डाल रहे हैं:</p>
+        <p class="muted" style="font-size:13px;">इस campaign के ज़रूरी hashtags/keywords (<code>${esc(cs.query)}</code>) के हिसाब से public uploaded clips देखें — दूसरे clippers किस style, hook और caption में वीडियो डाल रहे हैं:</p>
         <div class="clippers-links">
           <a class="btn btn-sm btn-primary" href="${esc(cs.links.youtubeViral)}" target="_blank" rel="noopener">▶ YT Shorts (Viral) ↗</a>
           <a class="btn btn-sm btn-ghost" href="${esc(cs.links.youtubeLatest)}" target="_blank" rel="noopener">🕒 YT Shorts (Latest) ↗</a>
@@ -1192,91 +1247,182 @@
     const submitMins = window.ClipRadarPro?.parseMinutesFromWindow(c.submitWindow) || 30;
     const readyCapInitial = window.ClipRadarPro ? window.ClipRadarPro.buildReadyCaption(c, "") : (c.hashtags || []).join(" ");
 
+    const heroHtml = `
+      <div class="detail-hero">
+        <div class="detail-hero-img-wrap">
+          ${c.thumbnail ? `<img src="${esc(c.thumbnail)}" alt="${esc(c.title)}" onerror="this.style.display='none'" />` : ""}
+        </div>
+        <div class="detail-hero-info">
+          <div class="badges-row">
+            <span class="badge ${c.status === "live" ? "badge-live-dot" : "badge-ended"}">${c.status === "live" ? "● LIVE" : "खत्म"}</span>
+            ${window.ClipRadarPro ? window.ClipRadarPro.scoreBadgeHtml(c) : ""}
+            <span class="badge ${c.source === "clipfarm" ? "badge-hub-clipfarm" : c.source === "discover" ? "badge-hub-discover" : c.source === "reachclipping" ? "badge-hub-reach" : "badge-manual"}">🏢 ${esc(agencyName)}</span>
+            <span class="badge ${meta.cls}">${meta.icon} ${esc(meta.label)}</span>
+            ${c.campaignFormat && c.campaignFormat !== "clipping" ? `<span class="badge badge-format">${esc(FORMAT_LABELS[c.campaignFormat] || c.campaignFormat)}</span>` : ""}
+            ${logoBadgeHtml(c.logoRule)}
+            ${c.requiresApplication ? `<span class="badge badge-logo-banned">📝 Apply ज़रूरी</span>` : `<span class="badge badge-logo-ok">⚡ Direct Join</span>`}
+          </div>
+          <h2>${esc(c.title)}</h2>
+          <div class="muted" style="font-size:14px">
+            <strong>${esc(c.creator || c.sourceName)}</strong> · ${esc(c.payLabel)}
+            ${c.creatorCount != null ? ` · 👥 <strong>${fmtNum(c.creatorCount)}</strong> active clippers` : ""}
+            ${c.submissionCount != null ? ` · 🎞️ <strong>${fmtNum(c.submissionCount)}</strong> submissions` : ""}
+          </div>
+          <div class="platforms-row">
+            ${(c.platforms || []).map((p) => `<span class="plat-pill" style="font-size:12.5px;padding:4px 10px">${esc(p)}</span>`).join("")}
+          </div>
+          ${launchStampHtml(c)}
+          <div class="detail-kpi-strip">
+            <div class="spec-item"><span>रेट (Pay)</span><strong>${esc(payShort)}</strong></div>
+            <div class="spec-item"><span>बचा Budget</span><strong>${c.status === "ended" ? "खत्म" : fmtMoney(b.remaining)}</strong></div>
+            <div class="spec-item"><span>कुल Budget</span><strong>${fmtMoney(b.total)}</strong></div>
+            <div class="spec-item"><span>Min Views</span><strong>${c.mvr ? fmtNum(c.mvr) : "—"}</strong></div>
+            <div class="spec-item"><span>Max / Video</span><strong>${c.maxPayout ? fmtMoney(c.maxPayout) : "Pool"}</strong></div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const verdictHtml = `
+      <div class="verdict-banner tier-${esc(bd.tier)}">
+        <div class="verdict-top">
+          <div>
+            <div class="verdict-title">${esc(bd.verdictTitle)}</div>
+            <div class="muted" style="font-size:14px;margin-top:3px">${esc(bd.verdictSummary)}</div>
+          </div>
+          <div class="verdict-score-big">${bd.score}/100</div>
+        </div>
+        <div class="verdict-reasons">
+          ${(bd.reasons || []).map((r) => `
+            <div class="reason-pill">
+              <span>${esc(r.label)}</span>
+              <span class="${r.good === true ? "pts-good" : r.good === false ? "pts-bad" : "pts-neu"}">${esc(r.pts)}</span>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+
+    const budgetSectionHtml = `
+      <div class="detail-section">
+        <h3>💰 Live Budget स्थिति &amp; Burn Rate</h3>
+        <div class="budget-row" style="font-size:15px">
+          <span><strong>${fmtMoney(b.remaining)}</strong> बचा है</span>
+          <span class="mono">${fmtMoney(b.spent)} खर्च / ${fmtMoney(b.total)} (${Number(b.spentPct || 0).toFixed(1)}%)</span>
+        </div>
+        <div class="budget-bar" style="height:11px">
+          <div class="budget-fill ${budgetClass(c)}" style="width:${c.status === "ended" ? 100 : Math.min(100, Number(b.spentPct || 0))}%"></div>
+        </div>
+        <div class="budget-delta" style="margin-top:10px;font-size:13px">
+          ${budgetDeltaHtml(c)}
+          <span>${b.updatedAt ? `Update: ${timeAgo(b.updatedAt)}` : "Directory से synced"}</span>
+        </div>
+        ${window.ClipRadarPro ? window.ClipRadarPro.formatBurnEta(c) : ""}
+      </div>
+    `;
+
     const proToolsHtml = `
       <div class="detail-section">
         <h3>⚡ Pro Clipper Tools (Timer + Ready Caption + Account)</h3>
         <div class="btn-row" style="margin-bottom:10px">
-          <button class="btn btn-sm btn-primary" id="btnStartTimer">⏱️ Post कर दिया (${submitMins}m Timer शुरू)</button>
-          ${matchedAcc ? `<span class="account-route-pill" style="margin-top:0">👉 ${esc(matchedAcc.name)} (${esc(matchedAcc.handle || "")})</span>` : ""}
-          ${window.ClipRadarPro ? window.ClipRadarPro.scoreBadgeHtml(c) : ""}
+          <button class="btn btn-primary" id="btnStartTimer">⏱️ Post कर दिया (${submitMins}m Timer शुरू)</button>
+          ${matchedAcc ? `<span class="account-route-pill" style="margin-top:0;font-size:12.5px;padding:5px 10px">👉 ${esc(matchedAcc.name)} (${esc(matchedAcc.handle || "")})</span>` : ""}
         </div>
-        <label style="font-size:12px;color:var(--muted)">Ready Caption Builder (Hook लिखें — Hashtags अपने-आप जुड़ जाएंगे):</label>
-        <input type="text" id="capHookInput" style="width:100%;margin-top:5px" placeholder="जैसे: Wait till he says THIS at the end 😳" />
+        <label style="font-size:12.5px;color:var(--muted)">Ready Caption Builder (Hook लिखें — Hashtags अपने-आप जुड़ जाएंगे):</label>
+        <input type="text" id="capHookInput" style="width:100%;margin-top:6px;padding:9px 12px;font-size:13.5px" placeholder="जैसे: Wait till he says THIS at the end 😳" />
         <pre class="caption-preview" id="capPreviewBox">${esc(readyCapInitial)}</pre>
-        <div class="btn-row" style="margin-top:6px">
+        <div class="btn-row" style="margin-top:8px">
           <button class="btn btn-sm btn-ghost" id="btnCopyReadyCaption">📋 Final Caption Copy करें</button>
         </div>
       </div>
     `;
 
-    $("drawerBody").innerHTML = `
-      <div class="detail-section">
-        <h3>💰 Live Budget स्थिति</h3>
-        <div class="budget-row">
-          <span><strong>${fmtMoney(b.remaining)}</strong> बचा है</span>
-          <span class="mono">${fmtMoney(b.spent)} खर्च / ${fmtMoney(b.total)} (${Number(b.spentPct || 0).toFixed(1)}%)</span>
+    // Top bar actions on full page
+    if ($("detailTopActions")) {
+      $("detailTopActions").innerHTML = `
+        <select class="status-select" id="detailStatusSelect">
+          <option value="none" ${(t.status || "none") === "none" ? "selected" : ""}>+ Save Status</option>
+          <option value="watching" ${t.status === "watching" ? "selected" : ""}>👀 Watching</option>
+          <option value="joined" ${t.status === "joined" ? "selected" : ""}>✅ Joined</option>
+          <option value="submitted" ${t.status === "submitted" ? "selected" : ""}>🚀 Submitted</option>
+          <option value="skip" ${t.status === "skip" ? "selected" : ""}>⏭ Skip</option>
+        </select>
+        ${c.url ? `<a class="btn btn-primary" href="${esc(c.url)}" target="_blank" rel="noopener">Official Page पर Join करें ↗</a>` : ""}
+        <button class="btn btn-ghost" id="btnFilterThisAgency">🏢 ${esc(agencyName)} के सभी देखें</button>
+      `;
+      $("detailStatusSelect")?.addEventListener("change", (e) => {
+        state.tracker[id] = { ...(state.tracker[id] || {}), status: e.target.value, updatedAt: new Date().toISOString() };
+        saveStore(STORE_KEYS.tracker, state.tracker);
+        renderKPIs();
+        renderWatchlist();
+        showToast(e.target.value === "none" ? "Tracker से हटाया" : `Status save हुआ: ${e.target.value.toUpperCase()}`);
+      });
+      $("btnFilterThisAgency")?.addEventListener("click", () => {
+        if ($("filterAgency")) $("filterAgency").value = agencyName;
+        state.activeCategory = "all";
+        state.openCampaignId = null;
+        showMainView("campaigns");
+        renderAgencyOptions();
+        renderCategories();
+        renderCampaigns();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    const container = $("detailPageContent");
+    container.innerHTML = `
+      ${heroHtml}
+      ${verdictHtml}
+      ${budgetSectionHtml}
+      <div class="detail-grid-2">
+        <div class="detail-section">
+          <h3>📐 मुख्य Specifications (ज़रूरी Specs)</h3>
+          <div class="spec-grid">
+            <div class="spec-item"><span>Video Size</span><strong>${esc(c.aspectRatio || "9:16")}</strong></div>
+            <div class="spec-item"><span>लंबाई (Length)</span><strong>${esc(c.duration || "नियम पढ़ें")}</strong></div>
+            <div class="spec-item"><span>Captions</span><strong>${c.captionsRequired ? "ज़रूरी हैं" : "Brief देखें"}</strong></div>
+            <div class="spec-item"><span>Min Views</span><strong>${c.mvr ? fmtNum(c.mvr) : "—"}</strong></div>
+            <div class="spec-item"><span>Submit समय</span><strong>${esc(c.submitWindow || "Brief देखें")}</strong></div>
+            <div class="spec-item"><span>Audience देश</span><strong>${esc(c.audienceReq || "Tier-1 / English")}</strong></div>
+          </div>
         </div>
-        <div class="budget-bar">
-          <div class="budget-fill ${budgetClass(c)}" style="width:${c.status === "ended" ? 100 : Math.min(100, Number(b.spentPct || 0))}%"></div>
-        </div>
-        <div class="budget-delta" style="margin-top:8px">
-          ${budgetDeltaHtml(c)}
-          <span>${b.updatedAt ? `Update: ${timeAgo(b.updatedAt)}` : "Directory से synced"}</span>
-        </div>
-        ${window.ClipRadarPro ? window.ClipRadarPro.formatBurnEta(c) : ""}
-        ${c.source === "reachclipping" && c.status === "live" ? `<div style="margin-top:8px"><button class="btn btn-sm btn-ghost" id="btnLiveBudgetCheck">↻ अभी Live Budget Check करें</button></div>` : ""}
+        ${proToolsHtml}
       </div>
-
-      ${proToolsHtml}
-
-      ${otherClippersHtml}
-
-      <div class="detail-section">
-        <h3>📐 मुख्य Specifications (ज़रूरी Specs)</h3>
-        <div class="spec-grid">
-          <div class="spec-item"><span>Video Size</span><strong>${esc(c.aspectRatio || "9:16")}</strong></div>
-          <div class="spec-item"><span>लंबाई (Length)</span><strong>${esc(c.duration || "नियम पढ़ें")}</strong></div>
-          <div class="spec-item"><span>Captions</span><strong>${c.captionsRequired ? "ज़रूरी हैं" : "Brief देखें"}</strong></div>
-          <div class="spec-item"><span>Min Views</span><strong>${c.mvr ? fmtNum(c.mvr) : "—"}</strong></div>
-          <div class="spec-item"><span>Submit समय</span><strong>${esc(c.submitWindow || "Brief देखें")}</strong></div>
-          <div class="spec-item"><span>Audience देश</span><strong>${esc(c.audienceReq || "Tier-1 / English")}</strong></div>
-        </div>
-      </div>
-
       ${redHtml}
-      ${tagsHtml}
-
-      <div class="detail-section">
-        <h3>✅ Upload से पहले Checklist (Tick करके Save करें)</h3>
-        ${reqHtml}
-      </div>
-
-      ${hooksHtml}
-
-      <div class="detail-section">
-        <h3>🔗 Footage और ज़रूरी Links</h3>
-        <div class="resource-list">
-          ${resources.map((r) => `<a class="btn btn-sm btn-ghost" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.label)}</a>`).join("")}
+      <div class="detail-grid-2">
+        <div class="detail-section">
+          <h3>✅ Upload से पहले Checklist (Tick करके Save करें)</h3>
+          ${reqHtml}
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          ${tagsHtml}
+          ${hooksHtml}
+          <div class="detail-section">
+            <h3>🔗 Footage और ज़रूरी Links</h3>
+            <div class="resource-list">
+              ${resources.map((r) => `<a class="btn btn-sm btn-ghost" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.label)}</a>`).join("")}
+            </div>
+          </div>
+          <div class="detail-section">
+            <h3>📝 मेरे Personal Notes</h3>
+            <textarea id="drawerNoteInput" rows="3" style="width:100%" placeholder="अपना editing idea, timestamp या account plan लिखें…">${esc(t.note || "")}</textarea>
+            <div class="btn-row" style="margin-top:8px">
+              <button class="btn btn-sm btn-primary" id="btnSaveNote">Note Save करें</button>
+            </div>
+          </div>
         </div>
       </div>
-
-      <div class="detail-section">
-        <h3>📝 मेरे Personal Notes</h3>
-        <textarea id="drawerNoteInput" rows="3" style="width:100%" placeholder="अपना editing idea, timestamp या account plan लिखें…">${esc(t.note || "")}</textarea>
-        <div class="btn-row" style="margin-top:8px">
-          <button class="btn btn-sm btn-primary" id="btnSaveNote">Note Save करें</button>
-        </div>
-      </div>
+      ${otherClippersHtml}
     `;
 
-    $("drawerBody").querySelectorAll("[data-copy]").forEach((btn) => {
+    container.querySelectorAll("[data-copy]").forEach((btn) => {
       btn.addEventListener("click", () => {
         navigator.clipboard?.writeText(btn.dataset.copy);
         showToast(`Copy हुआ: ${btn.dataset.copy}`);
       });
     });
 
-    $("drawerBody").querySelectorAll("[data-check-key]").forEach((cb) => {
+    container.querySelectorAll("[data-check-key]").forEach((cb) => {
       cb.addEventListener("change", () => {
         state.checks[id] = { ...(state.checks[id] || {}), [cb.dataset.checkKey]: cb.checked };
         saveStore(STORE_KEYS.checks, state.checks);
@@ -1309,31 +1455,6 @@
       showToast("✓ Note save हो गया");
     });
 
-    $("btnLiveBudgetCheck")?.addEventListener("click", async () => {
-      try {
-        const res = await fetch(`https://reachclipping.com/api/budget/${encodeURIComponent(c.slug)}`, { cache: "no-store" });
-        if (!res.ok) throw new Error("CORS blocked");
-        const live = await res.json();
-        const prevSpent = Number(c.budget.spent || 0);
-        const total = Number(live.budget || c.budget.total);
-        const spent = Number(live.spent || 0);
-        c.budget.prevSpent = prevSpent;
-        c.budget.spentDelta = Math.round((spent - prevSpent) * 100) / 100;
-        c.budget.total = total;
-        c.budget.spent = spent;
-        c.budget.remaining = Math.max(0, total - spent);
-        c.budget.spentPct = total > 0 ? Math.min(100, Math.round((spent / total) * 1000) / 10) : 0;
-        c.budget.updatedAt = live.updatedAt || new Date().toISOString();
-        if (c.budget.spentDelta !== 0) c.budget.changedAt = new Date().toISOString();
-        openDetailDrawer(id);
-        renderCampaigns();
-        renderKPIs();
-        showToast("✓ Live budget refresh हो गया!");
-      } catch {
-        showToast("Browser CORS ने direct call रोका — GitHub Actions हर 15 मिनट में update करता है।");
-      }
-    });
-
     $("inspoForm")?.addEventListener("submit", (e) => {
       e.preventDefault();
       const url = $("inspoUrl").value.trim();
@@ -1345,7 +1466,7 @@
       showToast("✓ Competitor clip inspiration save हो गई!");
     });
 
-    $("drawerBody").querySelectorAll("[data-del-inspo]").forEach((btn) => {
+    container.querySelectorAll("[data-del-inspo]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const idx = Number(btn.dataset.delInspo);
         state.inspo[id] = (state.inspo[id] || []).filter((_, i) => i !== idx);
@@ -1354,19 +1475,24 @@
       });
     });
 
-    bindYtVideoEvents($("drawerBody"));
+    bindYtVideoEvents(container);
 
-    $("detailOverlay").classList.remove("hidden");
-    $("detailDrawer").classList.remove("hidden");
+    // Ensure any old drawers are closed & switch to full-page view
+    $("detailOverlay").classList.add("hidden");
+    $("detailDrawer").classList.add("hidden");
+    $("alertsDrawer").classList.add("hidden");
+    showMainView("detail");
+    history.replaceState(null, "", `#campaign/${encodeURIComponent(id)}`);
     if (scrollToId) {
       setTimeout(() => {
         document.getElementById(scrollToId)?.scrollIntoView({ behavior: "smooth", block: "start" });
       }, 60);
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
   }
 
   function closeDrawers() {
-    state.openCampaignId = null;
     $("detailOverlay").classList.add("hidden");
     $("detailDrawer").classList.add("hidden");
     $("alertsDrawer").classList.add("hidden");
@@ -1547,11 +1673,11 @@
     // Tabs
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        state.activeView = btn.dataset.view;
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
-        document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === `view-${state.activeView}`));
+        state.openCampaignId = null;
+        showMainView(btn.dataset.view);
       });
     });
+    $("btnBackToFeed")?.addEventListener("click", closeDetailPage);
 
     // Time window chips (3h / 7h / 10h / 24h / Today / Yesterday / Date)
     document.querySelectorAll(".time-chip").forEach((btn) => {
@@ -1614,6 +1740,7 @@
           renderTimeCounts();
           renderCategories();
         }
+        if (id === "filterAgency") renderAgencyOptions();
         renderCampaigns();
       });
     });
@@ -1952,6 +2079,13 @@
       reader.readAsText(file);
     });
   }
+
+  window.addEventListener("hashchange", () => {
+    if (!location.hash.startsWith("#campaign/") && state.activeView === "detail") {
+      state.openCampaignId = null;
+      showMainView(state.prevView && state.prevView !== "detail" ? state.prevView : "campaigns");
+    }
+  });
 
   bindEvents();
   loadData();

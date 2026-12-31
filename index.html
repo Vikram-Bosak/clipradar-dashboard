@@ -137,6 +137,9 @@
       <!-- Category Chips -->
       <div class="category-bar" id="categoryBar" role="group" aria-label="Category filters"></div>
 
+      <!-- Agency-wise Clickable Filter Bar -->
+      <div class="agency-bar" id="agencyBar" role="group" aria-label="Agency filters"></div>
+
       <!-- Dynamic Filters Panel -->
       <section class="filters-panel">
         <div class="search-wrap">
@@ -469,6 +472,15 @@
           <tbody id="clipsTableBody"></tbody>
         </table>
       </div>
+    </section>
+
+    <!-- Full-Page Campaign Detail View (replaces cramped side-drawer!) -->
+    <section id="view-detail" class="view" aria-label="Campaign full details">
+      <div class="detail-page-nav">
+        <button class="btn btn-ghost" id="btnBackToFeed">← वापस Campaigns पर जाएं</button>
+        <div id="detailTopActions" class="btn-row-tight"></div>
+      </div>
+      <div id="detailPageContent" class="detail-page-content"></div>
     </section>
 
     <!-- View: Sync & Backup Settings -->

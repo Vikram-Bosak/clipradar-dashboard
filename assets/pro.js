@@ -297,8 +297,99 @@ function doPost(e) {
     return await res.json();
   }
 
+  // Detailed Score Breakdown & "Join karna chahiye ya nahi?" Verdict
+  function getScoreBreakdown(c) {
+    const reasons = [];
+    const b = c.budget || {};
+    const total = Number(b.total || 0);
+    const rem = Number(b.remaining || 0);
+    const spentPct = Number(b.spentPct || 0);
+    const cpm = Number(c.cpm || 0);
+    const creators = c.creatorCount;
+    const cats = c.categories || [c.primaryCategory];
+    const { score, tier } = computeOpportunityScore(c);
+
+    if (c.status !== "live") {
+      return {
+        score: 0, tier: "skip",
+        verdictTitle: "⏭ यह Campaign खत्म (Ended) हो चुका है",
+        verdictSummary: "इस पर नया वीडियो मत बनाइए — इसे सिर्फ़ reference के लिए Archive में रखा गया है।",
+        reasons: [{ label: "Status: Ended", pts: "0", good: false }],
+      };
+    }
+
+    if (total > 0 && (rem < 100 || spentPct >= 96)) {
+      return {
+        score: 8, tier: "skip",
+        verdictTitle: "🚫 SKIP करें — Budget लगभग खत्म है!",
+        verdictSummary: `सिर्फ़ $${Math.round(rem)} बचा है (${spentPct.toFixed(1)}% spent)। इसमें clip बनाने पर समय बर्बाद होगा।`,
+        reasons: [{ label: `Dead Budget ($${Math.round(rem)} left / ${spentPct.toFixed(1)}% spent)`, pts: "-Penalty", good: false }],
+      };
+    }
+
+    if (c.dealType === "pool") {
+      const pts = total >= 15000 ? 22 : total >= 8000 ? 18 : 13;
+      reasons.push({ label: `Pool Prize Size: $${Math.round(total).toLocaleString()}`, pts: `+${pts}`, good: pts >= 18 });
+    } else if (cpm > 0) {
+      const pts = cpm >= 2 ? 26 : cpm >= 1.5 ? 22 : cpm >= 1 ? 17 : cpm >= 0.7 ? 12 : 7;
+      reasons.push({ label: `CPM Rate: $${cpm}/1K views`, pts: `+${pts}`, good: cpm >= 1 });
+    } else {
+      reasons.push({ label: "Pay Rate listed in brief", pts: "+10", good: null });
+    }
+
+    const freshPct = Math.max(0, 100 - spentPct);
+    const freshPts = Math.round((freshPct / 100) * 24);
+    reasons.push({ label: `Budget Freshness: ${freshPct.toFixed(1)}% अभी बचा है`, pts: `+${freshPts}`, good: freshPct >= 50 });
+
+    const sizePts = rem >= 20000 ? 18 : rem >= 10000 ? 15 : rem >= 5000 ? 12 : rem >= 2000 ? 9 : rem >= 500 ? 5 : 1;
+    reasons.push({ label: `Remaining Pool: $${Math.round(rem).toLocaleString()}`, pts: `+${sizePts}`, good: rem >= 2000 });
+
+    if (creators == null) {
+      reasons.push({ label: "Competition (Clippers): Count public नहीं", pts: "+8", good: null });
+    } else {
+      const compPts = creators <= 30 ? 14 : creators <= 100 ? 10 : creators <= 250 ? 6 : 2;
+      reasons.push({ label: `Competition: ${creators} active clippers`, pts: `+${compPts}`, good: creators <= 100 });
+    }
+
+    const inCore = cats.some((x) => CORE_NICHES.has(x));
+    reasons.push({ label: inCore ? "आपकी Core Niche से match करता है" : "Core Niche से बाहर है (Extra category)", pts: inCore ? "+10" : "+0", good: inCore });
+
+    if (!c.requiresApplication) {
+      reasons.push({ label: "Direct Join (बिना Apply किए शुरू)", pts: "+5", good: true });
+    } else {
+      reasons.push({ label: "Apply / Pre-approval ज़रूरी है", pts: "+0", good: false });
+    }
+
+    if (c.mvr != null && c.mvr <= 10000) {
+      reasons.push({ label: `आसान Min Views (MVR: ${c.mvr.toLocaleString()})`, pts: "+3", good: true });
+    } else if (c.isVerified) {
+      reasons.push({ label: "Verified Agency / Brand", pts: "+2", good: true });
+    }
+
+    const verdictMap = {
+      gold: {
+        verdictTitle: "🔥 ज़रूर JOIN करें — Best Opportunity (GOLD)",
+        verdictSummary: "अच्छा payout rate, fresh budget, और मजबूत कमाई का मौका है। इस पर सबसे पहले clip बनाना फायदेमंद रहेगा।",
+      },
+      strong: {
+        verdictTitle: "✅ JOIN कर सकते हैं — Strong Campaign",
+        verdictSummary: "यह बढ़िया campaign है। Rules चेक करके अपना सही account चुनें और upload करें।",
+      },
+      ok: {
+        verdictTitle: "🟡 सोच-समझकर JOIN करें — Average (OK)",
+        verdictSummary: "CPM, competition या budget average है। अगर आपके पास समय हो तभी डालें, वरना GOLD campaigns पहले करें।",
+      },
+      skip: {
+        verdictTitle: "⏭ SKIP करना बेहतर है — Low ROI",
+        verdictSummary: "कम बचा budget, ज़्यादा competition या कम pay rate की वजह से बेहतर options ऊपर मौजूद हैं।",
+      },
+    };
+    return { score, tier, ...verdictMap[tier], reasons };
+  }
+
   window.ClipRadarPro = {
     computeOpportunityScore,
+    getScoreBreakdown,
     scoreBadgeHtml,
     formatBurnEta,
     isDeadCampaign,
