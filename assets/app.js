@@ -41,6 +41,8 @@
   const state = {
     payload: null,
     alerts: [],
+    watchlistData: null,
+    hideDead: true,
     activeCategory: "all",
     activeTimeWindow: "all",
     launchTabWindow: "all",
@@ -271,13 +273,15 @@
   async function loadData(showFeedback = false) {
     try {
       const bust = `?t=${Date.now()}`;
-      const [cRes, aRes] = await Promise.all([
+      const [cRes, aRes, wRes] = await Promise.all([
         fetch(`data/campaigns.json${bust}`, { cache: "no-store" }),
         fetch(`data/alerts.json${bust}`, { cache: "no-store" }),
+        fetch(`data/watchlist_videos.json${bust}`, { cache: "no-store" }).catch(() => null),
       ]);
       if (!cRes.ok) throw new Error(`campaigns.json HTTP ${cRes.status}`);
       state.payload = await cRes.json();
       state.alerts = aRes.ok ? (await aRes.json()).alerts || [] : [];
+      state.watchlistData = wRes && wRes.ok ? await wRes.json() : { channels: [] };
 
       detectNewCampaignNotifications();
       renderAll();
@@ -503,12 +507,77 @@
     renderCampaigns();
     renderLaunchesTimeline();
     renderClippersFeed();
+    renderWatchlistChannels();
+    renderAccounts();
     renderWatchlist();
     renderEarnings();
     renderSettings();
     renderAlertBanner();
     renderAlertsDrawer();
+    window.ClipRadarPro?.renderFloatingTimer();
     if (state.openCampaignId) openDetailDrawer(state.openCampaignId);
+  }
+
+  function renderAccounts() {
+    const grid = $("accountsGrid");
+    if (!grid || !window.ClipRadarPro) return;
+    const list = window.ClipRadarPro.getAccounts();
+    grid.innerHTML = list.map((acc, idx) => {
+      const meta = CATEGORY_META[acc.niche] || CATEGORY_META.other;
+      const stLabel = acc.status === "active" ? "✅ Active" : acc.status === "warming" ? "🟡 Warming" : "🔴 Shadowban";
+      return `
+        <div class="account-card ${esc(acc.status || "active")}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+            <strong>${esc(acc.name)}</strong>
+            <button class="btn btn-sm btn-ghost" data-del-acc="${idx}" title="हटाएं">✕</button>
+          </div>
+          <div class="muted" style="font-size:12px">${esc(acc.handle || "")}</div>
+          <div class="badges-row">
+            <span class="badge ${meta.cls}">${meta.icon} ${esc(meta.label)}</span>
+            <span class="plat-pill">${stLabel}</span>
+            <span class="plat-pill">USA/T1: ${esc(acc.tier1Pct ?? 50)}%</span>
+          </div>
+        </div>
+      `;
+    }).join("");
+    grid.querySelectorAll("[data-del-acc]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cur = window.ClipRadarPro.getAccounts();
+        cur.splice(Number(btn.dataset.delAcc), 1);
+        window.ClipRadarPro.saveAccounts(cur);
+        renderAll();
+        showToast("Account हटा दिया");
+      });
+    });
+  }
+
+  function renderWatchlistChannels() {
+    const wrap = $("watchlistChannelsWrap");
+    if (!wrap) return;
+    const channels = state.watchlistData?.channels || [];
+    if (!channels.length) {
+      wrap.innerHTML = `<div class="tl-empty" style="grid-column:1/-1">अभी कोई channel add नहीं है — repo की <code>watchlist_channels.json</code> में top clippers के <code>@handle</code> जोड़ें (जैसे <code>{"ref": "@SomeClipper", "niche": "podcast"}</code>)।</div>`;
+      return;
+    }
+    const cards = [];
+    for (const ch of channels) {
+      for (const v of (ch.videos || []).slice(0, 4)) {
+        cards.push(`
+          <article class="yt-card">
+            <a class="yt-thumb-link" href="${esc(v.url)}" target="_blank" rel="noopener">
+              <img src="${esc(v.thumbnail)}" alt="${esc(v.title)}" loading="lazy" />
+              <div class="yt-play-hover"><div class="yt-play-circle">▶</div></div>
+            </a>
+            <div class="yt-body">
+              <a class="yt-title" href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.title)}</a>
+              <div class="yt-channel"><span>${esc(ch.title)}</span><span>${esc(timeAgo(v.publishedAt))}</span></div>
+              <div class="yt-stats"><strong>${fmtNum(v.views || 0)} views</strong> · <span>${esc(ch.niche || "all")}</span></div>
+            </div>
+          </article>
+        `);
+      }
+    }
+    wrap.innerHTML = cards.join("") || `<div class="tl-empty">कोई वीडियो अभी उपलब्ध नहीं।</div>`;
   }
 
   function getAllCompetitorVideos() {
@@ -527,7 +596,7 @@
         });
       }
     }
-    return out;
+    return window.ClipRadarPro ? window.ClipRadarPro.annotateOutliers(out) : out;
   }
 
   function buildYtVideoCardHtml(v, showCampaignChip = true) {
@@ -548,6 +617,7 @@
           <div class="yt-top-badges">
             <span class="yt-score-pill ${score < 50 ? "mid" : ""}">🔥 ${score}</span>
             <div style="display:flex;gap:4px;">
+              ${v.outlierRatio ? `<span class="outlier-badge">💥 ${v.outlierRatio}x</span>` : ""}
               ${v.isNew ? `<span class="badge badge-new">NEW</span>` : ""}
               <span class="yt-kind-pill ${kindCls}">${kindLabel}</span>
             </div>
@@ -627,6 +697,7 @@
     let list = allVideos.filter((v) => {
       if (campFilter !== "all" && v.campaignId !== campFilter) return false;
       if (catFilter !== "all" && v.campaignCategory !== catFilter) return false;
+      if (kindFilter === "outlier" && !v.outlierRatio) return false;
       if (kindFilter === "new_only" && !v.isNew) return false;
       if (["short_clip", "mini_clip", "long_video"].includes(kindFilter) && v.clipKind !== kindFilter) return false;
       if (q) {
@@ -755,6 +826,7 @@
         if (ag !== agencyMode) return false;
       }
       if (statusMode !== "all" && c.status !== statusMode) return false;
+      if (state.hideDead && statusMode === "live" && window.ClipRadarPro?.isDeadCampaign(c)) return false;
       if (!matchesTimeWindow(c, state.activeTimeWindow, state.exactDate)) return false;
       if (formatMode !== "all" && (c.campaignFormat || (c.dealType === "pool" ? "pool" : "clipping")) !== formatMode) return false;
 
@@ -800,6 +872,11 @@
     });
 
     list.sort((a, b) => {
+      if (sortBy === "opp_score") {
+        const sa = window.ClipRadarPro ? window.ClipRadarPro.computeOpportunityScore(a).score : 0;
+        const sb = window.ClipRadarPro ? window.ClipRadarPro.computeOpportunityScore(b).score : 0;
+        return sb - sa;
+      }
       if (sortBy === "remaining_desc") return Number(b.budget?.remaining || 0) - Number(a.budget?.remaining || 0);
       if (sortBy === "freshness") return Number(a.budget?.spentPct || 0) - Number(b.budget?.spentPct || 0);
       if (sortBy === "cpm_desc") return Number(b.cpm || 0) - Number(a.cpm || 0);
@@ -846,6 +923,7 @@
           <div class="thumb-badges-top">
             <div class="badges-row">
               ${isEnded ? `<span class="badge badge-ended">खत्म</span>` : `<span class="badge badge-live-dot">● LIVE</span>`}
+              ${window.ClipRadarPro ? window.ClipRadarPro.scoreBadgeHtml(c) : ""}
               ${c.source === "clipfarm" ? `<span class="badge badge-hub-clipfarm">🟠 Clip Farm</span>` : c.source === "discover" ? `<span class="badge badge-hub-discover">🟣 ${esc(c.agency || "Discover")}</span>` : c.source === "reachclipping" ? `<span class="badge badge-hub-reach">🔵 Reach</span>` : `<span class="badge badge-manual">MANUAL</span>`}
               ${c.isNew ? `<span class="badge badge-new">नया</span>` : ""}
             </div>
@@ -870,6 +948,10 @@
               ${c.submitWindow && c.submitWindow !== "Check brief" ? ` · Submit: <strong>${esc(c.submitWindow)}</strong> में` : ""}
             </div>
             ${launchStampHtml(c)}
+            ${(() => {
+              const acc = window.ClipRadarPro?.matchAccountForCampaign(c);
+              return acc ? `<div class="account-route-pill">👉 ${esc(acc.name)}</div>` : "";
+            })()}
           </div>
 
           <div class="budget-box">
@@ -884,6 +966,7 @@
               ${budgetDeltaHtml(c)}
               <span>${b.updatedAt ? timeAgo(b.updatedAt) : ""}</span>
             </div>
+            ${window.ClipRadarPro ? window.ClipRadarPro.formatBurnEta(c) : ""}
           </div>
 
           <div class="specs-mini">
@@ -1104,6 +1187,27 @@
       </div>
     `;
 
+    const matchedAcc = window.ClipRadarPro?.matchAccountForCampaign(c);
+    const submitMins = window.ClipRadarPro?.parseMinutesFromWindow(c.submitWindow) || 30;
+    const readyCapInitial = window.ClipRadarPro ? window.ClipRadarPro.buildReadyCaption(c, "") : (c.hashtags || []).join(" ");
+
+    const proToolsHtml = `
+      <div class="detail-section">
+        <h3>⚡ Pro Clipper Tools (Timer + Ready Caption + Account)</h3>
+        <div class="btn-row" style="margin-bottom:10px">
+          <button class="btn btn-sm btn-primary" id="btnStartTimer">⏱️ Post कर दिया (${submitMins}m Timer शुरू)</button>
+          ${matchedAcc ? `<span class="account-route-pill" style="margin-top:0">👉 ${esc(matchedAcc.name)} (${esc(matchedAcc.handle || "")})</span>` : ""}
+          ${window.ClipRadarPro ? window.ClipRadarPro.scoreBadgeHtml(c) : ""}
+        </div>
+        <label style="font-size:12px;color:var(--muted)">Ready Caption Builder (Hook लिखें — Hashtags अपने-आप जुड़ जाएंगे):</label>
+        <input type="text" id="capHookInput" style="width:100%;margin-top:5px" placeholder="जैसे: Wait till he says THIS at the end 😳" />
+        <pre class="caption-preview" id="capPreviewBox">${esc(readyCapInitial)}</pre>
+        <div class="btn-row" style="margin-top:6px">
+          <button class="btn btn-sm btn-ghost" id="btnCopyReadyCaption">📋 Final Caption Copy करें</button>
+        </div>
+      </div>
+    `;
+
     $("drawerBody").innerHTML = `
       <div class="detail-section">
         <h3>💰 Live Budget स्थिति</h3>
@@ -1118,8 +1222,11 @@
           ${budgetDeltaHtml(c)}
           <span>${b.updatedAt ? `Update: ${timeAgo(b.updatedAt)}` : "Directory से synced"}</span>
         </div>
+        ${window.ClipRadarPro ? window.ClipRadarPro.formatBurnEta(c) : ""}
         ${c.source === "reachclipping" && c.status === "live" ? `<div style="margin-top:8px"><button class="btn btn-sm btn-ghost" id="btnLiveBudgetCheck">↻ अभी Live Budget Check करें</button></div>` : ""}
       </div>
+
+      ${proToolsHtml}
 
       ${otherClippersHtml}
 
@@ -1173,6 +1280,23 @@
         state.checks[id] = { ...(state.checks[id] || {}), [cb.dataset.checkKey]: cb.checked };
         saveStore(STORE_KEYS.checks, state.checks);
       });
+    });
+
+    $("btnStartTimer")?.addEventListener("click", () => {
+      window.ClipRadarPro?.startSubmitTimer(c.id, c.title, submitMins);
+      showToast(`⏱️ ${submitMins} मिनट का Submit Timer शुरू हो गया!`);
+    });
+    const capHook = $("capHookInput");
+    const capPrev = $("capPreviewBox");
+    capHook?.addEventListener("input", () => {
+      if (capPrev && window.ClipRadarPro) {
+        capPrev.textContent = window.ClipRadarPro.buildReadyCaption(c, capHook.value);
+      }
+    });
+    $("btnCopyReadyCaption")?.addEventListener("click", () => {
+      const txt = capPrev?.textContent || "";
+      navigator.clipboard?.writeText(txt);
+      showToast("📋 Ready Caption copy हो गया!");
     });
 
     $("btnSaveNote")?.addEventListener("click", () => {
@@ -1292,38 +1416,69 @@
   function renderEarnings() {
     const tbody = $("clipsTableBody");
     const byNiche = {};
+    const byAgency = {};
     for (const clip of state.clips) {
-      byNiche[clip.category] = byNiche[clip.category] || { views: 0, payout: 0, count: 0 };
+      const hrs = Number(clip.hours || 0.5);
+      const ag = (clip.agency || "General").trim() || "General";
+
+      byNiche[clip.category] = byNiche[clip.category] || { views: 0, payout: 0, hours: 0, count: 0 };
       byNiche[clip.category].views += Number(clip.views || 0);
       byNiche[clip.category].payout += Number(clip.payout || 0);
+      byNiche[clip.category].hours += hrs;
       byNiche[clip.category].count += 1;
+
+      byAgency[ag] = byAgency[ag] || { total: 0, approved: 0, rejected: 0, payout: 0, hours: 0 };
+      byAgency[ag].total += 1;
+      byAgency[ag].payout += Number(clip.payout || 0);
+      byAgency[ag].hours += hrs;
+      if (clip.status === "approved" || clip.status === "paid") byAgency[ag].approved += 1;
+      if (clip.status === "rejected") byAgency[ag].rejected += 1;
     }
 
     $("nicheBreakdown").innerHTML = Object.entries(byNiche).map(([cat, info]) => {
       const meta = CATEGORY_META[cat] || CATEGORY_META.other;
+      const rph = info.hours > 0 ? info.payout / info.hours : 0;
       return `
         <div class="kpi-card">
           <span class="kpi-label">${meta.icon} ${esc(meta.label)}</span>
           <strong class="kpi-value mono">${fmtMoney(info.payout)}</strong>
-          <span class="kpi-sub">${info.count} clips · ${fmtNum(info.views)} views</span>
+          <span class="kpi-sub">${info.count} clips · ${fmtNum(info.views)} views · <strong>${fmtMoney(rph)}/hr</strong></span>
         </div>
       `;
     }).join("");
 
+    const agencyWrap = $("agencyTrustWrap");
+    if (agencyWrap) {
+      const rows = Object.entries(byAgency);
+      agencyWrap.innerHTML = rows.length
+        ? `<table class="data-table"><thead><tr><th>🏢 Agency</th><th>Clips</th><th>Approval %</th><th>Rejected</th><th>Avg $/hr</th><th>कुल कमाई</th></tr></thead><tbody>` +
+          rows.map(([ag, info]) => {
+            const appPct = info.total > 0 ? Math.round((info.approved / info.total) * 100) : 0;
+            const rph = info.hours > 0 ? info.payout / info.hours : 0;
+            return `<tr><td><strong>${esc(ag)}</strong></td><td>${info.total}</td><td>${appPct}%</td><td>${info.rejected}</td><td class="mono">${fmtMoney(rph)}/hr</td><td class="mono">${fmtMoney(info.payout)}</td></tr>`;
+          }).join("") + `</tbody></table>`
+        : "";
+    }
+
     if (!state.clips.length) {
-      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">अभी कोई clip नहीं जोड़ी है। ऊपर form से अपनी पहली clip log करें!</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:24px;">अभी कोई clip नहीं जोड़ी है। ऊपर form से अपनी पहली clip log करें!</td></tr>`;
       return;
     }
 
     tbody.innerHTML = state.clips.map((c, idx) => {
       const meta = CATEGORY_META[c.category] || CATEGORY_META.other;
+      const hrs = Number(c.hours || 0.5);
+      const rph = hrs > 0 ? Number(c.payout || 0) / hrs : 0;
+      const mvrTarget = Number(c.mvrTarget || 10000);
+      const mvrPct = mvrTarget > 0 ? Math.min(100, Math.round((Number(c.views || 0) / mvrTarget) * 100)) : 0;
       return `
         <tr>
           <td class="mono">${esc((c.date || "").slice(0, 10))}</td>
-          <td>${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener" style="color:var(--blue)">${esc(c.campaign)}</a>` : esc(c.campaign)}</td>
+          <td>${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener" style="color:var(--blue)">${esc(c.campaign)}</a>` : esc(c.campaign)}<div class="muted" style="font-size:11px">${esc(c.agency || "—")}</div></td>
           <td><span class="badge ${meta.cls}">${meta.icon} ${esc(meta.label.split(" ")[0])}</span></td>
           <td>${esc(c.platform)}</td>
-          <td class="mono">${fmtNum(c.views)}</td>
+          <td class="mono">${fmtNum(c.views)} / ${fmtNum(mvrTarget)}<div class="mvr-bar-wrap"><div class="mvr-bar"><div class="mvr-fill" style="width:${mvrPct}%"></div></div></div></td>
+          <td class="mono">${hrs}h · ${fmtMoney(rph)}/hr</td>
           <td class="mono">${fmtMoney(c.payout)}</td>
           <td>${esc(c.status)}</td>
           <td><button class="btn btn-sm btn-ghost" data-del-clip="${idx}">✕</button></td>
@@ -1603,16 +1758,129 @@
       showToast("✓ नया campaign जुड़ गया!");
     });
 
-    // Clips Form
+    // Pro Feature #3: Presets & Auto-Hide Dead toggle
+    $("toggleHideDead")?.addEventListener("change", (e) => {
+      state.hideDead = e.target.checked;
+      renderCampaigns();
+    });
+    const applyPreset = (cat, opts = {}) => {
+      state.activeCategory = cat;
+      state.activeTimeWindow = "all";
+      state.exactDate = "";
+      state.hideDead = true;
+      if ($("toggleHideDead")) $("toggleHideDead").checked = true;
+      $("filterStatus").value = "live";
+      $("filterSource").value = "all";
+      if ($("filterAgency")) $("filterAgency").value = "all";
+      $("filterFormat").value = opts.format || "all";
+      $("filterApp").value = opts.direct ? "direct" : "all";
+      $("filterBudget").value = opts.budget || "fresh";
+      $("sortBy").value = "opp_score";
+      renderTimeCounts();
+      renderCategories();
+      renderCampaigns();
+      showToast(opts.msg || "Preset लागू हो गया!");
+    };
+    $("presetBestMoney")?.addEventListener("click", () => applyPreset("core", { direct: true, budget: "fresh", msg: "🔥 Best Fresh Money (Core + Direct Join + <50% Spent)" }));
+    $("presetLogo")?.addEventListener("click", () => applyPreset("logo", { budget: "fresh", msg: "🏷️ Fresh Logo / Watermark Campaigns" }));
+    $("presetPodcast")?.addEventListener("click", () => applyPreset("podcast", { budget: "fresh", msg: "🎙️ Fresh Podcast Campaigns" }));
+    $("presetGaming")?.addEventListener("click", () => applyPreset("gaming", { budget: "fresh", msg: "🎮 Fresh Gaming / GTA Campaigns" }));
+
+    // Pro Feature #5: Floating Timer stop
+    $("btnStopTimer")?.addEventListener("click", () => window.ClipRadarPro?.stopSubmitTimer());
+
+    // Pro Feature #7: Accounts CRUD
+    $("btnAddAccount")?.addEventListener("click", () => $("accountForm")?.classList.toggle("hidden"));
+    $("accountForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!window.ClipRadarPro) return;
+      const list = window.ClipRadarPro.getAccounts();
+      list.push({
+        id: `acc-${Date.now()}`,
+        name: $("accName").value.trim(),
+        handle: $("accHandle").value.trim(),
+        niche: $("accNiche").value,
+        tier1Pct: Number($("accTier1").value || 50),
+        status: $("accStatus").value,
+      });
+      window.ClipRadarPro.saveAccounts(list);
+      $("accountForm").reset();
+      $("accountForm").classList.add("hidden");
+      renderAll();
+      showToast("✓ Account save हो गया!");
+    });
+
+    // Pro Feature #4: Sample Telegram/Discord Alert Preview
+    $("btnPreviewAlertMsg")?.addEventListener("click", () => {
+      showToast("Sample: 🚀 नया Campaign (PODCAST): Budget $10,000 · $1.50/1K · Direct Join!");
+    });
+
+    // Pro Feature #10: Cloud Personal Sync (Google Apps Script)
+    if ($("cloudSyncUrl") && window.ClipRadarPro) {
+      $("cloudSyncUrl").value = window.ClipRadarPro.getCloudUrl();
+    }
+    $("btnSaveCloudUrl")?.addEventListener("click", () => {
+      window.ClipRadarPro?.setCloudUrl($("cloudSyncUrl").value);
+      showToast("✓ Cloud Sync URL save हो गया!");
+    });
+    $("btnCopyGasCode")?.addEventListener("click", () => {
+      const pre = $("gasCodePreview");
+      if (!window.ClipRadarPro || !pre) return;
+      pre.textContent = window.ClipRadarPro.APPS_SCRIPT_TEMPLATE;
+      pre.classList.remove("hidden");
+      navigator.clipboard?.writeText(window.ClipRadarPro.APPS_SCRIPT_TEMPLATE);
+      showToast("📋 Code.gs copy हो गया!");
+    });
+    $("btnCloudPush")?.addEventListener("click", async () => {
+      try {
+        await window.ClipRadarPro.pushToCloud({
+          updatedAt: new Date().toISOString(),
+          tracker: state.tracker,
+          manualCampaigns: state.manualCampaigns,
+          clips: state.clips,
+          checks: state.checks,
+          inspo: state.inspo,
+          accounts: window.ClipRadarPro.getAccounts(),
+        });
+        showToast("☁️ Personal data Cloud (Google Sheets) पर Push हो गया!");
+      } catch (err) {
+        showToast(`Cloud Push error: ${err.message}`);
+      }
+    });
+    $("btnCloudPull")?.addEventListener("click", async () => {
+      try {
+        const data = await window.ClipRadarPro.pullFromCloud();
+        if (data.tracker) state.tracker = data.tracker;
+        if (Array.isArray(data.manualCampaigns)) state.manualCampaigns = data.manualCampaigns;
+        if (Array.isArray(data.clips)) state.clips = data.clips;
+        if (data.checks) state.checks = data.checks;
+        if (data.inspo) state.inspo = data.inspo;
+        if (Array.isArray(data.accounts)) window.ClipRadarPro.saveAccounts(data.accounts);
+        saveStore(STORE_KEYS.tracker, state.tracker);
+        saveStore(STORE_KEYS.manual, state.manualCampaigns);
+        saveStore(STORE_KEYS.clips, state.clips);
+        saveStore(STORE_KEYS.checks, state.checks);
+        saveStore(STORE_KEYS.inspo, state.inspo);
+        renderAll();
+        showToast("☁️ Cloud से latest data Pull हो गया!");
+      } catch (err) {
+        showToast(`Cloud Pull error: ${err.message}`);
+      }
+    });
+
+    // Clips Form (upgraded with Agency, MVR Target, Editing Hours)
     $("clipForm").addEventListener("submit", (e) => {
       e.preventDefault();
       state.clips.unshift({
         date: new Date().toISOString(),
         campaign: $("clipCampaign").value.trim(),
+        agency: $("clipAgency")?.value.trim() || "General",
         category: $("clipCategory").value,
         platform: $("clipPlatform").value,
         url: $("clipUrl").value.trim(),
         views: Number($("clipViews").value || 0),
+        mvrTarget: Number($("clipMvrTarget")?.value || 10000),
+        hours: Number($("clipHours")?.value || 0.5),
         payout: Number($("clipPayout").value || 0),
         status: $("clipStatus").value,
       });

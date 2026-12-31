@@ -101,6 +101,18 @@
         </div>
       </div>
 
+      <!-- Smart Presets & Auto-Hide Dead Toggle -->
+      <div class="preset-bar">
+        <button class="preset-btn hot" id="presetBestMoney">🔥 Best Fresh Money</button>
+        <button class="preset-btn" id="presetLogo">🏷️ Fresh Logo / Watermark</button>
+        <button class="preset-btn" id="presetPodcast">🎙️ Fresh Podcasts</button>
+        <button class="preset-btn" id="presetGaming">🎮 Fresh Gaming / GTA</button>
+        <label class="toggle-dead" title="जिन campaigns में $100 से कम बचा है या 95%+ खर्च हो गया है, उन्हें छुपाएं">
+          <input type="checkbox" id="toggleHideDead" checked />
+          <span>🙈 Dead छुपाएं (&lt;$100 / 95%+)</span>
+        </label>
+      </div>
+
       <!-- Time Window / Launch Filter Bar (IST) -->
       <div class="time-filter-bar" id="timeFilterBar" role="group" aria-label="Launch time filters">
         <span class="time-bar-label">🕒 Launch समय (IST):</span>
@@ -200,6 +212,7 @@
           </select>
 
           <select id="sortBy" aria-label="Sort by">
+            <option value="opp_score">Sort: 🔥 Opportunity Score (Best)</option>
             <option value="remaining_desc">Sort: सबसे ज़्यादा बचा Budget</option>
             <option value="newest">Sort: सबसे नया Launch (Exact Time)</option>
             <option value="freshness">Sort: सबसे Fresh (% कम खर्च)</option>
@@ -298,6 +311,7 @@
           </select>
           <select id="cfKind" aria-label="Video Type">
             <option value="all">Type: सभी Videos</option>
+            <option value="outlier">💥 सिर्फ़ Outliers (3x+ Viral)</option>
             <option value="short_clip">⚡ सिर्फ़ Shorts (≤90s)</option>
             <option value="mini_clip">🎬 Mini Clips (≤4m)</option>
             <option value="long_video">📺 Long Videos</option>
@@ -322,10 +336,49 @@
         <p>इस filter पर अभी कोई competitor video नहीं मिला।</p>
         <button class="btn btn-primary" id="btnCfEmptyReset">सभी Videos दिखाएं</button>
       </div>
+
+      <!-- Feature #8: Top Clippers YouTube RSS Watchlist -->
+      <div class="tl-group" style="margin-top:22px">
+        <div class="tl-head">
+          <h3>👀 Top Clippers Channel Watchlist (Free YouTube RSS)</h3>
+          <a class="btn btn-sm btn-ghost" href="watchlist_channels.json" target="_blank" rel="noopener">watchlist_channels.json देखें</a>
+        </div>
+        <p class="muted" style="font-size:12.5px;margin-bottom:10px">GitHub repo की <code>watchlist_channels.json</code> में अपनी niche के top clipping channels के <code>@handle</code> या <code>UC...</code> ID जोड़ें — हर 15 मिनट में उनके latest uploads बिना API key के यहाँ आ जाएंगे।</p>
+        <div id="watchlistChannelsWrap" class="yt-video-grid compact"></div>
+      </div>
     </section>
 
-    <!-- View: My Tracker -->
+    <!-- View: My Tracker + Feature #7 Multi-Account Niche Router -->
     <section id="view-watchlist" class="view">
+      <div class="tl-group" style="margin-bottom:18px">
+        <div class="tl-head">
+          <h3>👤 मेरे Clipping Accounts (Auto Niche Router)</h3>
+          <button class="btn btn-sm btn-primary" id="btnAddAccount">+ Account जोड़ें</button>
+        </div>
+        <p class="muted" style="font-size:12.5px;margin-bottom:10px">हर campaign card पर dashboard खुद बताएगा कि वह clip <strong>किस account पर</strong> डालनी है — ताकि audience niche खराब न हो!</p>
+        <div id="accountsGrid" class="accounts-grid"></div>
+        <form id="accountForm" class="form-grid hidden" style="margin-top:8px">
+          <input type="text" id="accName" placeholder="Account नाम (जैसे Acc #5 Sports)" required />
+          <input type="text" id="accHandle" placeholder="@handle" />
+          <select id="accNiche">
+            <option value="podcast">🎙️ Podcast</option>
+            <option value="gaming">🎮 Gaming / GTA</option>
+            <option value="youtuber">📺 YouTubers / Streamers</option>
+            <option value="logo">🏷️ Logo / Watermark</option>
+            <option value="sports">🏀 Sports &amp; MMA</option>
+            <option value="music">🎵 Music &amp; Edits</option>
+            <option value="reposting">🔁 Reposting</option>
+          </select>
+          <input type="number" id="accTier1" placeholder="USA/Tier-1 %" min="0" max="100" value="55" />
+          <select id="accStatus">
+            <option value="active">✅ Active</option>
+            <option value="warming">🟡 Warming Up</option>
+            <option value="shadowban">🔴 Shadowban (Skip)</option>
+          </select>
+          <button type="submit" class="btn btn-sm btn-primary">Save</button>
+        </form>
+      </div>
+
       <div class="section-head">
         <div>
           <h2>⭐ मेरे Tracked Campaigns</h2>
@@ -358,6 +411,7 @@
         <h3>नई Submitted Clip जोड़ें</h3>
         <div class="form-grid">
           <input type="text" id="clipCampaign" placeholder="Campaign का नाम (जैसे Miki Agrawal)" required />
+          <input type="text" id="clipAgency" placeholder="Agency (जैसे Reach, Clip Farm)" />
           <select id="clipCategory">
             <option value="podcast">🎙️ Podcast</option>
             <option value="logo">🏷️ Logo / Watermark</option>
@@ -377,6 +431,8 @@
           </select>
           <input type="url" id="clipUrl" placeholder="Clip का link (https://...)" />
           <input type="number" id="clipViews" placeholder="Views" min="0" value="0" />
+          <input type="number" id="clipMvrTarget" placeholder="Target MVR (जैसे 10000)" min="0" value="10000" />
+          <input type="number" id="clipHours" placeholder="Editing घंटे (जैसे 0.5)" min="0" step="0.25" value="0.5" />
           <input type="number" id="clipPayout" placeholder="कमाई ($)" min="0" step="0.01" value="0" />
           <select id="clipStatus">
             <option value="pending">Pending Review</option>
@@ -389,16 +445,18 @@
       </form>
 
       <div class="niche-breakdown" id="nicheBreakdown"></div>
+      <div id="agencyTrustWrap" class="table-wrap" style="margin-bottom:14px"></div>
 
       <div class="table-wrap">
         <table class="data-table">
           <thead>
             <tr>
               <th>तारीख</th>
-              <th>Campaign</th>
+              <th>Campaign / Agency</th>
               <th>Niche</th>
               <th>Platform</th>
-              <th>Views</th>
+              <th>Views / MVR</th>
+              <th>घंटे &amp; $/hr</th>
               <th>कमाई</th>
               <th>Status</th>
               <th></th>
@@ -432,6 +490,31 @@
               ⬆ Backup Import करें
               <input type="file" id="inputImportBackup" accept="application/json" hidden />
             </label>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h3>☁️ Cloud Personal Sync (Phone ↔ PC · Google Sheets)</h3>
+          <p class="muted">अपना Tracker, Accounts, Notes, Saved Clips और कमाई Log <strong>Google Sheets</strong> पर sync करें — फोन और लैपटॉप दोनों पर एक जैसा डेटा रहेगा!</p>
+          <input type="url" id="cloudSyncUrl" placeholder="Google Apps Script Web App URL (https://script.google.com/...)" />
+          <div class="btn-row">
+            <button class="btn btn-sm btn-primary" id="btnSaveCloudUrl">Save URL</button>
+            <button class="btn btn-sm btn-ghost" id="btnCloudPush">⬆ Cloud पर Push</button>
+            <button class="btn btn-sm btn-ghost" id="btnCloudPull">⬇ Cloud से Pull</button>
+            <button class="btn btn-sm btn-ghost" id="btnCopyGasCode">📋 Code.gs Copy</button>
+          </div>
+          <pre class="code-block hidden" id="gasCodePreview"></pre>
+        </div>
+
+        <div class="settings-card">
+          <h3>📲 Telegram &amp; Discord Instant Phone Alerts</h3>
+          <p class="muted">नए campaign, बड़े fresh budget या budget top-up पर तुरंत फोन पर notification पाने के लिए GitHub Repo → <strong>Settings → Secrets → Actions</strong> में ये Secrets जोड़ दें:</p>
+          <ul class="clean-list">
+            <li><strong>Discord:</strong> <code>DISCORD_WEBHOOK_URL</code></li>
+            <li><strong>Telegram:</strong> <code>TELEGRAM_BOT_TOKEN</code> + <code>TELEGRAM_CHAT_ID</code></li>
+          </ul>
+          <div class="btn-row">
+            <button class="btn btn-sm btn-ghost" id="btnPreviewAlertMsg">👀 Sample Alert Preview</button>
           </div>
         </div>
 
@@ -558,13 +641,24 @@
     </form>
   </div>
 
+  <!-- Floating 30-Min Submit Countdown Timer (Feature #5) -->
+  <div id="floatingTimer" class="floating-timer hidden" role="status" aria-live="polite">
+    <div class="ft-clock" id="ftClock">30:00</div>
+    <div class="ft-meta">
+      <strong id="ftTitle">Submit Timer</strong>
+      <span>समय रहते Submit करें!</span>
+    </div>
+    <button class="icon-btn" id="btnStopTimer" title="Timer बंद करें">✕</button>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden"></div>
 
   <footer class="footer">
-    <p>ClipRadar — GitHub Pages Dashboard · हर 15 मिनट में auto-sync · Hinglish नियम, Budget tracking &amp; Instant alerts।</p>
+    <p>ClipRadar Pro — GitHub Pages Dashboard · हर 15 मिनट में auto-sync · Opportunity Score, Burn ETA, Ready Captions, Timer &amp; Alerts।</p>
   </footer>
 
+  <script src="assets/pro.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>

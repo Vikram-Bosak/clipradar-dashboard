@@ -1,6 +1,127 @@
 {
-  "updatedAt": "2026-12-31T13:57:59Z",
+  "updatedAt": "2026-12-31T15:01:28Z",
   "alerts": [
+    {
+      "id": "low:cr:f0ae8d65-caff-47e3-ac24-c5264a0c8880:2026-12-31T15:01:28Z",
+      "type": "low_budget",
+      "severity": "warning",
+      "campaignId": "cr:f0ae8d65-caff-47e3-ac24-c5264a0c8880",
+      "category": "sports",
+      "title": "⚠️ 70%+ बजट खत्म: Clash x HOH \"Guess The Secret Lebron Teammate\"",
+      "message": "अब $732 बचा है ($2,500 में से, 70.72% spent)।",
+      "url": "https://contentrewards.com/c/campaigns/f0ae8d65-caff-47e3-ac24-c5264a0c8880",
+      "timestamp": "2026-12-31T15:01:28Z"
+    },
+    {
+      "id": "new:cr:ac1fbc3c-4d08-491c-8c9a-ff02e266f5dc:2026-12-31T15:01:28Z",
+      "type": "new_campaign",
+      "severity": "high",
+      "campaignId": "cr:ac1fbc3c-4d08-491c-8c9a-ff02e266f5dc",
+      "category": "music",
+      "title": "🚀 नया Campaign (MUSIC): CrookBrown - Wait For Me | Edit Repository Reposts",
+      "message": "कुल बजट $2,000 · $1 per 1K views · TikTok",
+      "url": "https://contentrewards.com/c/campaigns/ac1fbc3c-4d08-491c-8c9a-ff02e266f5dc",
+      "timestamp": "2026-12-31T15:01:28Z"
+    },
+    {
+      "id": "new:cr:ee1897c4-4c17-42b8-b67e-fd3a7cc5ed40:2026-12-31T15:01:28Z",
+      "type": "new_campaign",
+      "severity": "high",
+      "campaignId": "cr:ee1897c4-4c17-42b8-b67e-fd3a7cc5ed40",
+      "category": "other",
+      "title": "🚀 नया Campaign (OTHER): Hera - AI Motion Graphics | UGC",
+      "message": "कुल बजट $5,000 · $5 per 1K views · Instagram, TikTok, YouTube",
+      "url": "https://contentrewards.com/c/campaigns/ee1897c4-4c17-42b8-b67e-fd3a7cc5ed40",
+      "timestamp": "2026-12-31T15:01:28Z"
+    },
+    {
+      "id": "new:cr:93b43ff0-91d5-496b-97fc-42a77b7802c0:2026-12-31T15:01:28Z",
+      "type": "new_campaign",
+      "severity": "high",
+      "campaignId": "cr:93b43ff0-91d5-496b-97fc-42a77b7802c0",
+      "category": "gaming",
+      "title": "🚀 नया Campaign (GAMING): Outplayed - Post & Earn LoL, Valorant, Fortnite",
+      "message": "कुल बजट $5,000 · $0.20 per 1K views · Instagram",
+      "url": "https://contentrewards.com/c/campaigns/93b43ff0-91d5-496b-97fc-42a77b7802c0",
+      "timestamp": "2026-12-31T15:01:28Z"
+    },
+    {
+      "id": "new:cr:44d6e9e6-42b6-4ff3-b646-4e5a1395b601:2026-12-31T15:01:28Z",
+      "type": "new_campaign",
+      "severity": "high",
+      "campaignId": "cr:44d6e9e6-42b6-4ff3-b646-4e5a1395b601",
+      "category": "podcast",
+      "title": "🚀 नया Campaign (PODCAST): Parrot (shark tank episode) - $1.5/1k views",
+      "message": "कुल बजट $5,000 · $1.50 per 1K views · Instagram, TikTok, YouTube",
+      "url": "https://contentrewards.com/c/campaigns/44d6e9e6-42b6-4ff3-b646-4e5a1395b601",
+      "timestamp": "2026-12-31T15:01:28Z"
+    },
+    {
+      "id": "new:cr:fcfc98d5-6897-4e4e-9992-ca32bbf320d9:2026-12-31T15:01:28Z",
+      "type": "new_campaign",
+      "severity": "high",
+      "campaignId": "cr:fcfc98d5-6897-4e4e-9992-ca32bbf320d9",
+      "category": "entertainment",
+      "title": "🚀 नया Campaign (ENTERTAINMENT): DAISE POP UP Clipping",
+      "message": "कुल बजट $10,000 · $3 per 1K views · Instagram, TikTok",
+      "url": "https://contentrewards.com/c/campaigns/fcfc98d5-6897-4e4e-9992-ca32bbf320d9",
+      "timestamp": "2026-12-31T15:01:28Z"
+    },
+    {
+      "id": "burn:cr:aa0b3e29-0080-42c8-9e0d-a1cce1d3a738:2026-12-31T15:01:28Z",
+      "type": "budget_burn",
+      "severity": "info",
+      "campaignId": "cr:aa0b3e29-0080-42c8-9e0d-a1cce1d3a738",
+      "category": "entertainment",
+      "title": "📉 बजट कम हुआ: SEGA - STRANGER THAN HEAVEN Minami Story Trailer",
+      "message": "पिछले sync से $12,800 खर्च हुआ · अब $20,963 बचा है (54.59% used)।",
+      "url": "https://contentrewards.com/c/campaigns/aa0b3e29-0080-42c8-9e0d-a1cce1d3a738",
+      "timestamp": "2026-12-31T15:01:28Z"
+    },
+    {
+      "id": "new:cr:401d05a9-5b6a-4d21-b95e-e593cced9f31:2026-12-31T15:01:28Z",
+      "type": "new_campaign",
+      "severity": "high",
+      "campaignId": "cr:401d05a9-5b6a-4d21-b95e-e593cced9f31",
+      "category": "gaming",
+      "title": "🚀 नया Campaign (GAMING): BuyPacks - Pokémon Pack OPENINGS (NO BOTS, 1K+)",
+      "message": "कुल बजट $1,000 · $2.50 per 1K views · Instagram, YouTube",
+      "url": "https://contentrewards.com/c/campaigns/401d05a9-5b6a-4d21-b95e-e593cced9f31",
+      "timestamp": "2026-12-31T15:01:28Z"
+    },
+    {
+      "id": "burn:cr:1db63081-715e-4e04-9b11-fbc1d4e8e700:2026-12-31T15:01:28Z",
+      "type": "budget_burn",
+      "severity": "info",
+      "campaignId": "cr:1db63081-715e-4e04-9b11-fbc1d4e8e700",
+      "category": "business",
+      "title": "📉 बजट कम हुआ: ForgeGUI [UNLIMITED]",
+      "message": "पिछले sync से $55 खर्च हुआ · अब $4,999 बचा है (98.34% used)।",
+      "url": "https://contentrewards.com/c/campaigns/1db63081-715e-4e04-9b11-fbc1d4e8e700",
+      "timestamp": "2026-12-31T15:01:28Z"
+    },
+    {
+      "id": "burn:cr:5e1554aa-c435-4ae9-8430-7f251f60bc13:2026-12-31T15:01:28Z",
+      "type": "budget_burn",
+      "severity": "info",
+      "campaignId": "cr:5e1554aa-c435-4ae9-8430-7f251f60bc13",
+      "category": "logo",
+      "title": "📉 बजट कम हुआ: My Mini Pregnant Doll V5 Clipping",
+      "message": "पिछले sync से $60 खर्च हुआ · अब $14,046 बचा है (53.18% used)।",
+      "url": "https://contentrewards.com/c/campaigns/5e1554aa-c435-4ae9-8430-7f251f60bc13",
+      "timestamp": "2026-12-31T15:01:28Z"
+    },
+    {
+      "id": "burn:cr:edf90ec0-6bcc-41ba-b97a-3d61fd421467:2026-12-31T15:01:28Z",
+      "type": "budget_burn",
+      "severity": "info",
+      "campaignId": "cr:edf90ec0-6bcc-41ba-b97a-3d61fd421467",
+      "category": "podcast",
+      "title": "📉 बजट कम हुआ: Bringing Extinct Animals Back to Life",
+      "message": "पिछले sync से $57 खर्च हुआ · अब $6,037 बचा है (69.81% used)।",
+      "url": "https://contentrewards.com/c/campaigns/edf90ec0-6bcc-41ba-b97a-3d61fd421467",
+      "timestamp": "2026-12-31T15:01:28Z"
+    },
     {
       "id": "burn:cr:f0ae8d65-caff-47e3-ac24-c5264a0c8880:2026-12-31T13:57:59Z",
       "type": "budget_burn",

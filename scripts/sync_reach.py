@@ -15,6 +15,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -23,6 +24,11 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 CAMPAIGNS_FILE = DATA_DIR / "campaigns.json"
 ALERTS_FILE = DATA_DIR / "alerts.json"
+WATCHLIST_CONFIG = ROOT / "watchlist_channels.json"
+WATCHLIST_OUT = DATA_DIR / "watchlist_videos.json"
+
+CORE_NICHES = {"podcast", "logo", "gaming", "youtuber"}
+MAX_BUDGET_HISTORY = 48
 
 BASE_URL = "https://reachclipping.com"
 USER_AGENT = "ClippingCommandCenter/1.0 (+github-pages-sync)"
@@ -1366,6 +1372,223 @@ def fetch_discover_campaigns() -> list[dict[str, Any]]:
     return list(dedup.values())
 
 
+def compute_opportunity_score(c: dict[str, Any]) -> tuple[int, str]:
+    """Compute a 0-100 Pro Clipper Opportunity Score for any campaign."""
+    if c.get("status") != "live":
+        return 0, "skip"
+    b = c.get("budget") or {}
+    total = float(b.get("total") or 0)
+    rem = float(b.get("remaining") or 0)
+    spent_pct = float(b.get("spentPct") or 0)
+
+    # Dead campaign penalty
+    if total > 0 and (rem < 100 or spent_pct >= 96):
+        return 8, "skip"
+
+    score = 0.0
+    # 1. CPM / Pay attractiveness (0..26)
+    cpm = float(c.get("cpm") or 0)
+    if c.get("dealType") == "pool":
+        score += 22 if total >= 15000 else (18 if total >= 8000 else 13)
+    elif cpm >= 2.0:
+        score += 26
+    elif cpm >= 1.5:
+        score += 22
+    elif cpm >= 1.0:
+        score += 17
+    elif cpm >= 0.7:
+        score += 12
+    elif cpm > 0:
+        score += 7
+    else:
+        score += 10
+
+    # 2. Budget freshness (0..24)
+    fresh_pct = max(0.0, 100.0 - spent_pct)
+    score += (fresh_pct / 100.0) * 24.0
+
+    # 3. Remaining pool size (0..18)
+    if rem >= 20000:
+        score += 18
+    elif rem >= 10000:
+        score += 15
+    elif rem >= 5000:
+        score += 12
+    elif rem >= 2000:
+        score += 9
+    elif rem >= 500:
+        score += 5
+    else:
+        score += 1
+
+    # 4. Competition / clipper count (0..14)
+    creators = c.get("creatorCount")
+    if creators is None:
+        score += 8
+    elif creators <= 30:
+        score += 14
+    elif creators <= 100:
+        score += 10
+    elif creators <= 250:
+        score += 6
+    else:
+        score += 2
+
+    # 5. Core niche match (0..10)
+    cats = set(c.get("categories") or [c.get("primaryCategory")])
+    if cats & CORE_NICHES:
+        score += 10
+
+    # 6. Direct join / no application bonus (0..8)
+    if not c.get("requiresApplication"):
+        score += 5
+    mvr = c.get("mvr")
+    if mvr is not None and mvr <= 10000:
+        score += 3
+    elif c.get("isVerified"):
+        score += 2
+
+    final = int(round(max(0, min(100, score))))
+    tier = "gold" if final >= 80 else ("strong" if final >= 65 else ("ok" if final >= 45 else "skip"))
+    return final, tier
+
+
+def update_budget_history_and_burn(item: dict[str, Any], prev: dict[str, Any] | None, now_iso: str) -> None:
+    """Maintain rolling budgetHistory snapshots and compute hourly/daily burn rate + ETA."""
+    b = item["budget"]
+    now_dt = datetime.fromisoformat(now_iso.replace("Z", "+00:00"))
+    hist: list[dict[str, Any]] = list(((prev or {}).get("budget") or {}).get("history") or [])
+
+    # Append snapshot only if empty or spent/total changed or >= 45 min elapsed
+    should_append = not hist
+    if hist:
+        last = hist[-1]
+        last_dt = datetime.fromisoformat(str(last["t"]).replace("Z", "+00:00"))
+        elapsed_min = (now_dt - last_dt).total_seconds() / 60.0
+        if float(last.get("spent", -1)) != b["spent"] or float(last.get("total", -1)) != b["total"] or elapsed_min >= 45:
+            should_append = True
+    if should_append:
+        hist.append({"t": now_iso, "spent": round(b["spent"], 2), "total": round(b["total"], 2)})
+        hist = hist[-MAX_BUDGET_HISTORY:]
+
+    burn_per_hour = 0.0
+    eta_hours = None
+    if len(hist) >= 2:
+        first = hist[0]
+        last = hist[-1]
+        try:
+            dt_hrs = (
+                datetime.fromisoformat(last["t"].replace("Z", "+00:00"))
+                - datetime.fromisoformat(first["t"].replace("Z", "+00:00"))
+            ).total_seconds() / 3600.0
+            spent_diff = float(last["spent"]) - float(first["spent"])
+            if dt_hrs >= 0.15 and spent_diff > 0:
+                burn_per_hour = round(spent_diff / dt_hrs, 2)
+                if burn_per_hour > 0 and b["remaining"] > 0:
+                    eta_hours = round(b["remaining"] / burn_per_hour, 1)
+        except Exception:
+            pass
+
+    b["history"] = hist
+    b["burnPerHour"] = burn_per_hour
+    b["burnPerDay"] = round(burn_per_hour * 24.0, 2)
+    b["etaHours"] = eta_hours
+
+
+def send_webhook_alerts(alerts: list[dict[str, Any]]) -> None:
+    """Optionally push NEW / Top-Up / Critical alerts to Discord & Telegram via GitHub Secrets."""
+    discord_url = os.getenv("DISCORD_WEBHOOK_URL", "").strip()
+    tg_token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+    tg_chat = os.getenv("TELEGRAM_CHAT_ID", "").strip()
+    if not discord_url and not (tg_token and tg_chat):
+        return
+
+    actionable = [
+        a for a in alerts
+        if a.get("type") in ("new_campaign", "budget_increase", "critical_budget")
+    ][:5]
+    if not actionable:
+        return
+
+    for a in actionable:
+        text = f"**{a.get('title','')}**\n{a.get('message','')}\n{a.get('url','')}"
+        if discord_url:
+            try:
+                body = json.dumps({"content": text[:1900]}).encode("utf-8")
+                req = urllib.request.Request(
+                    discord_url,
+                    data=body,
+                    headers={"Content-Type": "application/json", "User-Agent": USER_AGENT},
+                )
+                urllib.request.urlopen(req, timeout=10).read()
+            except Exception as exc:
+                print(f"  [DISCORD WARN] {exc}", file=sys.stderr)
+        if tg_token and tg_chat:
+            try:
+                tg_text = f"{a.get('title','')}\n{a.get('message','')}\n{a.get('url','')}"
+                body = urllib.parse.urlencode({"chat_id": tg_chat, "text": tg_text[:3900]}).encode("utf-8")
+                req = urllib.request.Request(
+                    f"https://api.telegram.org/bot{tg_token}/sendMessage",
+                    data=body,
+                    headers={"Content-Type": "application/x-www-form-urlencoded"},
+                )
+                urllib.request.urlopen(req, timeout=10).read()
+            except Exception as exc:
+                print(f"  [TELEGRAM WARN] {exc}", file=sys.stderr)
+
+
+def _resolve_yt_channel_id(ref: str) -> tuple[str, str]:
+    raw = str(ref or "").strip()
+    if re.fullmatch(r"UC[A-Za-z0-9_-]{20,}", raw):
+        return raw, raw
+    url = raw if raw.startswith("http") else f"https://www.youtube.com/{raw if raw.startswith('@') else '@' + raw}"
+    page = _fetch_yt_html(url, timeout=15)
+    m = re.search(r'"externalId"\s*:\s*"(UC[A-Za-z0-9_-]{20,})"', page) or re.search(r"channel_id=(UC[A-Za-z0-9_-]{20,})", page)
+    if not m:
+        raise ValueError(f"Could not resolve channel ID for {ref}")
+    t = re.search(r'<meta property="og:title" content="([^"]+)"', page)
+    return m.group(1), html_lib.unescape(t.group(1)) if t else raw
+
+
+def sync_watchlist_channels(now_iso: str) -> None:
+    """Sync top clipper YouTube channels via free official RSS feeds."""
+    cfg = load_json(WATCHLIST_CONFIG, {"channels": []})
+    refs = cfg.get("channels") or []
+    results = []
+    for ref in refs[:25]:
+        try:
+            ref_str = ref.get("ref") if isinstance(ref, dict) else str(ref)
+            niche = ref.get("niche", "all") if isinstance(ref, dict) else "all"
+            cid, title = _resolve_yt_channel_id(ref_str)
+            rss_url = f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}"
+            xml_text = fetch_text(rss_url)
+            root = ET.fromstring(xml_text)
+            ns = {"atom": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015", "media": "http://search.yahoo.com/mrss/"}
+            vids = []
+            for entry in root.findall("atom:entry", ns)[:6]:
+                vid = (entry.findtext("yt:videoId", "", ns) or "").strip()
+                vtitle = (entry.findtext("atom:title", "", ns) or "").strip()
+                pub = (entry.findtext("atom:published", "", ns) or "").strip()
+                stat = entry.find(".//media:statistics", ns)
+                views = int(stat.attrib.get("views", 0)) if stat is not None else 0
+                if vid:
+                    vids.append({
+                        "videoId": vid,
+                        "title": vtitle,
+                        "url": f"https://www.youtube.com/watch?v={vid}",
+                        "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+                        "publishedAt": pub,
+                        "views": views,
+                    })
+            results.append({"channelId": cid, "title": title, "ref": ref_str, "niche": niche, "videos": vids})
+        except Exception as exc:
+            print(f"  [WATCHLIST WARN] {ref}: {exc}", file=sys.stderr)
+    WATCHLIST_OUT.write_text(
+        json.dumps({"updatedAt": now_iso, "channels": results}, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+
+
 def main() -> int:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     now_iso = utc_now_iso()
@@ -1561,6 +1784,18 @@ def main() -> int:
         print("No campaigns fetched; keeping existing files.", file=sys.stderr)
         return 1
 
+    # Compute Opportunity Score + Budget Burn Rate / ETA for every campaign
+    for c in campaigns:
+        prev = prev_map.get(c["id"]) or prev_map.get(c["id"].replace("cr:", "clipfarm:"))
+        if c["status"] == "live":
+            update_budget_history_and_burn(c, prev, now_iso)
+        opp_score, opp_tier = compute_opportunity_score(c)
+        c["opportunityScore"] = opp_score
+        c["opportunityTier"] = opp_tier
+
+    # Sync optional Top Clippers YouTube RSS Watchlist
+    sync_watchlist_channels(now_iso)
+
     # Compute summary stats
     live = [c for c in campaigns if c["status"] == "live"]
     category_counts: dict[str, int] = {}
@@ -1572,6 +1807,9 @@ def main() -> int:
         by_source[src] = by_source.get(src, 0) + 1
 
     alerts = build_alerts(prev_map, campaigns, now_iso, existing_alerts)
+    newly_emitted = [a for a in alerts if a.get("id") not in {ea.get("id") for ea in existing_alerts}]
+    if len(prev_map) > 0 and newly_emitted:
+        send_webhook_alerts(newly_emitted)
 
     output = {
         "updatedAt": now_iso,
