@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ClipRadar — Custom Clipping Campaigns Command Center</title>
-  <meta name="description" content="Dynamic multi-niche clipping campaign dashboard for Podcast, Logo/Brand, Gaming/GTA, and YouTubers/Streamers with live budget sync and instant alerts." />
+  <title>ClipRadar — कस्टम Clipping Campaign Dashboard</title>
+  <meta name="description" content="Podcast, Logo/Brand, Gaming/GTA और YouTubers/Streamers के लिए Live Budget Sync और Hinglish Rules वाला Custom Clipping Dashboard।" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -25,23 +25,31 @@
       </div>
 
       <div class="topbar-actions">
-        <button class="btn btn-ghost" id="btnNotify" title="Enable browser alerts for new campaigns">
+        <div class="lang-switch" role="group" aria-label="Rules language">
+          <button class="lang-btn active" data-lang="hi">Hinglish</button>
+          <button class="lang-btn" data-lang="both">दोनों</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button class="btn btn-ghost" id="btnRefreshAllBudgets" title="सभी Live campaigns का budget दोबारा check करें">
+          <span>🔄 Budget Check</span>
+        </button>
+        <button class="btn btn-ghost" id="btnNotify" title="नए campaign पर browser notification पाएं">
           <span id="notifyIcon">🔔</span>
-          <span id="notifyText">Enable Alerts</span>
+          <span id="notifyText">Alerts ON करें</span>
         </button>
         <button class="btn btn-ghost" id="btnAlertsDrawer">
           <span>⚡ Alerts</span>
           <span class="pill-count" id="unreadAlertsCount">0</span>
         </button>
-        <button class="btn btn-primary" id="btnAddCampaign">+ Add Campaign</button>
+        <button class="btn btn-primary" id="btnAddCampaign">+ नया Campaign</button>
       </div>
     </div>
 
     <!-- Primary Workspace Tabs -->
     <nav class="main-tabs" role="tablist">
-      <button class="tab-btn active" data-view="campaigns" role="tab">📡 Campaigns Feed</button>
-      <button class="tab-btn" data-view="watchlist" role="tab">⭐ My Tracker <span class="tab-badge" id="trackerCount">0</span></button>
-      <button class="tab-btn" data-view="earnings" role="tab">💰 Clips &amp; Earnings</button>
+      <button class="tab-btn active" data-view="campaigns" role="tab">📡 Live Campaigns</button>
+      <button class="tab-btn" data-view="watchlist" role="tab">⭐ मेरा Tracker <span class="tab-badge" id="trackerCount">0</span></button>
+      <button class="tab-btn" data-view="earnings" role="tab">💰 Clips &amp; कमाई</button>
       <button class="tab-btn" data-view="settings" role="tab">⚙️ Sync &amp; Backup</button>
     </nav>
   </header>
@@ -50,29 +58,29 @@
     <!-- Live KPI Strip -->
     <section class="kpi-grid" aria-label="Live metrics">
       <div class="kpi-card">
-        <span class="kpi-label">Live Campaigns</span>
+        <span class="kpi-label">कुल Live Campaigns</span>
         <strong class="kpi-value" id="kpiLive">—</strong>
-        <span class="kpi-sub" id="kpiSyncTime">Syncing…</span>
+        <span class="kpi-sub" id="kpiSyncTime">Sync हो रहा है…</span>
       </div>
       <div class="kpi-card accent-green">
-        <span class="kpi-label">Remaining Live Budget</span>
+        <span class="kpi-label">कुल बचा हुआ Live Budget</span>
         <strong class="kpi-value mono" id="kpiRemaining">—</strong>
-        <span class="kpi-sub" id="kpiTotalBudget">of — total</span>
+        <span class="kpi-sub" id="kpiTotalBudget">कुल — में से</span>
       </div>
       <div class="kpi-card accent-blue">
-        <span class="kpi-label">Fresh Campaigns (&lt;50% used)</span>
+        <span class="kpi-label">Fresh Campaigns (&lt;50% खर्च)</span>
         <strong class="kpi-value" id="kpiFresh">—</strong>
-        <span class="kpi-sub">Best ROI window</span>
+        <span class="kpi-sub">सबसे अच्छा मौका (Best ROI)</span>
       </div>
       <div class="kpi-card accent-amber">
-        <span class="kpi-label">Urgent / Low (&ge;70% used)</span>
+        <span class="kpi-label">जल्दी खत्म होने वाले (&ge;70% खर्च)</span>
         <strong class="kpi-value" id="kpiUrgent">—</strong>
-        <span class="kpi-sub">Act fast or skip</span>
+        <span class="kpi-sub">जल्दी डालें या Skip करें</span>
       </div>
       <div class="kpi-card accent-purple">
-        <span class="kpi-label">My Logged Earnings</span>
+        <span class="kpi-label">मेरी Logged कमाई</span>
         <strong class="kpi-value mono" id="kpiEarnings">$0</strong>
-        <span class="kpi-sub" id="kpiViews">0 views logged</span>
+        <span class="kpi-sub" id="kpiViews">0 views saved</span>
       </div>
     </section>
 
@@ -82,19 +90,17 @@
       <div id="alertBanner" class="alert-banner hidden">
         <div class="alert-banner-content">
           <span class="alert-dot"></span>
-          <strong id="alertBannerTitle">New alert</strong>
+          <strong id="alertBannerTitle">नया अलर्ट</strong>
           <span id="alertBannerMsg"></span>
         </div>
         <div class="alert-banner-actions">
-          <button class="btn btn-sm btn-ghost" id="btnViewBannerAlert">View</button>
+          <button class="btn btn-sm btn-ghost" id="btnViewBannerAlert">देखें</button>
           <button class="btn btn-sm btn-ghost" id="btnDismissBanner">✕</button>
         </div>
       </div>
 
       <!-- Category Chips -->
-      <div class="category-bar" id="categoryBar" role="group" aria-label="Category filters">
-        <!-- Populated dynamically -->
-      </div>
+      <div class="category-bar" id="categoryBar" role="group" aria-label="Category filters"></div>
 
       <!-- Dynamic Filters Panel -->
       <section class="filters-panel">
@@ -103,26 +109,26 @@
           <input
             type="search"
             id="searchInput"
-            placeholder="Search campaigns, creators, hashtags, GTA, IShowSpeed, podcast, logo…"
+            placeholder="Search करें: campaign, creator, hashtags, GTA, IShowSpeed, podcast, logo…"
             autocomplete="off"
           />
         </div>
 
         <div class="filter-row">
           <select id="filterStatus" aria-label="Status">
-            <option value="live">Status: Live Only</option>
-            <option value="all">Status: Live + Archive</option>
-            <option value="ended">Status: Ended Archive</option>
+            <option value="live">Status: सिर्फ़ Live</option>
+            <option value="all">Status: Live + पुरानें (Archive)</option>
+            <option value="ended">Status: सिर्फ़ खत्म हुए (Ended)</option>
           </select>
 
           <select id="filterDealType" aria-label="Deal Type">
-            <option value="all">Deal: All Types</option>
+            <option value="all">Deal: सभी Type</option>
             <option value="per_view">Per-View (CPM)</option>
-            <option value="pool">Pool Split</option>
+            <option value="pool">Pool Split (हिस्सा)</option>
           </select>
 
           <select id="filterPlatform" aria-label="Platform">
-            <option value="all">Platform: All</option>
+            <option value="all">Platform: सभी</option>
             <option value="TikTok">TikTok</option>
             <option value="Instagram">Instagram Reels</option>
             <option value="YouTube">YouTube Shorts</option>
@@ -130,64 +136,65 @@
           </select>
 
           <select id="filterLogo" aria-label="Logo Rule">
-            <option value="all">Logo Rule: All</option>
-            <option value="allowed_or_req">Logo Allowed / Required</option>
-            <option value="banned">No Logo Allowed</option>
-            <option value="unspecified">Unspecified</option>
+            <option value="all">Logo नियम: सभी</option>
+            <option value="allowed_or_req">Logo Allowed / ज़रूरी</option>
+            <option value="banned">🚫 Logo मना है (No Logo)</option>
+            <option value="unspecified">साफ़ नहीं लिखा (Unspecified)</option>
           </select>
 
           <select id="filterBudget" aria-label="Budget Health">
-            <option value="all">Budget: Any</option>
-            <option value="fresh">Fresh (&lt;50% spent)</option>
-            <option value="mid">Active (50%–70% spent)</option>
-            <option value="low">Low (&ge;70% spent)</option>
-            <option value="min2k">$2,000+ Remaining</option>
+            <option value="all">Budget: सभी</option>
+            <option value="fresh">🟢 Fresh (&lt;50% खर्च)</option>
+            <option value="mid">🟡 Active (50%–70% खर्च)</option>
+            <option value="low">🔴 कम बजट (&ge;70% खर्च)</option>
+            <option value="burning">📉 जिनका बजट कम हुआ (Updated)</option>
+            <option value="min2k">$2,000+ बाकी है</option>
           </select>
 
           <select id="sortBy" aria-label="Sort by">
-            <option value="remaining_desc">Sort: Highest Remaining $</option>
-            <option value="freshness">Sort: Freshest (% Left)</option>
-            <option value="cpm_desc">Sort: Highest CPM ($/1K)</option>
-            <option value="budget_desc">Sort: Biggest Total Budget</option>
-            <option value="mvr_asc">Sort: Lowest Min Views (MVR)</option>
-            <option value="newest">Sort: Newest Added</option>
+            <option value="remaining_desc">Sort: सबसे ज़्यादा बचा Budget</option>
+            <option value="freshness">Sort: सबसे Fresh (% कम खर्च)</option>
+            <option value="cpm_desc">Sort: सबसे ज़्यादा CPM ($/1K)</option>
+            <option value="budget_desc">Sort: सबसे बड़ा Total Budget</option>
+            <option value="mvr_asc">Sort: सबसे कम Min Views (MVR)</option>
+            <option value="newest">Sort: सबसे नया आया हुआ</option>
           </select>
 
           <button class="btn btn-sm btn-ghost" id="btnResetFilters">Reset</button>
         </div>
 
         <div class="results-meta">
-          <span id="resultsCount">Loading campaigns…</span>
-          <span class="meta-hint">Data source: <strong>Reach Clipping</strong> public pages + live <code>/api/budget</code> + your manual entries</span>
+          <span id="resultsCount">Campaigns लोड हो रहे हैं…</span>
+          <span class="meta-hint">Auto-sync: <strong>हर 15 मिनट</strong> GitHub Actions से update · बजट change तुरंत badge में दिखेगा</span>
         </div>
       </section>
 
       <!-- Campaign Cards Grid -->
       <div id="campaignGrid" class="campaign-grid"></div>
       <div id="emptyState" class="empty-state hidden">
-        <p>😕 Is filter ke hisaab se koi campaign nahi mila.</p>
-        <button class="btn btn-primary" id="btnEmptyReset">Show All Live Campaigns</button>
+        <p>😕 इस filter के हिसाब से कोई campaign नहीं मिला।</p>
+        <button class="btn btn-primary" id="btnEmptyReset">सभी Live Campaigns दिखाएं</button>
       </div>
     </section>
 
-    <!-- View: My Tracker (Watchlist / Joined / Submitted) -->
+    <!-- View: My Tracker -->
     <section id="view-watchlist" class="view">
       <div class="section-head">
         <div>
-          <h2>⭐ My Tracked Campaigns</h2>
-          <p class="muted">Saved locally in your browser — Watching, Joined, Submitted, or Skipped campaigns with personal notes.</p>
+          <h2>⭐ मेरे Tracked Campaigns</h2>
+          <p class="muted">जो campaigns आपने Watching / Joined / Submitted / Skip में save किए हैं और उनके personal notes।</p>
         </div>
         <select id="trackerStatusFilter">
-          <option value="all">All Tracked</option>
-          <option value="watching">Watching</option>
-          <option value="joined">Joined</option>
-          <option value="submitted">Submitted</option>
-          <option value="skip">Skipped</option>
+          <option value="all">सभी Saved</option>
+          <option value="watching">👀 Watching</option>
+          <option value="joined">✅ Joined</option>
+          <option value="submitted">🚀 Submitted</option>
+          <option value="skip">⏭ Skip</option>
         </select>
       </div>
       <div id="watchlistGrid" class="campaign-grid"></div>
       <div id="watchlistEmpty" class="empty-state hidden">
-        <p>Abhi koi campaign save nahi kiya hai. Kisi bhi card par <strong>Watch / Join</strong> status set karein.</p>
+        <p>अभी कोई campaign save नहीं किया है। किसी भी card पर <strong>+ Save Status</strong> चुनें।</p>
       </div>
     </section>
 
@@ -195,21 +202,21 @@
     <section id="view-earnings" class="view">
       <div class="section-head">
         <div>
-          <h2>💰 Clips &amp; Earnings Log</h2>
-          <p class="muted">Track your posted clips, views, approvals, and payouts across Podcast, Gaming/GTA, Logo &amp; Streamer niches.</p>
+          <h2>💰 मेरी Clips और कमाई (Earnings Log)</h2>
+          <p class="muted">अपनी upload की हुई clips, views, approval status और कमाई को niche के हिसाब से track करें।</p>
         </div>
       </div>
 
       <form id="clipForm" class="card-form">
-        <h3>Log a Submitted Clip</h3>
+        <h3>नई Submitted Clip जोड़ें</h3>
         <div class="form-grid">
-          <input type="text" id="clipCampaign" placeholder="Campaign name (e.g. Miki Agrawal)" required />
+          <input type="text" id="clipCampaign" placeholder="Campaign का नाम (जैसे Miki Agrawal)" required />
           <select id="clipCategory">
-            <option value="podcast">Podcast</option>
-            <option value="logo">Logo / Brand</option>
-            <option value="gaming">Gaming / GTA</option>
-            <option value="youtuber">YouTubers / Streamers</option>
-            <option value="other">Other</option>
+            <option value="podcast">🎙️ Podcast</option>
+            <option value="logo">🏷️ Logo / Brand</option>
+            <option value="gaming">🎮 Gaming / GTA</option>
+            <option value="youtuber">📺 YouTubers / Streamers</option>
+            <option value="other">📦 Other</option>
           </select>
           <select id="clipPlatform">
             <option value="YouTube">YouTube Shorts</option>
@@ -217,16 +224,16 @@
             <option value="Instagram">Instagram Reels</option>
             <option value="X">X</option>
           </select>
-          <input type="url" id="clipUrl" placeholder="Clip URL (https://...)" />
+          <input type="url" id="clipUrl" placeholder="Clip का link (https://...)" />
           <input type="number" id="clipViews" placeholder="Views" min="0" value="0" />
-          <input type="number" id="clipPayout" placeholder="Payout ($)" min="0" step="0.01" value="0" />
+          <input type="number" id="clipPayout" placeholder="कमाई ($)" min="0" step="0.01" value="0" />
           <select id="clipStatus">
             <option value="pending">Pending Review</option>
             <option value="approved">Approved</option>
-            <option value="paid">Paid</option>
+            <option value="paid">Paid (मिल गए)</option>
             <option value="rejected">Rejected</option>
           </select>
-          <button type="submit" class="btn btn-primary">+ Log Clip</button>
+          <button type="submit" class="btn btn-primary">+ Clip Save करें</button>
         </div>
       </form>
 
@@ -236,12 +243,12 @@
         <table class="data-table">
           <thead>
             <tr>
-              <th>Date</th>
+              <th>तारीख</th>
               <th>Campaign</th>
               <th>Niche</th>
               <th>Platform</th>
               <th>Views</th>
-              <th>Payout</th>
+              <th>कमाई</th>
               <th>Status</th>
               <th></th>
             </tr>
@@ -255,36 +262,36 @@
     <section id="view-settings" class="view">
       <div class="settings-grid">
         <div class="settings-card">
-          <h3>🔄 GitHub Pages Auto-Sync Status</h3>
-          <p class="muted">GitHub Actions runs <code>scripts/sync_reach.py</code> every 30 minutes, updates <code>data/campaigns.json</code> &amp; <code>data/alerts.json</code>, and detects new campaigns &amp; budget alerts automatically.</p>
+          <h3>🔄 Auto-Sync Status (Budget Tracking)</h3>
+          <p class="muted">GitHub Actions हर <strong>15 मिनट</strong> में <code>scripts/sync_reach.py</code> चलाकर नया budget और नए campaigns update करता है — और बताता है किसका budget कम हुआ और किसका top-up हुआ।</p>
           <div class="kv-list" id="syncInfoList"></div>
           <div class="btn-row">
-            <button class="btn btn-primary" id="btnReloadData">↻ Reload Latest JSON</button>
-            <a class="btn btn-ghost" href="data/campaigns.json" target="_blank" rel="noopener">View campaigns.json</a>
-            <a class="btn btn-ghost" href="data/alerts.json" target="_blank" rel="noopener">View alerts.json</a>
+            <button class="btn btn-primary" id="btnReloadData">↻ ताज़ा JSON Load करें</button>
+            <a class="btn btn-ghost" href="data/campaigns.json" target="_blank" rel="noopener">campaigns.json देखें</a>
+            <a class="btn btn-ghost" href="data/alerts.json" target="_blank" rel="noopener">alerts.json देखें</a>
           </div>
         </div>
 
         <div class="settings-card">
-          <h3>💾 Export / Import Your Personal Data</h3>
-          <p class="muted">Your tracker statuses, manual campaigns, custom notes, and clips/earnings log are stored in browser <code>localStorage</code>. Back them up anytime.</p>
+          <h3>💾 Backup (Export / Import)</h3>
+          <p class="muted">आपका Tracker, manual campaigns, notes और clips/कमाई का data आपके browser में save रहता है। कभी भी JSON backup ले सकते हैं।</p>
           <div class="btn-row">
-            <button class="btn btn-primary" id="btnExportBackup">⬇ Export Backup JSON</button>
+            <button class="btn btn-primary" id="btnExportBackup">⬇ Backup Download करें</button>
             <label class="btn btn-ghost file-btn">
-              ⬆ Import Backup JSON
+              ⬆ Backup Import करें
               <input type="file" id="inputImportBackup" accept="application/json" hidden />
             </label>
           </div>
         </div>
 
         <div class="settings-card">
-          <h3>🏷️ Category Keywords Guide</h3>
-          <p class="muted">Auto-categorization keywords live in <code>scripts/sync_reach.py</code> (<code>CATEGORY_RULES</code>). Edit them in GitHub to automatically group any new campaigns:</p>
+          <h3>🏷️ Category Keywords (कैसे अलग होता है)</h3>
+          <p class="muted">नए campaigns को अपने-आप category में डालने के लिए <code>scripts/sync_reach.py</code> में ये keywords इस्तेमाल होते हैं:</p>
           <ul class="clean-list">
-            <li><strong>Podcast:</strong> <code>podcast</code>, <code>mindful</code>, <code>threadguy</code>, <code>brez</code>, <code>interview</code>, <code>episode</code></li>
-            <li><strong>Logo / Brand:</strong> <code>logo</code>, <code>watermark</code>, <code>bww</code>, <code>expedia</code>, <code>jbl</code>, <code>tapcaps</code>, <code>sponsor</code></li>
-            <li><strong>Gaming / GTA:</strong> <code>fortnite</code>, <code>gta</code>, <code>gaming</code>, <code>clix</code>, <code>absorber</code>, <code>jynxzi</code>, <code>valorant</code></li>
-            <li><strong>YouTubers / Streamers:</strong> <code>ishowspeed</code>, <code>jasontheween</code>, <code>yugi</code>, <code>yusuf</code>, <code>lacy</code>, <code>core</code>, <code>sisters</code></li>
+            <li><strong>🎙️ Podcast:</strong> <code>podcast</code>, <code>mindful</code>, <code>threadguy</code>, <code>brez</code>, <code>interview</code>, <code>episode</code></li>
+            <li><strong>🏷️ Logo / Brand:</strong> <code>logo</code>, <code>watermark</code>, <code>bww</code>, <code>expedia</code>, <code>jbl</code>, <code>tapcaps</code>, <code>sponsor</code></li>
+            <li><strong>🎮 Gaming / GTA:</strong> <code>fortnite</code>, <code>gta</code>, <code>gaming</code>, <code>clix</code>, <code>absorber</code>, <code>jynxzi</code>, <code>valorant</code></li>
+            <li><strong>📺 YouTubers / Streamers:</strong> <code>ishowspeed</code>, <code>jasontheween</code>, <code>yugi</code>, <code>yusuf</code>, <code>lacy</code>, <code>core</code>, <code>sisters</code></li>
           </ul>
         </div>
       </div>
@@ -310,10 +317,10 @@
     <div class="drawer-header">
       <div>
         <h2>⚡ Live Alerts Feed</h2>
-        <p class="muted">New campaigns, fresh budgets &amp; low-budget warnings</p>
+        <p class="muted">नए campaigns, fresh budget, और कम होते budget के alerts</p>
       </div>
       <div class="btn-row-tight">
-        <button class="btn btn-sm btn-ghost" id="btnMarkAllRead">Mark all read</button>
+        <button class="btn btn-sm btn-ghost" id="btnMarkAllRead">सब पढ़ा</button>
         <button class="icon-btn" id="btnCloseAlerts" aria-label="Close">✕</button>
       </div>
     </div>
@@ -325,26 +332,26 @@
   <div id="addModal" class="modal hidden" role="dialog" aria-labelledby="addModalTitle">
     <div class="drawer-header">
       <div>
-        <h2 id="addModalTitle">Add Custom Campaign</h2>
-        <p class="muted">Add any campaign from Content Rewards or Discord directly to your dashboard.</p>
+        <h2 id="addModalTitle">नया Campaign जोड़ें (Manual)</h2>
+        <p class="muted">Content Rewards या Discord से कोई भी campaign सीधे अपने dashboard में जोड़ें।</p>
       </div>
       <button class="icon-btn" id="btnCloseModal" aria-label="Close">✕</button>
     </div>
     <form id="manualCampaignForm" class="modal-form">
       <div class="form-grid-2">
-        <label>Campaign Title *
-          <input type="text" id="mcTitle" required placeholder="e.g. IShowSpeed GTA Clipping Campaign" />
+        <label>Campaign का नाम *
+          <input type="text" id="mcTitle" required placeholder="जैसे IShowSpeed GTA Clipping Campaign" />
         </label>
         <label>Creator / Brand
-          <input type="text" id="mcCreator" placeholder="e.g. IShowSpeed / Content Rewards" />
+          <input type="text" id="mcCreator" placeholder="जैसे IShowSpeed / Content Rewards" />
         </label>
         <label>Category *
           <select id="mcCategory">
-            <option value="podcast">Podcast</option>
-            <option value="logo">Logo / Brand</option>
-            <option value="gaming">Gaming / GTA</option>
-            <option value="youtuber">YouTubers / Streamers</option>
-            <option value="other">Other</option>
+            <option value="podcast">🎙️ Podcast</option>
+            <option value="logo">🏷️ Logo / Brand</option>
+            <option value="gaming">🎮 Gaming / GTA</option>
+            <option value="youtuber">📺 YouTubers / Streamers</option>
+            <option value="other">📦 Other</option>
           </select>
         </label>
         <label>Deal Type
@@ -353,45 +360,45 @@
             <option value="pool">Pool Split</option>
           </select>
         </label>
-        <label>CPM ($ per 1K views)
+        <label>CPM ($ प्रति 1K views)
           <input type="number" id="mcCpm" step="0.05" min="0" placeholder="1.00" />
         </label>
-        <label>Total Budget ($)
+        <label>कुल Budget ($)
           <input type="number" id="mcBudget" min="0" placeholder="5000" />
         </label>
-        <label>Remaining Budget ($)
+        <label>बचा हुआ Budget ($)
           <input type="number" id="mcRemaining" min="0" placeholder="5000" />
         </label>
         <label>Min Views (MVR)
           <input type="number" id="mcMvr" min="0" placeholder="10000" />
         </label>
-        <label>Logo Rule
+        <label>Logo नियम
           <select id="mcLogoRule">
-            <option value="unspecified">Unspecified</option>
-            <option value="required">Logo Required</option>
-            <option value="allowed">Logo Allowed</option>
-            <option value="banned">No Logo Allowed</option>
+            <option value="unspecified">साफ़ नहीं (Unspecified)</option>
+            <option value="required">Logo ज़रूरी है</option>
+            <option value="allowed">Logo Allowed है</option>
+            <option value="banned">🚫 Logo मना है</option>
           </select>
         </label>
-        <label>Submit Window
-          <input type="text" id="mcSubmitWindow" placeholder="e.g. 30 minutes" />
+        <label>Submit करने का समय
+          <input type="text" id="mcSubmitWindow" placeholder="जैसे 30 minutes" />
         </label>
       </div>
-      <label>Campaign URL
+      <label>Campaign Link (URL)
         <input type="url" id="mcUrl" placeholder="https://contentrewards.com/..." />
       </label>
-      <label>Required Hashtags (comma or space separated)
+      <label>ज़रूरी Hashtags (comma या space से अलग)
         <input type="text" id="mcHashtags" placeholder="#IShowSpeed, #GTAClips" />
       </label>
-      <label>Rules / Editing Notes (one per line)
-        <textarea id="mcRules" rows="3" placeholder="Vertical 9:16, 15-60s&#10;English burned-in captions&#10;50% USA/UK/CA audience"></textarea>
+      <label>Rules / Editing नियम (हर line पर एक)
+        <textarea id="mcRules" rows="3" placeholder="Vertical 9:16, 15-60s&#10;English burned-in captions ज़रूरी&#10;50% USA/UK/CA audience"></textarea>
       </label>
-      <label>Red Flags / Banned Items (one per line)
-        <textarea id="mcFlags" rows="2" placeholder="No AI voice&#10;No reposts or botting"></textarea>
+      <label>मना की हुई चीज़ें / Red Flags (हर line पर एक)
+        <textarea id="mcFlags" rows="2" placeholder="AI voice मना है&#10;Reposts या botting मना है"></textarea>
       </label>
       <div class="btn-row end">
         <button type="button" class="btn btn-ghost" id="btnCancelModal">Cancel</button>
-        <button type="submit" class="btn btn-primary">Save Campaign</button>
+        <button type="submit" class="btn btn-primary">Campaign Save करें</button>
       </div>
     </form>
   </div>
@@ -400,7 +407,7 @@
   <div id="toast" class="toast hidden"></div>
 
   <footer class="footer">
-    <p>ClipRadar — Open-source GitHub Pages dashboard · Auto-synced via GitHub Actions every 30 min · Built for custom multi-niche clipping workflows.</p>
+    <p>ClipRadar — GitHub Pages Dashboard · हर 15 मिनट में auto-sync · Hinglish नियम, Budget tracking &amp; Instant alerts।</p>
   </footer>
 
   <script src="assets/app.js"></script>

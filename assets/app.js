@@ -2,7 +2,7 @@
   "use strict";
 
   const CATEGORY_META = {
-    all: { label: "All Campaigns", icon: "🌐", cls: "cat-other" },
+    all: { label: "सभी Campaigns", icon: "🌐", cls: "cat-other" },
     podcast: { label: "Podcast", icon: "🎙️", cls: "cat-podcast" },
     logo: { label: "Logo / Brand", icon: "🏷️", cls: "cat-logo" },
     gaming: { label: "Gaming / GTA", icon: "🎮", cls: "cat-gaming" },
@@ -17,6 +17,7 @@
     seenAlerts: "clipradar_seen_alerts_v1",
     seenCampaigns: "clipradar_seen_campaigns_v1",
     checks: "clipradar_checks_v1",
+    lang: "clipradar_lang_v1",
   };
 
   const state = {
@@ -24,6 +25,7 @@
     alerts: [],
     activeCategory: "all",
     activeView: "campaigns",
+    lang: loadStore(STORE_KEYS.lang, "hi"),
     tracker: loadStore(STORE_KEYS.tracker, {}),
     manualCampaigns: loadStore(STORE_KEYS.manual, []),
     clips: loadStore(STORE_KEYS.clips, []),
@@ -77,14 +79,14 @@
   function timeAgo(iso) {
     if (!iso) return "—";
     const diff = Date.now() - new Date(iso).getTime();
-    if (!Number.isFinite(diff) || diff < 0) return "just now";
+    if (!Number.isFinite(diff) || diff < 0) return "अभी-अभी";
     const min = Math.floor(diff / 60000);
-    if (min < 1) return "just now";
-    if (min < 60) return `${min}m ago`;
+    if (min < 1) return "अभी-अभी";
+    if (min < 60) return `${min} मिनट पहले`;
     const hr = Math.floor(min / 60);
-    if (hr < 24) return `${hr}h ago`;
+    if (hr < 24) return `${hr} घंटे पहले`;
     const days = Math.floor(hr / 24);
-    return `${days}d ago`;
+    return `${days} दिन पहले`;
   }
 
   function showToast(msg) {
@@ -92,7 +94,124 @@
     el.textContent = msg;
     el.classList.remove("hidden");
     clearTimeout(showToast._t);
-    showToast._t = setTimeout(() => el.classList.add("hidden"), 2400);
+    showToast._t = setTimeout(() => el.classList.add("hidden"), 2600);
+  }
+
+  // Smart Hinglish converter for English clipping rules & requirements
+  function toHinglish(raw) {
+    const text = String(raw || "").trim();
+    if (!text) return "";
+    const low = text.toLowerCase();
+
+    // Direct pattern translations for common Reach/Content Rewards rules
+    if (/logos?\s+(?:of any kind\s+)?(?:are|is)\s+(?:not\s+allowed|prohibited|banned)|no\s+logos?\s+allowed/.test(low)) {
+      return "🚫 किसी भी तरह का Logo / Watermark लगाना मना है।";
+    }
+    if (/must\s+include\s+(?:the\s+)?logo|logo\s+required|watermark\s+required/.test(low)) {
+      return "🏷️ Video में Brand का Logo / Watermark लगाना ज़रूरी है।";
+    }
+    if (/one strike and you(?:'|’)?re out|removes you from every reach campaign/.test(low)) {
+      return "⛔ One Strike = Permanent Ban! नियम तोड़ने या botting/AI पकड़े जाने पर सारी campaigns से हमेशा के लिए ban।";
+    }
+    if (/botting|manipulated in any way|fake views|engagement.*manipulat/.test(low)) {
+      return "🚫 Fake views / botting / reposts / collab posts या views बढ़ाना सख़्त मना है।";
+    }
+    if (/ai[- ]generated content/.test(low)) {
+      return "🤖 AI-generated content डालना मना है।";
+    }
+    if (/within\s+(\d+\s*(?:minutes?|mins?|hours?|hrs?))\s+of\s+posting/i.test(text)) {
+      const m = text.match(/within\s+(\d+\s*(?:minutes?|mins?|hours?|hrs?))\s+of\s+posting/i);
+      return `⏱️ Video पोस्ट करने के ${m[1]} के अंदर लिंक submit करना ज़रूरी है।`;
+    }
+    if (/vertical\s*9:16|aspect ratio.*9:16/.test(low) && /(\d+)\s*(?:to|-|–)\s*(\d+)\s*seconds?/.test(low)) {
+      const dm = low.match(/(\d+)\s*(?:to|-|–)\s*(\d+)\s*seconds?/);
+      const cap = /caption/.test(low) ? " और screen पर burned-in English captions ज़रूरी हैं।" : "।";
+      return `📱 Video Vertical 9:16 (Reels/Shorts size) और ${dm[1]} से ${dm[2]} सेकंड लंबा होना चाहिए${cap}`;
+    }
+    if (/(\d+)%\s*(?:native\s+)?english[- ]speaking|audience must be at least\s*(\d+)%/.test(low)) {
+      const pm = low.match(/(\d+)%/);
+      return `🌍 कम से कम ${pm ? pm[1] : 50}% audience English-speaking देशों (USA, CA, UK, AU, NZ) से होनी चाहिए।`;
+    }
+    if (/vastly different niche|usual audience.*niche/.test(low)) {
+      return "🎯 Account की पुरानी audience किसी बिल्कुल अलग niche की नहीं होनी चाहिए।";
+    }
+    if (/minimum view requirement|mvr|payouts? start once/.test(low)) {
+      const vm = text.match(/([\d,]+)\s*views?/i);
+      return `💰 Payout तभी शुरू होगा जब video कम से कम ${vm ? vm[1] : "MVR"} views पूरे कर ले और approve हो जाए।`;
+    }
+    if (/only be posted on|can only be posted/.test(low)) {
+      const plats = [];
+      if (low.includes("tiktok")) plats.push("TikTok");
+      if (low.includes("instagram")) plats.push("Instagram Reels");
+      if (low.includes("youtube")) plats.push("YouTube Shorts");
+      if (/\bx\b|twitter/.test(low)) plats.push("X");
+      return `📲 सिर्फ़ इन्हीं platforms पर डालें: ${plats.join(", ") || "allowed platforms"}।`;
+    }
+    if (/hashtags?/.test(low) && /#[A-Za-z0-9_]+/.test(text)) {
+      const tags = text.match(/#[A-Za-z0-9_]+/g) || [];
+      return `#️⃣ Caption में ये hashtags लगाना ज़रूरी है: ${tags.join(" ")}`;
+    }
+    if (/caption or text overlay.*must.*mention|must.*mention/.test(low)) {
+      const cleaned = text
+        .replace(/your caption or text overlay\s+must\s+mention/i, "")
+        .replace(/must\s+mention/i, "")
+        .trim();
+      return `✍️ Caption या video के ऊपर text में ये नाम लिखना ज़रूरी है: ${cleaned}`;
+    }
+    if (/negative light/.test(low)) {
+      return "⚠️ Creator या Podcast की negative image बनाने वाले clips मना हैं।";
+    }
+    if (/out-of-context|misleading edits|hate farming|rage-bait/.test(low)) {
+      return "⚠️ Out-of-context, misleading edits, hate farming या rage-bait clips मना हैं।";
+    }
+    if (/health or medical claims|criticize other brands/.test(low)) {
+      return "⚠️ Health/medical claims या किसी दूसरे brand का नाम लेकर बुराई करना मना है।";
+    }
+    if (/non-content-matching|repetitive/.test(low)) {
+      return "🚫 Bar-bar एक जैसे thumbnails या topic से match न होने वाले captions मना हैं।";
+    }
+    if (/primary focus/.test(low)) {
+      return "🎬 Main creator/topic video का मुख्य हिस्सा (primary focus) होना चाहिए।";
+    }
+    if (/only feature.*intro/.test(low)) {
+      return "🚫 अगर main person सिर्फ़ intro में दिखे और बाकी edit में नहीं, तो video reject होगा।";
+    }
+    if (/must be sourced from|sourced from/.test(low)) {
+      return `🎞️ Footage सिर्फ़ official source से लें: ${text.replace(/content\s+must\s+be\s+sourced\s+from/i, "").trim()}`;
+    }
+    if (/read every section/.test(low)) {
+      return "📖 पहला clip डालने से पहले campaign का पूरा page ज़रूर पढ़ें।";
+    }
+    if (/meet every quality standard/.test(low)) {
+      return "✅ Requirements में दिए गए हर quality standard को पूरा करना ज़रूरी है।";
+    }
+
+    // Fallback smart phrase-level Hinglish replacement (preserves exact names, numbers & hashtags!)
+    return text
+      .replace(/\bmust not\b/gi, "बिल्कुल नहीं होना चाहिए")
+      .replace(/\bcannot be\b/gi, "नहीं हो सकता")
+      .replace(/\bnot allowed\b/gi, "allowed नहीं है")
+      .replace(/\bmust be\b/gi, "होना ज़रूरी है")
+      .replace(/\bmust\b/gi, "ज़रूर")
+      .replace(/\bdo not\b/gi, "मत करें:")
+      .replace(/\bno\s+/gi, "मना है: ")
+      .replace(/\bwill be rejected\b/gi, "reject हो जाएगा")
+      .replace(/\bwon't be approved\b/gi, "approve नहीं होगा")
+      .replace(/\bapproved for payout\b/gi, "payout के लिए approve")
+      .replace(/\bburned-in captions\b/gi, "screen पर captions")
+      .replace(/\bsubmitted videos?\b/gi, "submit किए video")
+      .replace(/\bminimum view requirement\b/gi, "कम से कम views (MVR)")
+      .replace(/\bbefore you post\b/gi, "post करने से पहले")
+      .replace(/\bwithin\b/gi, "के अंदर")
+      .replace(/\bof posting\b/gi, "post करने के")
+      .replace(/\brequired\b/gi, "ज़रूरी");
+  }
+
+  function renderLocalizedText(raw) {
+    if (state.lang === "en") return `<span class="req-hi">${esc(raw)}</span>`;
+    const hi = toHinglish(raw);
+    if (state.lang === "hi") return `<span class="req-hi">${esc(hi)}</span>`;
+    return `<span class="req-hi">${esc(hi)}</span><span class="req-en">EN: ${esc(raw)}</span>`;
   }
 
   function getAllCampaigns() {
@@ -108,9 +227,21 @@
     return "fill-fresh";
   }
 
+  function budgetDeltaHtml(c) {
+    if (c.status === "ended") return `<span class="delta-flat">Campaign खत्म</span>`;
+    const b = c.budget || {};
+    const sd = Number(b.spentDelta || 0);
+    const td = Number(b.totalDelta || 0);
+    const when = b.changedAt ? ` (${timeAgo(b.changedAt)})` : "";
+    if (td > 0) return `<span class="delta-up">▲ Top-Up +${fmtMoney(td)}${esc(when)}</span>`;
+    if (sd > 0) return `<span class="delta-burn">▼ -${fmtMoney(sd)} खर्च हुआ${esc(when)}</span>`;
+    if (b.hasLiveApi) return `<span class="delta-flat">• पिछले sync से change नहीं</span>`;
+    return `<span class="delta-flat">• Manual / Directory डेटा</span>`;
+  }
+
   function logoBadgeHtml(rule) {
     if (rule === "banned") return `<span class="badge badge-logo-banned">🚫 No Logo</span>`;
-    if (rule === "required") return `<span class="badge badge-logo-ok">🏷️ Logo Required</span>`;
+    if (rule === "required") return `<span class="badge badge-logo-ok">🏷️ Logo ज़रूरी</span>`;
     if (rule === "allowed") return `<span class="badge badge-logo-ok">✓ Logo Allowed</span>`;
     return "";
   }
@@ -128,11 +259,11 @@
 
       detectNewCampaignNotifications();
       renderAll();
-      if (showFeedback) showToast("✓ Latest campaign data reloaded");
+      if (showFeedback) showToast("✓ ताज़ा campaign data load हो गया");
     } catch (err) {
       console.error(err);
-      $("resultsCount").textContent = "Could not load data/campaigns.json. Open via GitHub Pages or a local HTTP server.";
-      showToast("Data load failed");
+      $("resultsCount").textContent = "data/campaigns.json load नहीं हुआ। GitHub Pages या local server पर खोलें।";
+      showToast("Data load fail हुआ");
     }
   }
 
@@ -151,8 +282,8 @@
 
     if (newlyFound.length > 0 && "Notification" in window && Notification.permission === "granted") {
       const first = newlyFound[0];
-      new Notification(`NEW Clipping Campaign: ${first.title}`, {
-        body: `${CATEGORY_META[first.primaryCategory]?.label || first.primaryCategory} · ${fmtMoney(first.budget?.total)} budget`,
+      new Notification(`🚀 नया Campaign: ${first.title}`, {
+        body: `${CATEGORY_META[first.primaryCategory]?.label || first.primaryCategory} · ${fmtMoney(first.budget?.total)} बजट`,
       });
     }
   }
@@ -170,6 +301,7 @@
     renderSettings();
     renderAlertBanner();
     renderAlertsDrawer();
+    if (state.openCampaignId) openDetailDrawer(state.openCampaignId);
   }
 
   function renderKPIs() {
@@ -181,16 +313,16 @@
     const urgent = live.filter((c) => Number(c.budget?.spentPct || 0) >= 70).length;
 
     $("kpiLive").textContent = live.length;
-    $("kpiSyncTime").textContent = state.payload?.updatedAt ? `Synced ${timeAgo(state.payload.updatedAt)}` : "Not synced";
+    $("kpiSyncTime").textContent = state.payload?.updatedAt ? `Sync: ${timeAgo(state.payload.updatedAt)}` : "Sync नहीं हुआ";
     $("kpiRemaining").textContent = fmtMoney(totalRemaining);
-    $("kpiTotalBudget").textContent = `of ${fmtMoney(totalBudget)} live pool`;
+    $("kpiTotalBudget").textContent = `कुल ${fmtMoney(totalBudget)} में से`;
     $("kpiFresh").textContent = fresh;
     $("kpiUrgent").textContent = urgent;
 
     const totalEarn = state.clips.reduce((s, c) => s + Number(c.payout || 0), 0);
     const totalViews = state.clips.reduce((s, c) => s + Number(c.views || 0), 0);
     $("kpiEarnings").textContent = fmtMoney(totalEarn);
-    $("kpiViews").textContent = `${fmtNum(totalViews)} views logged`;
+    $("kpiViews").textContent = `${fmtNum(totalViews)} views saved`;
 
     const trackedCount = Object.values(state.tracker).filter((t) => t?.status && t.status !== "none").length;
     $("trackerCount").textContent = trackedCount;
@@ -204,8 +336,7 @@
 
     for (const c of pool) {
       const cats = Array.isArray(c.categories) && c.categories.length ? c.categories : [c.primaryCategory || "other"];
-      const unique = new Set(cats);
-      unique.forEach((cat) => {
+      new Set(cats).forEach((cat) => {
         counts[cat] = (counts[cat] || 0) + 1;
       });
     }
@@ -253,9 +384,11 @@
 
       const spentPct = Number(c.budget?.spentPct || 0);
       const rem = Number(c.budget?.remaining || 0);
+      const delta = Number(c.budget?.spentDelta || 0);
       if (budgetFilter === "fresh" && !(c.status === "live" && spentPct < 50)) return false;
       if (budgetFilter === "mid" && !(c.status === "live" && spentPct >= 50 && spentPct < 70)) return false;
       if (budgetFilter === "low" && !(c.status === "live" && spentPct >= 70)) return false;
+      if (budgetFilter === "burning" && !(c.status === "live" && delta > 0)) return false;
       if (budgetFilter === "min2k" && !(c.status === "live" && rem >= 2000)) return false;
 
       if (q) {
@@ -312,8 +445,8 @@
           <div class="card-thumb-overlay"></div>
           <div class="thumb-badges-top">
             <div class="badges-row">
-              ${isEnded ? `<span class="badge badge-ended">ENDED</span>` : `<span class="badge badge-live-dot">● LIVE</span>`}
-              ${c.isNew ? `<span class="badge badge-new">NEW</span>` : ""}
+              ${isEnded ? `<span class="badge badge-ended">खत्म</span>` : `<span class="badge badge-live-dot">● LIVE</span>`}
+              ${c.isNew ? `<span class="badge badge-new">नया</span>` : ""}
               ${c.isManual ? `<span class="badge badge-manual">MANUAL</span>` : ""}
             </div>
             <span class="badge ${c.dealType === "pool" ? "badge-pool" : "badge-cpm"}">${esc(payShort)}</span>
@@ -329,21 +462,25 @@
         <div class="card-body">
           <div>
             <h3 class="card-title">${esc(c.title)}</h3>
-            <div class="card-creator">by ${esc(c.creator || c.sourceName)} ${c.submitWindow ? `· Submit in <strong>${esc(c.submitWindow)}</strong>` : ""}</div>
+            <div class="card-creator">${esc(c.creator || c.sourceName)} ${c.submitWindow ? `· Submit: <strong>${esc(c.submitWindow)}</strong> में` : ""}</div>
           </div>
 
           <div class="budget-box">
             <div class="budget-row">
-              <span>${isEnded ? "Campaign Ended" : `<strong>${fmtMoney(b.remaining)}</strong> left`}</span>
-              <span class="mono">${isEnded ? fmtMoney(b.total) : `${pct.toFixed(1)}% spent · ${fmtMoney(b.total)}`}</span>
+              <span>${isEnded ? "बजट खत्म" : `<strong>${fmtMoney(b.remaining)}</strong> बचा है`}</span>
+              <span class="mono">${isEnded ? fmtMoney(b.total) : `${pct.toFixed(1)}% खर्च · ${fmtMoney(b.total)}`}</span>
             </div>
             <div class="budget-bar">
               <div class="budget-fill ${budgetClass(c)}" style="width: ${isEnded ? 100 : Math.min(100, pct)}%"></div>
             </div>
+            <div class="budget-delta">
+              ${budgetDeltaHtml(c)}
+              <span>${b.updatedAt ? timeAgo(b.updatedAt) : ""}</span>
+            </div>
           </div>
 
           <div class="specs-mini">
-            <div class="spec-item"><span>Pay</span><strong>${esc(payShort)}</strong></div>
+            <div class="spec-item"><span>रेट (Pay)</span><strong>${esc(payShort)}</strong></div>
             <div class="spec-item"><span>Min Views</span><strong>${c.mvr ? fmtNum(c.mvr) : "—"}</strong></div>
             <div class="spec-item"><span>Max / Vid</span><strong>${c.maxPayout ? fmtMoney(c.maxPayout) : "Pool"}</strong></div>
           </div>
@@ -356,7 +493,7 @@
 
           <div class="card-footer">
             <select class="status-select" data-track-id="${esc(c.id)}" aria-label="Track status">
-              <option value="none" ${statusVal === "none" ? "selected" : ""}>+ Save Status</option>
+              <option value="none" ${statusVal === "none" ? "selected" : ""}>+ Save करें</option>
               <option value="watching" ${statusVal === "watching" ? "selected" : ""}>👀 Watching</option>
               <option value="joined" ${statusVal === "joined" ? "selected" : ""}>✅ Joined</option>
               <option value="submitted" ${statusVal === "submitted" ? "selected" : ""}>🚀 Submitted</option>
@@ -364,7 +501,7 @@
             </select>
             <div class="btn-row-tight">
               ${c.isManual ? `<button class="btn btn-sm btn-ghost" data-del-manual="${esc(c.id)}" title="Delete">🗑</button>` : ""}
-              <button class="btn btn-sm btn-primary" data-open-id="${esc(c.id)}">Rules &amp; Details →</button>
+              <button class="btn btn-sm btn-primary" data-open-id="${esc(c.id)}">नियम देखें →</button>
             </div>
           </div>
         </div>
@@ -383,23 +520,22 @@
         saveStore(STORE_KEYS.tracker, state.tracker);
         renderKPIs();
         renderWatchlist();
-        showToast(sel.value === "none" ? "Removed from tracker" : `Marked as ${sel.value.toUpperCase()}`);
+        showToast(sel.value === "none" ? "Tracker से हटाया" : `Status save हुआ: ${sel.value.toUpperCase()}`);
       });
     });
     container.querySelectorAll("[data-del-manual]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const id = btn.dataset.delManual;
-        state.manualCampaigns = state.manualCampaigns.filter((c) => c.id !== id);
+        state.manualCampaigns = state.manualCampaigns.filter((c) => c.id !== btn.dataset.delManual);
         saveStore(STORE_KEYS.manual, state.manualCampaigns);
         renderAll();
-        showToast("Custom campaign removed");
+        showToast("Custom campaign हटा दिया");
       });
     });
   }
 
   function renderCampaigns() {
     const list = getFilteredCampaigns();
-    $("resultsCount").textContent = `Showing ${list.length} campaign${list.length === 1 ? "" : "s"}`;
+    $("resultsCount").textContent = `${list.length} campaign${list.length === 1 ? "" : "s"} दिख रहे हैं`;
     const grid = $("campaignGrid");
     if (!list.length) {
       grid.innerHTML = "";
@@ -439,7 +575,7 @@
     const savedChecks = state.checks[id] || {};
 
     $("drawerBadges").innerHTML = `
-      <span class="badge ${c.status === "live" ? "badge-live-dot" : "badge-ended"}">${c.status.toUpperCase()}</span>
+      <span class="badge ${c.status === "live" ? "badge-live-dot" : "badge-ended"}">${c.status === "live" ? "● LIVE" : "खत्म"}</span>
       <span class="badge ${meta.cls}">${meta.icon} ${esc(meta.label)}</span>
       <span class="badge ${c.dealType === "pool" ? "badge-pool" : "badge-cpm"}">${c.dealType === "pool" ? "Pool Split" : "Per-View CPM"}</span>
       ${logoBadgeHtml(c.logoRule)}
@@ -451,66 +587,67 @@
       ? `<ul class="checklist">${c.requirements.map((r, i) => `
           <li>
             <input type="checkbox" data-check-key="${i}" ${savedChecks[i] ? "checked" : ""} />
-            <span>${esc(r)}</span>
+            <div>${renderLocalizedText(r)}</div>
           </li>`).join("")}</ul>`
-      : `<p class="muted">Open the official campaign page for full requirements.</p>`;
+      : `<p class="muted">पूरे नियम देखने के लिए Official Campaign Page खोलें।</p>`;
 
     const redHtml = (c.redFlags || []).length
       ? `<div class="detail-section danger">
-          <h3>🚨 Red Flags / Rejection Rules</h3>
-          <ul class="clean-list">${c.redFlags.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
+          <h3>🚨 ख़तरे / Reject होने की वजहें (Red Flags)</h3>
+          <ul class="clean-list">${c.redFlags.map((f) => `<li>${renderLocalizedText(f)}</li>`).join("")}</ul>
         </div>`
       : "";
 
     const hooksHtml = (c.hooks || []).length
       ? `<div class="detail-section">
-          <h3>🎬 Content Hooks (What to Look For)</h3>
-          <ul class="clean-list">${c.hooks.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
+          <h3>🎬 किस तरह के Clips बनाएं (Hooks / Ideas)</h3>
+          <ul class="clean-list">${c.hooks.map((h) => `<li>${renderLocalizedText(h)}</li>`).join("")}</ul>
         </div>`
       : "";
 
     const tagsHtml = (c.hashtags || []).length
       ? `<div class="detail-section">
-          <h3>#️⃣ Mandatory Hashtags (Click to Copy)</h3>
+          <h3>#️⃣ ज़रूरी Hashtags (एक click में copy करें)</h3>
           <div class="resource-list">
             ${c.hashtags.map((h) => `<button class="copy-chip mono" data-copy="${esc(h)}">${esc(h)}</button>`).join("")}
-            <button class="copy-chip" data-copy="${esc(c.hashtags.join(" "))}">Copy All</button>
+            <button class="copy-chip" data-copy="${esc(c.hashtags.join(" "))}">सभी Copy करें</button>
           </div>
         </div>`
       : "";
 
     const resources = [
       c.url ? { label: "Official Campaign Page ↗", url: c.url } : null,
-      c.whopUrl ? { label: "Join / Submit on Whop ↗", url: c.whopUrl } : null,
+      c.whopUrl ? { label: "Join / Submit (Whop) ↗", url: c.whopUrl } : null,
       c.discordUrl ? { label: "Discord Support ↗", url: c.discordUrl } : null,
       ...(c.resources || []),
     ].filter(Boolean);
 
     $("drawerBody").innerHTML = `
       <div class="detail-section">
-        <h3>💰 Budget Status</h3>
+        <h3>💰 Live Budget स्थिति</h3>
         <div class="budget-row">
-          <span><strong>${fmtMoney(b.remaining)}</strong> remaining</span>
-          <span class="mono">${fmtMoney(b.spent)} spent / ${fmtMoney(b.total)} (${Number(b.spentPct || 0).toFixed(1)}%)</span>
+          <span><strong>${fmtMoney(b.remaining)}</strong> बचा है</span>
+          <span class="mono">${fmtMoney(b.spent)} खर्च / ${fmtMoney(b.total)} (${Number(b.spentPct || 0).toFixed(1)}%)</span>
         </div>
         <div class="budget-bar">
           <div class="budget-fill ${budgetClass(c)}" style="width:${c.status === "ended" ? 100 : Math.min(100, Number(b.spentPct || 0))}%"></div>
         </div>
-        <div class="results-meta">
-          <span>${b.updatedAt ? `API updated ${timeAgo(b.updatedAt)}` : "Synced from directory"}</span>
-          ${c.source === "reachclipping" && c.status === "live" ? `<button class="btn btn-sm btn-ghost" id="btnLiveBudgetCheck">↻ Try Live Check</button>` : ""}
+        <div class="budget-delta" style="margin-top:8px">
+          ${budgetDeltaHtml(c)}
+          <span>${b.updatedAt ? `Update: ${timeAgo(b.updatedAt)}` : "Directory से synced"}</span>
         </div>
+        ${c.source === "reachclipping" && c.status === "live" ? `<div style="margin-top:8px"><button class="btn btn-sm btn-ghost" id="btnLiveBudgetCheck">↻ अभी Live Budget Check करें</button></div>` : ""}
       </div>
 
       <div class="detail-section">
-        <h3>📐 Key Specs</h3>
+        <h3>📐 मुख्य Specifications (ज़रूरी Specs)</h3>
         <div class="spec-grid">
-          <div class="spec-item"><span>Format</span><strong>${esc(c.aspectRatio || "9:16")}</strong></div>
-          <div class="spec-item"><span>Duration</span><strong>${esc(c.duration || "See rules")}</strong></div>
-          <div class="spec-item"><span>Captions</span><strong>${c.captionsRequired ? "Required" : "Check brief"}</strong></div>
+          <div class="spec-item"><span>Video Size</span><strong>${esc(c.aspectRatio || "9:16")}</strong></div>
+          <div class="spec-item"><span>लंबाई (Length)</span><strong>${esc(c.duration || "नियम पढ़ें")}</strong></div>
+          <div class="spec-item"><span>Captions</span><strong>${c.captionsRequired ? "ज़रूरी हैं" : "Brief देखें"}</strong></div>
           <div class="spec-item"><span>Min Views</span><strong>${c.mvr ? fmtNum(c.mvr) : "—"}</strong></div>
-          <div class="spec-item"><span>Submit In</span><strong>${esc(c.submitWindow || "Check brief")}</strong></div>
-          <div class="spec-item"><span>Audience</span><strong>${esc(c.audienceReq || "Tier-1 / English")}</strong></div>
+          <div class="spec-item"><span>Submit समय</span><strong>${esc(c.submitWindow || "Brief देखें")}</strong></div>
+          <div class="spec-item"><span>Audience देश</span><strong>${esc(c.audienceReq || "Tier-1 / English")}</strong></div>
         </div>
       </div>
 
@@ -518,24 +655,24 @@
       ${tagsHtml}
 
       <div class="detail-section">
-        <h3>✅ Pre-Upload Checklist (Progress Saved)</h3>
+        <h3>✅ Upload से पहले Checklist (Tick करके Save करें)</h3>
         ${reqHtml}
       </div>
 
       ${hooksHtml}
 
       <div class="detail-section">
-        <h3>🔗 Resources &amp; Action Links</h3>
+        <h3>🔗 Footage और ज़रूरी Links</h3>
         <div class="resource-list">
           ${resources.map((r) => `<a class="btn btn-sm btn-ghost" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.label)}</a>`).join("")}
         </div>
       </div>
 
       <div class="detail-section">
-        <h3>📝 My Personal Notes</h3>
-        <textarea id="drawerNoteInput" rows="3" style="width:100%" placeholder="Write your editing ideas, hook timestamps, or account plan…">${esc(t.note || "")}</textarea>
+        <h3>📝 मेरे Personal Notes</h3>
+        <textarea id="drawerNoteInput" rows="3" style="width:100%" placeholder="अपना editing idea, timestamp या account plan लिखें…">${esc(t.note || "")}</textarea>
         <div class="btn-row" style="margin-top:8px">
-          <button class="btn btn-sm btn-primary" id="btnSaveNote">Save Note</button>
+          <button class="btn btn-sm btn-primary" id="btnSaveNote">Note Save करें</button>
         </div>
       </div>
     `;
@@ -543,7 +680,7 @@
     $("drawerBody").querySelectorAll("[data-copy]").forEach((btn) => {
       btn.addEventListener("click", () => {
         navigator.clipboard?.writeText(btn.dataset.copy);
-        showToast(`Copied: ${btn.dataset.copy}`);
+        showToast(`Copy हुआ: ${btn.dataset.copy}`);
       });
     });
 
@@ -560,27 +697,31 @@
       saveStore(STORE_KEYS.tracker, state.tracker);
       renderKPIs();
       renderWatchlist();
-      showToast("Note saved");
+      showToast("✓ Note save हो गया");
     });
 
     $("btnLiveBudgetCheck")?.addEventListener("click", async () => {
       try {
         const res = await fetch(`https://reachclipping.com/api/budget/${encodeURIComponent(c.slug)}`, { cache: "no-store" });
-        if (!res.ok) throw new Error("CORS or HTTP blocked");
+        if (!res.ok) throw new Error("CORS blocked");
         const live = await res.json();
+        const prevSpent = Number(c.budget.spent || 0);
         const total = Number(live.budget || c.budget.total);
         const spent = Number(live.spent || 0);
+        c.budget.prevSpent = prevSpent;
+        c.budget.spentDelta = Math.round((spent - prevSpent) * 100) / 100;
         c.budget.total = total;
         c.budget.spent = spent;
         c.budget.remaining = Math.max(0, total - spent);
         c.budget.spentPct = total > 0 ? Math.min(100, Math.round((spent / total) * 1000) / 10) : 0;
         c.budget.updatedAt = live.updatedAt || new Date().toISOString();
+        if (c.budget.spentDelta !== 0) c.budget.changedAt = new Date().toISOString();
         openDetailDrawer(id);
         renderCampaigns();
         renderKPIs();
-        showToast("✓ Live budget refreshed!");
+        showToast("✓ Live budget refresh हो गया!");
       } catch {
-        showToast("Live API blocked by browser CORS — GitHub Actions sync keeps it updated every 30m.");
+        showToast("Browser CORS ने direct call रोका — GitHub Actions हर 15 मिनट में update करता है।");
       }
     });
 
@@ -589,6 +730,7 @@
   }
 
   function closeDrawers() {
+    state.openCampaignId = null;
     $("detailOverlay").classList.add("hidden");
     $("detailDrawer").classList.add("hidden");
     $("alertsDrawer").classList.add("hidden");
@@ -610,7 +752,7 @@
   function renderAlertsDrawer() {
     const list = $("alertsList");
     if (!state.alerts.length) {
-      list.innerHTML = `<p class="muted">No alerts yet. GitHub Actions will log new campaigns &amp; budget alerts automatically.</p>`;
+      list.innerHTML = `<p class="muted">अभी कोई alert नहीं है। नया campaign आने या budget कम होने पर यहाँ दिखेगा।</p>`;
       return;
     }
     list.innerHTML = state.alerts.map((a) => {
@@ -622,7 +764,7 @@
           <p>${esc(a.message)}</p>
           <div class="alert-meta">
             <span>${esc((a.category || "all").toUpperCase())} · ${timeAgo(a.timestamp)}</span>
-            ${a.campaignId ? `<button class="btn btn-sm btn-ghost" data-alert-open="${esc(a.campaignId)}">Open</button>` : ""}
+            ${a.campaignId ? `<button class="btn btn-sm btn-ghost" data-alert-open="${esc(a.campaignId)}">खोलें</button>` : ""}
           </div>
         </div>
       `;
@@ -658,7 +800,7 @@
     }).join("");
 
     if (!state.clips.length) {
-      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">No clips logged yet. Add your first clip above!</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">अभी कोई clip नहीं जोड़ी है। ऊपर form से अपनी पहली clip log करें!</td></tr>`;
       return;
     }
 
@@ -691,9 +833,9 @@
   function renderSettings() {
     const s = state.payload?.stats || {};
     $("syncInfoList").innerHTML = `
-      <div class="kv-row"><span>Last Auto-Sync</span><strong class="mono">${esc(state.payload?.updatedAt || "—")}</strong></div>
+      <div class="kv-row"><span>आख़िरी Auto-Sync</span><strong class="mono">${esc(state.payload?.updatedAt || "—")}</strong></div>
       <div class="kv-row"><span>Live Campaigns</span><strong>${s.liveCount ?? "—"}</strong></div>
-      <div class="kv-row"><span>Archived Ended</span><strong>${s.endedCount ?? "—"}</strong></div>
+      <div class="kv-row"><span>पुरानें (Archive)</span><strong>${s.endedCount ?? "—"}</strong></div>
       <div class="kv-row"><span>Sync Errors</span><strong>${s.syncErrors ?? 0}</strong></div>
       <div class="kv-row"><span>Manual Campaigns</span><strong>${state.manualCampaigns.length}</strong></div>
       <div class="kv-row"><span>Logged Clips</span><strong>${state.clips.length}</strong></div>
@@ -701,6 +843,21 @@
   }
 
   function bindEvents() {
+    // Language toggle
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.lang === state.lang);
+      btn.addEventListener("click", () => {
+        state.lang = btn.dataset.lang;
+        saveStore(STORE_KEYS.lang, state.lang);
+        document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        if (state.openCampaignId) openDetailDrawer(state.openCampaignId);
+        showToast(state.lang === "hi" ? "Rules: आसान Hinglish में" : state.lang === "both" ? "Rules: Hinglish + English दोनों" : "Rules: Original English");
+      });
+    });
+
+    // Quick refresh all budgets (reload latest JSON)
+    $("btnRefreshAllBudgets").addEventListener("click", () => loadData(true));
+
     // Tabs
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -761,13 +918,13 @@
       renderAlertBanner();
       renderAlertsDrawer();
       renderKPIs();
-      showToast("All alerts marked read");
+      showToast("सभी alerts पढ़े हुए mark हो गए");
     });
 
     // Browser Notifications
     const syncNotifyUi = () => {
       if (!("Notification" in window)) {
-        $("notifyText").textContent = "No Browser Alerts";
+        $("notifyText").textContent = "Alerts नहीं";
         return;
       }
       if (Notification.permission === "granted") {
@@ -777,10 +934,10 @@
     };
     syncNotifyUi();
     $("btnNotify").addEventListener("click", async () => {
-      if (!("Notification" in window)) return showToast("Browser notifications unsupported");
+      if (!("Notification" in window)) return showToast("इस browser में notifications support नहीं है");
       const perm = await Notification.requestPermission();
       syncNotifyUi();
-      showToast(perm === "granted" ? "Browser alerts enabled!" : "Permission denied");
+      showToast(perm === "granted" ? "✓ Browser Alerts चालू हो गए!" : "Notification permission नहीं मिली");
     });
 
     // Add Manual Campaign Modal
@@ -825,14 +982,14 @@
         minPayout: null,
         maxPayout: null,
         mvr: $("mcMvr").value ? Number($("mcMvr").value) : null,
-        budget: { total, spent, remaining: rem, spentPct, currency: "USD", hasLiveApi: false },
+        budget: { total, spent, remaining: rem, spentPct, currency: "USD", hasLiveApi: false, spentDelta: 0, totalDelta: 0 },
         platforms: ["TikTok", "Instagram", "YouTube"],
         logoRule: $("mcLogoRule").value,
         aspectRatio: "9:16",
-        duration: "See notes",
+        duration: "नियम देखें",
         captionsRequired: true,
         submitWindow: $("mcSubmitWindow").value.trim(),
-        audienceReq: "Check brief",
+        audienceReq: "Brief देखें",
         url: $("mcUrl").value.trim(),
         hashtags: $("mcHashtags").value.split(/[\s,]+/).map((s) => s.trim()).filter(Boolean).map((h) => (h.startsWith("#") ? h : `#${h}`)),
         requirements: $("mcRules").value.split("\n").map((s) => s.trim()).filter(Boolean),
@@ -847,7 +1004,7 @@
       $("manualCampaignForm").reset();
       closeModal();
       renderAll();
-      showToast("✓ Custom campaign added!");
+      showToast("✓ नया campaign जुड़ गया!");
     });
 
     // Clips Form
@@ -867,7 +1024,7 @@
       $("clipForm").reset();
       renderEarnings();
       renderKPIs();
-      showToast("✓ Clip logged!");
+      showToast("✓ Clip save हो गई!");
     });
 
     // Settings actions
@@ -903,9 +1060,9 @@
           saveStore(STORE_KEYS.clips, state.clips);
           saveStore(STORE_KEYS.checks, state.checks);
           renderAll();
-          showToast("✓ Backup imported successfully");
+          showToast("✓ Backup import हो गया!");
         } catch {
-          showToast("Invalid backup JSON file");
+          showToast("गलत JSON backup file है");
         }
       };
       reader.readAsText(file);

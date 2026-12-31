@@ -564,8 +564,8 @@ def build_alerts(
                         "severity": "info",
                         "campaignId": cid,
                         "category": c["primaryCategory"],
-                        "title": f"Fresh Budget: {c['title']}",
-                        "message": f"${b['remaining']:,.0f} remaining of ${b['total']:,.0f} ({b['spentPct']}% used) · {c['payLabel']}",
+                        "title": f"🟢 Fresh बजट: {c['title']}",
+                        "message": f"${b['total']:,.0f} में से ${b['remaining']:,.0f} बाकी है ({b['spentPct']}% खर्च) · {c['payLabel']}",
                         "url": c["url"],
                         "timestamp": now_iso,
                     })
@@ -576,8 +576,8 @@ def build_alerts(
                         "severity": "warning",
                         "campaignId": cid,
                         "category": c["primaryCategory"],
-                        "title": f"Low Budget Alert: {c['title']}",
-                        "message": f"Only ${b['remaining']:,.0f} left ({b['spentPct']}% spent). Act fast or skip.",
+                        "title": f"⚠️ कम बजट Alert: {c['title']}",
+                        "message": f"सिर्फ़ ${b['remaining']:,.0f} बचा है ({b['spentPct']}% खर्च हो चुका)। जल्दी करें या skip करें।",
                         "url": c["url"],
                         "timestamp": now_iso,
                     })
@@ -588,8 +588,8 @@ def build_alerts(
                     "severity": "high",
                     "campaignId": cid,
                     "category": c["primaryCategory"],
-                    "title": f"NEW Campaign in {c['primaryCategory'].upper()}: {c['title']}",
-                    "message": f"Budget ${b['total']:,.0f} · {c['payLabel']} · {', '.join(c['platforms']) or 'Multi-platform'}",
+                    "title": f"🚀 नया Campaign ({c['primaryCategory'].upper()}): {c['title']}",
+                    "message": f"कुल बजट ${b['total']:,.0f} · {c['payLabel']} · {', '.join(c['platforms']) or 'Multi-platform'}",
                     "url": c["url"],
                     "timestamp": now_iso,
                 })
@@ -606,15 +606,18 @@ def build_alerts(
                 "severity": "neutral",
                 "campaignId": cid,
                 "category": c["primaryCategory"],
-                "title": f"Campaign Ended: {c['title']}",
-                "message": "Moved from Live to Archive.",
+                "title": f"🛑 Campaign खत्म हुआ: {c['title']}",
+                "message": "Live से Archive में shift कर दिया गया।",
                 "url": c["url"],
                 "timestamp": now_iso,
             })
 
-        # Budget crossed 70% or 90% threshold
+        # Budget crossed 70% or 90% threshold OR burned noticeably since last sync
         if c["status"] == "live" and b["total"] > 0:
             old_pct = float((old.get("budget") or {}).get("spentPct", 0))
+            old_spent = float((old.get("budget") or {}).get("spent", 0))
+            spent_delta = round(b["spent"] - old_spent, 2)
+
             if old_pct < 90 <= b["spentPct"]:
                 new_alerts.append({
                     "id": f"crit:{cid}:{now_iso}",
@@ -622,8 +625,8 @@ def build_alerts(
                     "severity": "danger",
                     "campaignId": cid,
                     "category": c["primaryCategory"],
-                    "title": f"90%+ Spent: {c['title']}",
-                    "message": f"Only ${b['remaining']:,.0f} left out of ${b['total']:,.0f} ({b['spentPct']}% used).",
+                    "title": f"🚨 90%+ बजट खत्म: {c['title']}",
+                    "message": f"सिर्फ़ ${b['remaining']:,.0f} बचा है (${b['total']:,.0f} में से, {b['spentPct']}% spent)।",
                     "url": c["url"],
                     "timestamp": now_iso,
                 })
@@ -634,8 +637,20 @@ def build_alerts(
                     "severity": "warning",
                     "campaignId": cid,
                     "category": c["primaryCategory"],
-                    "title": f"70%+ Spent: {c['title']}",
-                    "message": f"${b['remaining']:,.0f} remaining out of ${b['total']:,.0f} ({b['spentPct']}% used).",
+                    "title": f"⚠️ 70%+ बजट खत्म: {c['title']}",
+                    "message": f"अब ${b['remaining']:,.0f} बचा है (${b['total']:,.0f} में से, {b['spentPct']}% spent)।",
+                    "url": c["url"],
+                    "timestamp": now_iso,
+                })
+            elif spent_delta >= 50:
+                new_alerts.append({
+                    "id": f"burn:{cid}:{now_iso}",
+                    "type": "budget_burn",
+                    "severity": "info",
+                    "campaignId": cid,
+                    "category": c["primaryCategory"],
+                    "title": f"📉 बजट कम हुआ: {c['title']}",
+                    "message": f"पिछले sync से ${spent_delta:,.0f} खर्च हुआ · अब ${b['remaining']:,.0f} बचा है ({b['spentPct']}% used)।",
                     "url": c["url"],
                     "timestamp": now_iso,
                 })
@@ -649,8 +664,8 @@ def build_alerts(
                     "severity": "high",
                     "campaignId": cid,
                     "category": c["primaryCategory"],
-                    "title": f"Budget Top-Up: {c['title']}",
-                    "message": f"Budget raised from ${old_total:,.0f} to ${b['total']:,.0f}!",
+                    "title": f"💰 बजट बढ़ा (Top-Up): {c['title']}",
+                    "message": f"बजट ${old_total:,.0f} से बढ़कर ${b['total']:,.0f} हो गया!",
                     "url": c["url"],
                     "timestamp": now_iso,
                 })
@@ -706,6 +721,31 @@ def main() -> int:
             item["firstSeenAt"] = prev.get("firstSeenAt", now_iso) if prev else now_iso
             item["lastSyncedAt"] = now_iso
             item["isNew"] = (prev is None) if len(prev_map) > 0 else False
+
+            # Track budget movement since last sync so user sees whose budget is dropping!
+            if prev and item["status"] == "live":
+                old_b = prev.get("budget") or {}
+                old_spent = float(old_b.get("spent", 0))
+                old_total = float(old_b.get("total", 0))
+                spent_delta = round(item["budget"]["spent"] - old_spent, 2)
+                total_delta = round(item["budget"]["total"] - old_total, 2)
+                if spent_delta != 0 or total_delta != 0:
+                    item["budget"]["prevSpent"] = old_spent
+                    item["budget"]["spentDelta"] = spent_delta
+                    item["budget"]["totalDelta"] = total_delta
+                    item["budget"]["changedAt"] = now_iso
+                else:
+                    # Keep last meaningful change visible until a new change arrives
+                    item["budget"]["prevSpent"] = old_b.get("prevSpent", old_spent)
+                    item["budget"]["spentDelta"] = float(old_b.get("spentDelta", 0))
+                    item["budget"]["totalDelta"] = float(old_b.get("totalDelta", 0))
+                    item["budget"]["changedAt"] = old_b.get("changedAt", "")
+            else:
+                item["budget"].setdefault("prevSpent", item["budget"]["spent"])
+                item["budget"].setdefault("spentDelta", 0.0)
+                item["budget"].setdefault("totalDelta", 0.0)
+                item["budget"].setdefault("changedAt", "")
+
             campaigns.append(item)
             print(
                 f"  [{idx}/{len(selected)}] {item['status'].upper():5s} | "

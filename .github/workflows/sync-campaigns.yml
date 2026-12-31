@@ -2,8 +2,8 @@ name: Sync Clipping Campaigns
 
 on:
   schedule:
-    # Runs every 30 minutes automatically
-    - cron: "*/30 * * * *"
+    # Runs every 15 minutes automatically to track budget changes
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
