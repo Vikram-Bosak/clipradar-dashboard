@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClipRadar — Custom Clipping Campaigns Command Center</title>
+  <meta name="description" content="Dynamic multi-niche clipping campaign dashboard for Podcast, Logo/Brand, Gaming/GTA, and YouTubers/Streamers with live budget sync and instant alerts." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">CR</div>
+        <div>
+          <h1>ClipRadar <span class="badge-live" id="syncBadge">LIVE SYNC</span></h1>
+          <p class="subtitle">Podcast · Logo/Brand · Gaming/GTA · YouTubers &amp; Streamers</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="btn btn-ghost" id="btnNotify" title="Enable browser alerts for new campaigns">
+          <span id="notifyIcon">🔔</span>
+          <span id="notifyText">Enable Alerts</span>
+        </button>
+        <button class="btn btn-ghost" id="btnAlertsDrawer">
+          <span>⚡ Alerts</span>
+          <span class="pill-count" id="unreadAlertsCount">0</span>
+        </button>
+        <button class="btn btn-primary" id="btnAddCampaign">+ Add Campaign</button>
+      </div>
+    </div>
+
+    <!-- Primary Workspace Tabs -->
+    <nav class="main-tabs" role="tablist">
+      <button class="tab-btn active" data-view="campaigns" role="tab">📡 Campaigns Feed</button>
+      <button class="tab-btn" data-view="watchlist" role="tab">⭐ My Tracker <span class="tab-badge" id="trackerCount">0</span></button>
+      <button class="tab-btn" data-view="earnings" role="tab">💰 Clips &amp; Earnings</button>
+      <button class="tab-btn" data-view="settings" role="tab">⚙️ Sync &amp; Backup</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Live KPI Strip -->
+    <section class="kpi-grid" aria-label="Live metrics">
+      <div class="kpi-card">
+        <span class="kpi-label">Live Campaigns</span>
+        <strong class="kpi-value" id="kpiLive">—</strong>
+        <span class="kpi-sub" id="kpiSyncTime">Syncing…</span>
+      </div>
+      <div class="kpi-card accent-green">
+        <span class="kpi-label">Remaining Live Budget</span>
+        <strong class="kpi-value mono" id="kpiRemaining">—</strong>
+        <span class="kpi-sub" id="kpiTotalBudget">of — total</span>
+      </div>
+      <div class="kpi-card accent-blue">
+        <span class="kpi-label">Fresh Campaigns (&lt;50% used)</span>
+        <strong class="kpi-value" id="kpiFresh">—</strong>
+        <span class="kpi-sub">Best ROI window</span>
+      </div>
+      <div class="kpi-card accent-amber">
+        <span class="kpi-label">Urgent / Low (&ge;70% used)</span>
+        <strong class="kpi-value" id="kpiUrgent">—</strong>
+        <span class="kpi-sub">Act fast or skip</span>
+      </div>
+      <div class="kpi-card accent-purple">
+        <span class="kpi-label">My Logged Earnings</span>
+        <strong class="kpi-value mono" id="kpiEarnings">$0</strong>
+        <span class="kpi-sub" id="kpiViews">0 views logged</span>
+      </div>
+    </section>
+
+    <!-- View: Campaigns Feed -->
+    <section id="view-campaigns" class="view active">
+      <!-- New / High-priority Alert Banner -->
+      <div id="alertBanner" class="alert-banner hidden">
+        <div class="alert-banner-content">
+          <span class="alert-dot"></span>
+          <strong id="alertBannerTitle">New alert</strong>
+          <span id="alertBannerMsg"></span>
+        </div>
+        <div class="alert-banner-actions">
+          <button class="btn btn-sm btn-ghost" id="btnViewBannerAlert">View</button>
+          <button class="btn btn-sm btn-ghost" id="btnDismissBanner">✕</button>
+        </div>
+      </div>
+
+      <!-- Category Chips -->
+      <div class="category-bar" id="categoryBar" role="group" aria-label="Category filters">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Dynamic Filters Panel -->
+      <section class="filters-panel">
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search campaigns, creators, hashtags, GTA, IShowSpeed, podcast, logo…"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="filter-row">
+          <select id="filterStatus" aria-label="Status">
+            <option value="live">Status: Live Only</option>
+            <option value="all">Status: Live + Archive</option>
+            <option value="ended">Status: Ended Archive</option>
+          </select>
+
+          <select id="filterDealType" aria-label="Deal Type">
+            <option value="all">Deal: All Types</option>
+            <option value="per_view">Per-View (CPM)</option>
+            <option value="pool">Pool Split</option>
+          </select>
+
+          <select id="filterPlatform" aria-label="Platform">
+            <option value="all">Platform: All</option>
+            <option value="TikTok">TikTok</option>
+            <option value="Instagram">Instagram Reels</option>
+            <option value="YouTube">YouTube Shorts</option>
+            <option value="X">X (Twitter)</option>
+          </select>
+
+          <select id="filterLogo" aria-label="Logo Rule">
+            <option value="all">Logo Rule: All</option>
+            <option value="allowed_or_req">Logo Allowed / Required</option>
+            <option value="banned">No Logo Allowed</option>
+            <option value="unspecified">Unspecified</option>
+          </select>
+
+          <select id="filterBudget" aria-label="Budget Health">
+            <option value="all">Budget: Any</option>
+            <option value="fresh">Fresh (&lt;50% spent)</option>
+            <option value="mid">Active (50%–70% spent)</option>
+            <option value="low">Low (&ge;70% spent)</option>
+            <option value="min2k">$2,000+ Remaining</option>
+          </select>
+
+          <select id="sortBy" aria-label="Sort by">
+            <option value="remaining_desc">Sort: Highest Remaining $</option>
+            <option value="freshness">Sort: Freshest (% Left)</option>
+            <option value="cpm_desc">Sort: Highest CPM ($/1K)</option>
+            <option value="budget_desc">Sort: Biggest Total Budget</option>
+            <option value="mvr_asc">Sort: Lowest Min Views (MVR)</option>
+            <option value="newest">Sort: Newest Added</option>
+          </select>
+
+          <button class="btn btn-sm btn-ghost" id="btnResetFilters">Reset</button>
+        </div>
+
+        <div class="results-meta">
+          <span id="resultsCount">Loading campaigns…</span>
+          <span class="meta-hint">Data source: <strong>Reach Clipping</strong> public pages + live <code>/api/budget</code> + your manual entries</span>
+        </div>
+      </section>
+
+      <!-- Campaign Cards Grid -->
+      <div id="campaignGrid" class="campaign-grid"></div>
+      <div id="emptyState" class="empty-state hidden">
+        <p>😕 Is filter ke hisaab se koi campaign nahi mila.</p>
+        <button class="btn btn-primary" id="btnEmptyReset">Show All Live Campaigns</button>
+      </div>
+    </section>
+
+    <!-- View: My Tracker (Watchlist / Joined / Submitted) -->
+    <section id="view-watchlist" class="view">
+      <div class="section-head">
+        <div>
+          <h2>⭐ My Tracked Campaigns</h2>
+          <p class="muted">Saved locally in your browser — Watching, Joined, Submitted, or Skipped campaigns with personal notes.</p>
+        </div>
+        <select id="trackerStatusFilter">
+          <option value="all">All Tracked</option>
+          <option value="watching">Watching</option>
+          <option value="joined">Joined</option>
+          <option value="submitted">Submitted</option>
+          <option value="skip">Skipped</option>
+        </select>
+      </div>
+      <div id="watchlistGrid" class="campaign-grid"></div>
+      <div id="watchlistEmpty" class="empty-state hidden">
+        <p>Abhi koi campaign save nahi kiya hai. Kisi bhi card par <strong>Watch / Join</strong> status set karein.</p>
+      </div>
+    </section>
+
+    <!-- View: Clips & Earnings Log -->
+    <section id="view-earnings" class="view">
+      <div class="section-head">
+        <div>
+          <h2>💰 Clips &amp; Earnings Log</h2>
+          <p class="muted">Track your posted clips, views, approvals, and payouts across Podcast, Gaming/GTA, Logo &amp; Streamer niches.</p>
+        </div>
+      </div>
+
+      <form id="clipForm" class="card-form">
+        <h3>Log a Submitted Clip</h3>
+        <div class="form-grid">
+          <input type="text" id="clipCampaign" placeholder="Campaign name (e.g. Miki Agrawal)" required />
+          <select id="clipCategory">
+            <option value="podcast">Podcast</option>
+            <option value="logo">Logo / Brand</option>
+            <option value="gaming">Gaming / GTA</option>
+            <option value="youtuber">YouTubers / Streamers</option>
+            <option value="other">Other</option>
+          </select>
+          <select id="clipPlatform">
+            <option value="YouTube">YouTube Shorts</option>
+            <option value="TikTok">TikTok</option>
+            <option value="Instagram">Instagram Reels</option>
+            <option value="X">X</option>
+          </select>
+          <input type="url" id="clipUrl" placeholder="Clip URL (https://...)" />
+          <input type="number" id="clipViews" placeholder="Views" min="0" value="0" />
+          <input type="number" id="clipPayout" placeholder="Payout ($)" min="0" step="0.01" value="0" />
+          <select id="clipStatus">
+            <option value="pending">Pending Review</option>
+            <option value="approved">Approved</option>
+            <option value="paid">Paid</option>
+            <option value="rejected">Rejected</option>
+          </select>
+          <button type="submit" class="btn btn-primary">+ Log Clip</button>
+        </div>
+      </form>
+
+      <div class="niche-breakdown" id="nicheBreakdown"></div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Campaign</th>
+              <th>Niche</th>
+              <th>Platform</th>
+              <th>Views</th>
+              <th>Payout</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="clipsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- View: Sync & Backup Settings -->
+    <section id="view-settings" class="view">
+      <div class="settings-grid">
+        <div class="settings-card">
+          <h3>🔄 GitHub Pages Auto-Sync Status</h3>
+          <p class="muted">GitHub Actions runs <code>scripts/sync_reach.py</code> every 30 minutes, updates <code>data/campaigns.json</code> &amp; <code>data/alerts.json</code>, and detects new campaigns &amp; budget alerts automatically.</p>
+          <div class="kv-list" id="syncInfoList"></div>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="btnReloadData">↻ Reload Latest JSON</button>
+            <a class="btn btn-ghost" href="data/campaigns.json" target="_blank" rel="noopener">View campaigns.json</a>
+            <a class="btn btn-ghost" href="data/alerts.json" target="_blank" rel="noopener">View alerts.json</a>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h3>💾 Export / Import Your Personal Data</h3>
+          <p class="muted">Your tracker statuses, manual campaigns, custom notes, and clips/earnings log are stored in browser <code>localStorage</code>. Back them up anytime.</p>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="btnExportBackup">⬇ Export Backup JSON</button>
+            <label class="btn btn-ghost file-btn">
+              ⬆ Import Backup JSON
+              <input type="file" id="inputImportBackup" accept="application/json" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h3>🏷️ Category Keywords Guide</h3>
+          <p class="muted">Auto-categorization keywords live in <code>scripts/sync_reach.py</code> (<code>CATEGORY_RULES</code>). Edit them in GitHub to automatically group any new campaigns:</p>
+          <ul class="clean-list">
+            <li><strong>Podcast:</strong> <code>podcast</code>, <code>mindful</code>, <code>threadguy</code>, <code>brez</code>, <code>interview</code>, <code>episode</code></li>
+            <li><strong>Logo / Brand:</strong> <code>logo</code>, <code>watermark</code>, <code>bww</code>, <code>expedia</code>, <code>jbl</code>, <code>tapcaps</code>, <code>sponsor</code></li>
+            <li><strong>Gaming / GTA:</strong> <code>fortnite</code>, <code>gta</code>, <code>gaming</code>, <code>clix</code>, <code>absorber</code>, <code>jynxzi</code>, <code>valorant</code></li>
+            <li><strong>YouTubers / Streamers:</strong> <code>ishowspeed</code>, <code>jasontheween</code>, <code>yugi</code>, <code>yusuf</code>, <code>lacy</code>, <code>core</code>, <code>sisters</code></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Campaign Detail Drawer -->
+  <div id="detailOverlay" class="overlay hidden"></div>
+  <aside id="detailDrawer" class="drawer hidden" aria-label="Campaign details">
+    <div class="drawer-header">
+      <div>
+        <div id="drawerBadges" class="badges-row"></div>
+        <h2 id="drawerTitle">Campaign Title</h2>
+        <p id="drawerCreator" class="muted"></p>
+      </div>
+      <button class="icon-btn" id="btnCloseDrawer" aria-label="Close">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- Alerts Drawer -->
+  <aside id="alertsDrawer" class="drawer drawer-narrow hidden" aria-label="Alerts feed">
+    <div class="drawer-header">
+      <div>
+        <h2>⚡ Live Alerts Feed</h2>
+        <p class="muted">New campaigns, fresh budgets &amp; low-budget warnings</p>
+      </div>
+      <div class="btn-row-tight">
+        <button class="btn btn-sm btn-ghost" id="btnMarkAllRead">Mark all read</button>
+        <button class="icon-btn" id="btnCloseAlerts" aria-label="Close">✕</button>
+      </div>
+    </div>
+    <div class="drawer-body" id="alertsList"></div>
+  </aside>
+
+  <!-- Add Manual Campaign Modal -->
+  <div id="modalOverlay" class="overlay hidden"></div>
+  <div id="addModal" class="modal hidden" role="dialog" aria-labelledby="addModalTitle">
+    <div class="drawer-header">
+      <div>
+        <h2 id="addModalTitle">Add Custom Campaign</h2>
+        <p class="muted">Add any campaign from Content Rewards or Discord directly to your dashboard.</p>
+      </div>
+      <button class="icon-btn" id="btnCloseModal" aria-label="Close">✕</button>
+    </div>
+    <form id="manualCampaignForm" class="modal-form">
+      <div class="form-grid-2">
+        <label>Campaign Title *
+          <input type="text" id="mcTitle" required placeholder="e.g. IShowSpeed GTA Clipping Campaign" />
+        </label>
+        <label>Creator / Brand
+          <input type="text" id="mcCreator" placeholder="e.g. IShowSpeed / Content Rewards" />
+        </label>
+        <label>Category *
+          <select id="mcCategory">
+            <option value="podcast">Podcast</option>
+            <option value="logo">Logo / Brand</option>
+            <option value="gaming">Gaming / GTA</option>
+            <option value="youtuber">YouTubers / Streamers</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+        <label>Deal Type
+          <select id="mcDealType">
+            <option value="per_view">Per-View (CPM)</option>
+            <option value="pool">Pool Split</option>
+          </select>
+        </label>
+        <label>CPM ($ per 1K views)
+          <input type="number" id="mcCpm" step="0.05" min="0" placeholder="1.00" />
+        </label>
+        <label>Total Budget ($)
+          <input type="number" id="mcBudget" min="0" placeholder="5000" />
+        </label>
+        <label>Remaining Budget ($)
+          <input type="number" id="mcRemaining" min="0" placeholder="5000" />
+        </label>
+        <label>Min Views (MVR)
+          <input type="number" id="mcMvr" min="0" placeholder="10000" />
+        </label>
+        <label>Logo Rule
+          <select id="mcLogoRule">
+            <option value="unspecified">Unspecified</option>
+            <option value="required">Logo Required</option>
+            <option value="allowed">Logo Allowed</option>
+            <option value="banned">No Logo Allowed</option>
+          </select>
+        </label>
+        <label>Submit Window
+          <input type="text" id="mcSubmitWindow" placeholder="e.g. 30 minutes" />
+        </label>
+      </div>
+      <label>Campaign URL
+        <input type="url" id="mcUrl" placeholder="https://contentrewards.com/..." />
+      </label>
+      <label>Required Hashtags (comma or space separated)
+        <input type="text" id="mcHashtags" placeholder="#IShowSpeed, #GTAClips" />
+      </label>
+      <label>Rules / Editing Notes (one per line)
+        <textarea id="mcRules" rows="3" placeholder="Vertical 9:16, 15-60s&#10;English burned-in captions&#10;50% USA/UK/CA audience"></textarea>
+      </label>
+      <label>Red Flags / Banned Items (one per line)
+        <textarea id="mcFlags" rows="2" placeholder="No AI voice&#10;No reposts or botting"></textarea>
+      </label>
+      <div class="btn-row end">
+        <button type="button" class="btn btn-ghost" id="btnCancelModal">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Campaign</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <footer class="footer">
+    <p>ClipRadar — Open-source GitHub Pages dashboard · Auto-synced via GitHub Actions every 30 min · Built for custom multi-niche clipping workflows.</p>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

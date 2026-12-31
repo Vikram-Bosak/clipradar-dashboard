@@ -1,0 +1,2170 @@
+{
+  "updatedAt": "2026-12-31T09:35:36Z",
+  "source": "https://reachclipping.com/campaigns",
+  "stats": {
+    "liveCount": 13,
+    "endedCount": 15,
+    "totalLiveBudget": 100667.0,
+    "totalLiveRemaining": 57446.32,
+    "categoryCounts": {
+      "logo": 3,
+      "youtuber": 7,
+      "gaming": 1,
+      "podcast": 2
+    },
+    "syncErrors": 0
+  },
+  "campaigns": [
+    {
+      "id": "reach:GirliesCup",
+      "slug": "GirliesCup",
+      "source": "reachclipping",
+      "sourceName": "Reach Clipping",
+      "title": "$10,000 Girlies Cup Clipping Campaign",
+      "creator": "Girlies Squad. Clips on TikTok, Instagram, YouTube and X, minimum 10,000 views, $1 per 1K views.\">",
+      "status": "live",
+      "dealType": "per_view",
+      "primaryCategory": "logo",
+      "categories": [
+        "logo"
+      ],
+      "url": "https://reachclipping.com/GirliesCup",
+      "whopUrl": "",
+      "discordUrl": "https://discord.gg/reachclipping",
+      "thumbnail": "https://pub-5d81aca719874567bd04db2d865626a0.r2.dev/GirliesCup/thumb-mx8b7h25-i0s47k.png",
+      "payLabel": "$1 per 1K views ($10 min, $300 max per video)",
+      "cpm": 1.0,
+      "minPayout": 10.0,
+      "maxPayout": 300.0,
+      "mvr": 10000,
+      "budget": {
+        "total": 10000.0,
+        "spent": 9871.36,
+        "remaining": 128.64,
+        "spentPct": 98.7,
+        "currency": "USD",
+        "hasLiveApi": true,
+        "source": "content-rewards",
+        "updatedAt": "2026-12-31T09:00:44.499Z"
+      },
+      "platforms": [
+        "TikTok",
+        "Instagram",
+        "YouTube",
+        "X"
+      ],
+      "logoRule": "banned",
+      "aspectRatio": "",
+      "duration": "3–5 seconds",
+      "captionsRequired": true,
+      "submitWindow": "30 minutes",
+      "audienceReq": "50% native English-speaking countries (USA, CA, AU, UK, NZ)",
+      "hashtags": [
+        "#GirliesCup"
+      ],
+      "requirements": [
+        "Footage must come from the approved Girlies Cup streamers or the official Fortnite broadcast only. Full list: https://docs.google.com/document/d/1UDJWIpOtVDiU4X4ipNkRKownVBMiVjzIKNIHBWF3US4/edit?usp=drivesdk",
+        "Submitted videos must feature the Girlies Cup as the main focus.",
+        "The opening 3–5 seconds must show Girlies Cup gameplay or one of the approved streamers. No unrelated hook footage.",
+        "Videos can only be posted on TikTok , Instagram Reels , YouTube Shorts , and X .",
+        "Audience must be at least 50% native English-speaking countries (USA, CA, AU, UK, NZ).",
+        "Payouts start once your video hits the Minimum View Requirement (10,000 views) and is approved.",
+        "Your account must be in the Fortnite / streamer niche . Clips from accounts outside this niche won't be approved or paid.",
+        "Your captions must use the hashtag: #GirliesCup",
+        "Videos cannot use footage from any streamer or source not on the approved list.",
+        "Videos cannot portray the Girlies Cup, its players or its streamers in a negative light.",
+        "No hate farming. Clips cut to provoke pile-ons, rage-bait captions and drama framing are rejected, even when they perform.",
+        "Views and engagement cannot be manipulated in any way. (Botting, Reposts, Collab Posts, ETC.)",
+        "Logos of any kind are not allowed.",
+        "Duplicate submissions of the same URL are rejected."
+      ],
+      "finalRules": [
+        "Meet every quality standard listed in the Requirements article.",
+        "Submit Girlies Squad clips within 30 minutes of posting.",
+        "Read every section of this page before posting your first clip."
+      ],
+      "redFlags": [
+        "The opening 3–5 seconds must show Girlies Cup gameplay or one of the approved streamers. No unrelated hook footage.",
+        "Audience must be at least 50% native English-speaking countries (USA, CA, AU, UK, NZ).",
+        "Videos cannot use footage from any streamer or source not on the approved list.",
+        "Videos cannot portray the Girlies Cup, its players or its streamers in a negative light.",
+        "No hate farming. Clips cut to provoke pile-ons, rage-bait captions and drama framing are rejected, even when they perform.",
+        "Views and engagement cannot be manipulated in any way. (Botting, Reposts, Collab Posts, ETC.)",
+        "Logos of any kind are not allowed.",
+        "Duplicate submissions of the same URL are rejected.",
+        "Submit Girlies Squad clips within 30 minutes of posting."
+      ],
+      "hooks": [
+        "Clutch plays, big eliminations and Victory Royales from the Girlies Cup.",
+        "Streamer reactions to wins, losses and close calls.",
+        "Funny moments and banter between the approved streamers during the cup."
+      ],
+      "resources": [
+        {
+          "label": "Approved Streamers",
+          "url": "https://docs.google.com/document/d/1UDJWIpOtVDiU4X4ipNkRKownVBMiVjzIKNIHBWF3US4/edit?usp=sharing"
+        }
+      ],
+      "summary": "Rules and how to join the $10,000 Girlies Cup Clipping Campaign on Reach Clipping, powered by Girlies Squad. Clips on TikTok, Instagram, YouTube and X, minimum 10,000 views, $1 per 1K views.",
+      "faq": "FAQ Who runs the Girlies Cup clipping campaign? Reach Clipping runs it. The campaign is powered by Girlies Squad. How does pay work? You earn $1 per 1K views, with a $10 minimum and a $300 maximum per video. Payouts start once a video reaches the minimum view requirement and is approved. What is the minimum view requirement? The minimum view requir",
+      "firstSeenAt": "2026-12-31T09:35:36Z",
+      "lastSyncedAt": "2026-12-31T09:35:36Z",
+      "isNew": false
+    },
+    {
+      "id": "reach:Sisters",
+      "slug": "Sisters",
+      "source": "reachclipping",
+      "sourceName": "Reach Clipping",
+      "title": "$5,000 Hamden Sisters Clipping Campaign",
+      "creator": "Hamden Sisters. Clips on Instagram and YouTube, minimum 10,000 views, $1.50 per 1K views.\">",
+      "status": "live",
+      "dealType": "per_view",
+      "primaryCategory": "youtuber",
+      "categories": [
+        "youtuber"
+      ],
+      "url": "https://reachclipping.com/Sisters",
+      "whopUrl": "https://whop.com/reachclipping/products/clipping-campaigns-1f/",
+      "discordUrl": "https://discord.gg/reachclipping",
+      "thumbnail": "https://pub-5d81aca719874567bd04db2d865626a0.r2.dev/Sisters/thumb-mxxffwq9-wq15ul.jpg",
+      "payLabel": "$1.50 per 1K views ($15 min, $250 max per video)",
+      "cpm": 1.5,
+      "minPayout": 15.0,
+      "maxPayout": 250.0,
+      "mvr": 10000,
+      "budget": {
+        "total": 5000.0,
+        "spent": 757.25,
+        "remaining": 4242.75,
+        "spentPct": 15.1,
+        "currency": "USD",
+        "hasLiveApi": true,
+        "source": "content-rewards",
+        "updatedAt": "2026-12-31T09:00:44.499Z"
+      },
+      "platforms": [
+        "Instagram",
+        "YouTube"
+      ],
+      "logoRule": "banned",
+      "aspectRatio": "",
+      "duration": "",
+      "captionsRequired": true,
+      "submitWindow": "30 minutes",
+      "audienceReq": "",
+      "hashtags": [
+        "#HamdenSisters"
+      ],
+      "requirements": [
+        "Content must be sourced from FML – Surviving Christmas on YouTube: https://youtu.be/jMk9uR1IUP8",
+        "Submitted videos must feature the Hamden Sisters from FML – Surviving Christmas as the main focus.",
+        "Videos can only be posted on Instagram Reels , and YouTube Shorts .",
+        "At least 50% of your audience must be from native English-speaking countries (USA, CA, AU, UK, NZ).",
+        "Accounts MUST be branded/themed Hamden Sisters accounts. If your account is not dedicated to Hamden Sisters, it will be rejected .",
+        "Your captions must use #HamdenSisters",
+        "Instagram Reels must tag @watchfml, and your account must include https://fmlproductions.com/pqucdj in its bio to be eligible for payout.",
+        "Payouts start once your video hits the Minimum View Requirement (10,000 views) and is approved.",
+        "Videos cannot portray Hamden Sisters or FML in a negative light.",
+        "Views and engagement cannot be manipulated in any way. This includes botting, reposts, collab posts, and other manipulation.",
+        "AI-generated videos are not allowed .",
+        "Logos of any kind are not allowed .",
+        "No non-English captions or on-screen text.",
+        "No reuploading the full video or long uncut sections. Clips must be short, edited highlights that make people want to watch the full video.",
+        "No hate farming. Clips cut to provoke pile-ons, rage-bait captions and drama framing are rejected even when they perform.",
+        "No repetitive/non-content-matching thumbnails or Japanese captions/descriptions."
+      ],
+      "finalRules": [
+        "Meet every quality standard listed in the Requirements article.",
+        "Submit Hamden Sisters clips within 30 minutes of posting.",
+        "Read every section of this page before posting your first clip."
+      ],
+      "redFlags": [
+        "At least 50% of your audience must be from native English-speaking countries (USA, CA, AU, UK, NZ).",
+        "Accounts MUST be branded/themed Hamden Sisters accounts. If your account is not dedicated to Hamden Sisters, it will be rejected .",
+        "Videos cannot portray Hamden Sisters or FML in a negative light.",
+        "Views and engagement cannot be manipulated in any way. This includes botting, reposts, collab posts, and other manipulation.",
+        "AI-generated videos are not allowed .",
+        "Logos of any kind are not allowed .",
+        "No non-English captions or on-screen text.",
+        "No reuploading the full video or long uncut sections. Clips must be short, edited highlights that make people want to watch the full video.",
+        "No hate farming. Clips cut to provoke pile-ons, rage-bait captions and drama framing are rejected even when they perform.",
+        "No repetitive/non-content-matching thumbnails or Japanese captions/descriptions."
+      ],
+      "hooks": [
+        "Funny moments from Hamden Sisters's GTA 6 playthrough.",
+        "Memorable quotes from Hamden Sisters's GTA 6 playthrough.",
+        "Other reactions or memorable moments from Hamden Sisters's GTA 6 playthrough."
+      ],
+      "resources": [
+        {
+          "label": "Footage",
+          "url": "https://www.youtube.com/watch?v=jMk9uR1IUP8&feature=youtu.be"
+        }
+      ],
+      "summary": "Rules and how to join the $5,000 Hamden Sisters Clipping Campaign on Reach Clipping, powered by Hamden Sisters. Clips on Instagram and YouTube, minimum 10,000 views, $1.50 per 1K views.",
+      "faq": "FAQ Who runs the Hamden Sisters clipping campaign? Reach Clipping runs it. The campaign is powered by Hamden Sisters. How does pay work? You earn $1.50 per 1K views, with a $15 minimum and a $250 maximum per video. Payouts start once a video reaches the minimum view requirement and is approved. What is the minimum view requirement? The minimum view",
+      "firstSeenAt": "2026-12-31T09:35:36Z",
+      "lastSyncedAt": "2026-12-31T09:35:36Z",
+      "isNew": false
+    },
+    {
+      "id": "reach:TapCaps",
+      "slug": "TapCaps",
+      "source": "reachclipping",
+      "sourceName": "Reach Clipping",
+      "title": "$10,000 TapCaps Clipping Campaign",
+      "creator": "TapCaps. Clips on TikTok, Instagram, YouTube and X, minimum 10,000 views, $0.70 per 1K views.\">",
+      "status": "live",
+      "dealType": "per_view",
+      "primaryCategory": "logo",
+      "categories": [
+        "logo"
+      ],
+      "url": "https://reachclipping.com/TapCaps",
+      "whopUrl": "https://whop.com/reachclipping/products/clipping-campaigns-1f/",
+      "discordUrl": "https://discord.gg/reachclipping",
+      "thumbnail": "https://pub-5d81aca719874567bd04db2d865626a0.r2.dev/TapCaps/thumb-mx50tm65-du85dz.jpg",
+      "payLabel": "$0.70 per 1K views ($7 min, $500 max per video)",
+      "cpm": 0.7,
+      "minPayout": 7.0,
+      "maxPayout": 500.0,
+      "mvr": 10000,
+      "budget": {
+        "total": 10000.0,
+        "spent": 9451.49,
+        "remaining": 548.51,
+        "spentPct": 94.5,
+        "currency": "USD",
+        "hasLiveApi": true,
+        "source": "content-rewards",
+        "updatedAt": "2026-12-31T09:00:44.499Z"
+      },
+      "platforms": [
+        "TikTok",
+        "Instagram",
+        "YouTube",
+        "X"
+      ],
+      "logoRule": "banned",
+      "aspectRatio": "",
+      "duration": "",
+      "captionsRequired": true,
+      "submitWindow": "30 minutes",
+      "audienceReq": "50% native English-speaking countries (USA, CA, AU, UK, NZ)",
+      "hashtags": [
+        "#TapCaps"
+      ],
+      "requirements": [
+        "Content may be sourced from any video, stream or clip related to the new TapCaps drop . All TapCaps drop content is accepted, including streams, unboxings, reveals and social media content.",
+        "Submitted videos must feature the new TapCaps drop as the main focus.",
+        "Videos can only be posted on TikTok , Instagram Reels , YouTube Shorts , and X .",
+        "Audience must be at least 50% native English-speaking countries (USA, CA, AU, UK, NZ).",
+        "Your account must stay public for the full campaign so views can be tracked.",
+        "Your caption or text overlay must mention TapCaps .",
+        "Your captions must use the hashtag: #TapCaps",
+        "The TapCaps watermark must be visible on screen for the entire video across all submissions.",
+        "Payouts start once your video hits the Minimum View Requirement (10,000 views) and is approved.",
+        "Videos cannot portray TapCaps or the creator(s) in a negative light.",
+        "Do not make false claims about TapCaps, prizes, or partnerships.",
+        "Views and engagement cannot be manipulated in any way. (Botting, Reposts, Collab Posts, ETC.)",
+        "Logos other than the TapCaps logo are not allowed.",
+        "No Repetitive/Non Content Matching Thumbnails & Japanese Captions/Descriptions.",
+        "Your account's usual audience must not be in a vastly different niche (e.g. posting TapCaps clips on a bird watching profile may make your video subject to rejection)."
+      ],
+      "finalRules": [
+        "Meet every quality standard listed in the Requirements article.",
+        "Submit TapCaps clips within 30 minutes of posting.",
+        "Read every section of this page before posting your first clip."
+      ],
+      "redFlags": [
+        "Audience must be at least 50% native English-speaking countries (USA, CA, AU, UK, NZ).",
+        "Videos cannot portray TapCaps or the creator(s) in a negative light.",
+        "Views and engagement cannot be manipulated in any way. (Botting, Reposts, Collab Posts, ETC.)",
+        "Logos other than the TapCaps logo are not allowed.",
+        "No Repetitive/Non Content Matching Thumbnails & Japanese Captions/Descriptions.",
+        "Your account's usual audience must not be in a vastly different niche (e.g. posting TapCaps clips on a bird watching profile may make your video subject to rejection).",
+        "Submit TapCaps clips within 30 minutes of posting."
+      ],
+      "hooks": [
+        "Funny moments from the new TapCaps drop",
+        "Memorable quotes from the new TapCaps drop",
+        "Other reactions or memorable moments from the new TapCaps drop"
+      ],
+      "resources": [
+        {
+          "label": "Logo / Watermark",
+          "url": "https://drive.google.com/file/d/1XRwTqJR56CmHCY8Bq8htgJhw2E1QhWqB/view?usp=sharing"
+        }
+      ],
+      "summary": "Rules and how to join the $10,000 TapCaps Clipping Campaign on Reach Clipping, powered by TapCaps. Clips on TikTok, Instagram, YouTube and X, minimum 10,000 views, $0.70 per 1K views.",
+      "faq": "FAQ Who runs the TapCaps clipping campaign? Reach Clipping runs it. The campaign is powered by TapCaps. How does pay work? You earn $0.70 per 1K views, with a $7 minimum and a $500 maximum per video. Payouts start once a video reaches the minimum view requirement and is approved. What is the minimum view requirement? The minimum view requirement (M",
+      "firstSeenAt": "2026-12-31T09:35:36Z",
+      "lastSyncedAt": "2026-12-31T09:35:36Z",
+      "isNew": false
+    },
+    {
+      "id": "reach:ClixBWW",
+      "slug": "ClixBWW",
+      "source": "reachclipping",
+      "sourceName": "Reach Clipping",
+      "title": "$5,000 Clixmas x Buffalo Wild Wings Campaign",
+      "creator": "Clix. Clips on TikTok, Instagram, YouTube and X, minimum 5,000 views, $1.25 per 1K views.\">",
+      "status": "live",
+      "dealType": "per_view",
+      "primaryCategory": "logo",
+      "categories": [
+        "logo",
+        "gaming"
+      ],
+      "url": "https://reachclipping.com/ClixBWW",
+      "whopUrl": "https://whop.com/reachclipping/products/clipping-campaigns-1f/",
+      "discordUrl": "https://discord.gg/reachclipping",
+      "thumbnail": "https://pub-5d81aca719874567bd04db2d865626a0.r2.dev/ClixBWW/thumb-mx9qlflp-swkyip.png",
+      "payLabel": "$1.25 per 1K views ($6.25 min, $500 max per video)",
+      "cpm": 1.25,
+      "minPayout": 6.25,
+      "maxPayout": 500.0,
+      "mvr": 5000,
+      "budget": {
+        "total": 5000.0,
+        "spent": 4784.04,
+        "remaining": 215.96,
+        "spentPct": 95.7,
+        "currency": "USD",
+        "hasLiveApi": true,
+        "source": "content-rewards",
+        "updatedAt": "2026-12-26T19:00:44.910Z"
+      },
+      "platforms": [
+        "TikTok",
+        "Instagram",
+        "YouTube",
+        "X"
+      ],
+      "logoRule": "banned",
+      "aspectRatio": "",
+      "duration": "",
+      "captionsRequired": true,
+      "submitWindow": "30 minutes",
+      "audienceReq": "50% native English-speaking countries (USA, CA, AU, UK, NZ)",
+      "hashtags": [
+        "#bwwpartner"
+      ],
+      "requirements": [
+        "Content must be sourced from Clix's Buffalo Wild Wings stream on Dec 9th , from when Clix arrives at Buffalo Wild Wings until he leaves the restaurant .",
+        "Submitted videos must feature Clix at Buffalo Wild Wings as the main focus . Clips of Clix eating , drinking and showing off the food are the top priority .",
+        "Hooping clips are allowed , but clips featuring the Buffalo Wild Wings food & drink are the priority . Where you can, show the food or the restaurant in your hooping clips too.",
+        "Videos can only be posted on TikTok , Instagram Reels , YouTube Shorts , and X .",
+        "Audience must be at least 50% native English-speaking countries (USA, CA, AU, UK, NZ).",
+        "Your captions must use the hashtag: #bwwpartner",
+        "Payouts start once your video hits the Minimum View Requirement (5,000 views) and is approved.",
+        "The Buffalo Wild Wings logo must be visible for the entire video (file under resources).",
+        "No clips from after Clix leaves Buffalo Wild Wings or ends the stream .",
+        "An account's usual audience must not be in a vastly different niche . (e.g. posting Clix clips on a bird watching profile may make your video subject to rejection )",
+        "Videos cannot portray Clix or Buffalo Wild Wings in a negative light .",
+        "Views and engagement cannot be manipulated in any way. (Botting, Reposts, Collab Posts, ETC.)",
+        "Logos of any kind are not allowed , except the Buffalo Wild Wings logo .",
+        "No hate farming. Clips cut to provoke pile-ons, rage-bait captions and drama framing are rejected even when they perform."
+      ],
+      "finalRules": [
+        "Meet every quality standard listed in the Requirements article.",
+        "Submit Clix clips within 30 minutes of posting.",
+        "Read every section of this page before posting your first clip."
+      ],
+      "redFlags": [
+        "Audience must be at least 50% native English-speaking countries (USA, CA, AU, UK, NZ).",
+        "The Buffalo Wild Wings logo must be visible for the entire video (file under resources).",
+        "No clips from after Clix leaves Buffalo Wild Wings or ends the stream .",
+        "An account's usual audience must not be in a vastly different niche . (e.g. posting Clix clips on a bird watching profile may make your video subject to rejection )",
+        "Videos cannot portray Clix or Buffalo Wild Wings in a negative light .",
+        "Views and engagement cannot be manipulated in any way. (Botting, Reposts, Collab Posts, ETC.)",
+        "Logos of any kind are not allowed , except the Buffalo Wild Wings logo .",
+        "No hate farming. Clips cut to provoke pile-ons, rage-bait captions and drama framing are rejected even when they perform.",
+        "Submit Clix clips within 30 minutes of posting."
+      ],
+      "hooks": [
+        "Clix ordering , eating and drinking at Buffalo Wild Wings: first bites , flavour reactions and what he'd recommend .",
+        "Clix talking about the food and drinks : his order , favourites and funny moments around the meal.",
+        "Hooping in the restaurant that ties back to the food : eating between shots , food bets , or celebrating with wings and drinks ."
+      ],
+      "resources": [
+        {
+          "label": "Logo/Watermark",
+          "url": "https://drive.google.com/drive/folders/1oQ7H39AIgpAl3GMepHQuu0AIdIWU63gT?usp=sharing"
+        },
+        {
+          "label": "Footage (00:35:00 - 03:00:00)",
+          "url": "https://www.twitch.tv/videos/2954163191"
+        },
+        {
+          "label": "Example Clips",
+          "url": "https://drive.google.com/drive/folders/1UNrd5Pad4neiC--G0DkNCkA-kp1FRUto"
+        }
+      ],
+      "summary": "Rules and how to join the $5,000 Clixmas x Buffalo Wild Wings Campaign on Reach Clipping, powered by Clix. Clips on TikTok, Instagram, YouTube and X, minimum 5,000 views, $1.25 per 1K views.",
+      "faq": "FAQ Who runs the Clixmas x Buffalo Wild Wings clipping campaign? Reach Clipping runs it. The campaign is powered by Clix. How does pay work? You earn $1.25 per 1K views, with a $6.25 minimum and a $500 maximum per video. Payouts start once a video reaches the minimum view requirement and is approved. What is the minimum view requirement? The minimu",
+      "firstSeenAt": "2026-12-31T09:35:36Z",
+      "lastSyncedAt": "2026-12-31T09:35:36Z",
+      "isNew": false
+    },
+    {
+      "id": "reach:Absorber",
+      "slug": "Absorber",
+      "source": "reachclipping",
+      "sourceName": "Reach Clipping",
+      "title": "$8,500 Absorber Fortnite Campaign",
+      "creator": "Absorber. Clips on TikTok, Instagram and YouTube, minimum 10,000 views, $1 per 1K views.\">",
+      "status": "live",
+      "dealType": "per_view",
+      "primaryCategory": "gaming",
+      "categories": [
+        "gaming"
+      ],
+      "url": "https://reachclipping.com/Absorber",
+      "whopUrl": "",
+      "discordUrl": "https://discord.gg/reachclipping",
+      "thumbnail": "https://pub-5d81aca719874567bd04db2d865626a0.r2.dev/Absorber/thumb-mxb3y9sl-as5ux1.webp",
+      "payLabel": "$1 per 1K views ($10 min, $500 max per video)",
+      "cpm": 1.0,
+      "minPayout": 10.0,
+      "maxPayout": 500.0,
+      "mvr": 10000,
+      "budget": {
+        "total": 8500.0,
+        "spent": 992.78,
+        "remaining": 7507.22,
+        "spentPct": 11.7,
+        "currency": "USD",
+        "hasLiveApi": true,
+        "source": "content-rewards",
+        "updatedAt": "2026-12-31T09:00:44.499Z"
+      },
+      "platforms": [
+        "TikTok",
+        "Instagram",
+        "YouTube"
+      ],
+      "logoRule": "banned",
+      "aspectRatio": "",
+      "duration": "",
+      "captionsRequired": true,
+      "submitWindow": "30 minutes",
+      "audienceReq": "50% native English-speaking countries (USA, CA, AU, UK, NZ)",
+      "hashtags": [
+        "#absorberfortnite"
+      ],
+      "requirements": [
+        "Content must be sourced from Absorber's livestreams featuring Fortnite gameplay beginning 17th Dec (stream links under resources).",
+        "Submitted videos must feature Absorber playing Fortnite as the main focus .",
+        "Stream footage only , start to finish. The hook and the entire clip must show content from the livestream. No unrelated hook or filler footage .",
+        "Videos can only be posted on TikTok , Instagram Reels , and YouTube Shorts .",
+        "Audience must be at least 50% native English-speaking countries (USA, CA, AU, UK, NZ).",
+        "Your captions must use the hashtag: #absorberfortnite",
+        "Payouts start once your video hits the Minimum View Requirement (10,000 views) and is approved.",
+        "Videos cannot portray Absorber in a negative light.",
+        "Non-Fortnite content , uploaded videos or other creators' streams are not allowed . Clips must only come from Absorber's Fortnite livestreams .",
+        "Views and engagement cannot be manipulated in any way (botting, reposts, collab posts, duplicate URLs, etc.).",
+        "Logos of any kind are not allowed .",
+        "No hate farming. Clips cut to provoke pile-ons, rage-bait captions and drama framing are rejected even when they perform .",
+        "An account's usual audience must not be in a vastly different niche . (e.g. posting Absorber clips on a bird watching profile may make your video subject to rejection )"
+      ],
+      "finalRules": [
+        "Meet every quality standard listed in the Requirements article.",
+        "Submit Absorber clips within 30 minutes of posting.",
+        "Read every section of this page before posting your first clip."
+      ],
+      "redFlags": [
+        "Stream footage only , start to finish. The hook and the entire clip must show content from the livestream. No unrelated hook or filler footage .",
+        "Audience must be at least 50% native English-speaking countries (USA, CA, AU, UK, NZ).",
+        "Videos cannot portray Absorber in a negative light.",
+        "Non-Fortnite content , uploaded videos or other creators' streams are not allowed . Clips must only come from Absorber's Fortnite livestreams .",
+        "Views and engagement cannot be manipulated in any way (botting, reposts, collab posts, duplicate URLs, etc.).",
+        "Logos of any kind are not allowed .",
+        "No hate farming. Clips cut to provoke pile-ons, rage-bait captions and drama framing are rejected even when they perform .",
+        "An account's usual audience must not be in a vastly different niche . (e.g. posting Absorber clips on a bird watching profile may make your video subject to rejection )",
+        "Submit Absorber clips within 30 minutes of posting."
+      ],
+      "hooks": [
+        "Funny moments and reactions from Absorber's Fortnite livestreams.",
+        "Big plays from Absorber: wins , clutch moments and eliminations .",
+        "Other memorable quotes or standout moments from Absorber's Fortnite livestreams."
+      ],
+      "resources": [
+        {
+          "label": "YouTube Streams",
+          "url": "https://www.youtube.com/@absorber/streams"
+        },
+        {
+          "label": "Twitch Streams",
+          "url": "https://www.twitch.tv/absorber"
+        },
+        {
+          "label": "TikTok Streams",
+          "url": "https://www.tiktok.com/@hamzah"
+        }
+      ],
+      "summary": "Rules and how to join the $8,500 Absorber Fortnite Campaign on Reach Clipping, powered by Absorber. Clips on TikTok, Instagram and YouTube, minimum 10,000 views, $1 per 1K views.",
+      "faq": "FAQ Who runs the Absorber Fortnite clipping campaign? Reach Clipping runs it. The campaign is powered by Absorber. How does pay work? You earn $1 per 1K views, with a $10 minimum and a $500 maximum per video. Payouts start once a video reaches the minimum view requirement and is approved. What is the minimum view requirement? The minimum view requi",
+      "firstSeenAt": "2026-12-31T09:35:36Z",
+      "lastSyncedAt": "2026-12-31T09:35:36Z",
+      "isNew": false
+    },
+    {
+      "id": "reach:CORE30k",
+      "slug": "CORE30k",
+      "source": "reachclipping",
+      "sourceName": "Reach Clipping",
+      "title": "$30,000 CORE Pool Campaign",
+      "creator": "CORE. Clips on TikTok, Instagram, YouTube and X, minimum 2,000,000 views, a $30,000 pool split by approved views.\">",
+      "status": "live",
+      "dealType": "pool",
+      "primaryCategory": "youtuber",
+      "categories": [
+        "youtuber"
+      ],
+      "url": "https://reachclipping.com/CORE30k",
+      "whopUrl": "https://whop.com/reachclipping/products/clipping-campaigns-1f/",
+      "discordUrl": "https://discord.gg/reachclipping",
+      "thumbnail": "https://pub-5d81aca719874567bd04db2d865626a0.r2.dev/CORE30k/thumb-mxi20fvm-m3kozg.png",
+      "payLabel": "$30,000 pool, split by share of approved views",
+      "cpm": null,
+      "minPayout": null,
+      "maxPayout": null,
+      "mvr": 2000000,
+      "budget": {
+        "total": 30000.0,
+        "spent": 0.0,
+        "remaining": 30000.0,
+        "spentPct": 0.0,
+        "currency": "USD",
+        "hasLiveApi": true,
+        "source": "content-rewards",
+        "updatedAt": "2026-12-31T09:00:44.499Z"
+      },
+      "platforms": [
+        "TikTok",
+        "Instagram",
+        "YouTube",
+        "X"
+      ],
+      "logoRule": "banned",
+      "aspectRatio": "",
+      "duration": "",
+      "captionsRequired": true,
+      "submitWindow": "30 minutes",
+      "audienceReq": "50% native English-speaking countries (USA, CA, AU, UK, NZ)",
+      "hashtags": [
+        "#CORE"
+      ],
+      "requirements": [
+        "Content must be sourced from any CORE content : streams, YouTube videos, podcasts, events and socials. All CORE content is allowed in this campaign.",
+        "Clips must show at least 2 CORE members physically together in the same clip . Separate clips of individual members edited together do not count.",
+        "The hook and the entire clip must be CORE content . No unrelated hooks or filler footage .",
+        "You can submit the same clip to any other CORE or CORE member campaign too, as long as it meets the requirements of each campaign . One video, more ways to earn.",
+        "Your caption or on-screen text must mention CORE or the CORE members' names .",
+        "Your captions must use #CORE and the hashtag of every CORE member in the video . If your platform limits hashtags , use #CORE plus as many members as fit (e.g. #CORE + 3 members on a 4-hashtag limit ).",
+        "Videos can only be posted on TikTok , Instagram Reels , YouTube Shorts , and X .",
+        "Audience must be at least 50% native English-speaking countries (USA, CA, AU, UK, NZ).",
+        "Revenue share — split by share of approved views. $30,000 pool, minimum 2,000,000 views to count. Paid when the campaign ends.",
+        "An account's usual audience must not be in a vastly different niche . (e.g. posting CORE clips on a bird watching profile may make your video subject to rejection )",
+        "New to pools? Learn how they work here: https://docs.google.com/document/d/1E6aKQtlztz8aHXfP8B0ohk91ZBcok0DsQz5GLCE9mwM/edit?usp=sharing",
+        "Pool campaign ends 10th January 2027 .",
+        "Videos cannot portray CORE or any CORE member in a negative light .",
+        "Views and engagement cannot be manipulated in any way (botting, reposts, etc.).",
+        "Logos of any kind are not allowed .",
+        "No collab posts. Tagging unrelated accounts as a collab is not allowed .",
+        "No hate farming. Clips that create a negative false narrative will be rejected and may lead to a ban .",
+        "English only. No non-English captions, on-screen text or descriptions."
+      ],
+      "finalRules": [
+        "Meet every quality standard listed in the Requirements article.",
+        "Submit CORE clips within 30 minutes of posting.",
+        "Read every section of this page before posting your first clip."
+      ],
+      "redFlags": [
+        "The hook and the entire clip must be CORE content . No unrelated hooks or filler footage .",
+        "Audience must be at least 50% native English-speaking countries (USA, CA, AU, UK, NZ).",
+        "An account's usual audience must not be in a vastly different niche . (e.g. posting CORE clips on a bird watching profile may make your video subject to rejection )",
+        "Videos cannot portray CORE or any CORE member in a negative light .",
+        "Views and engagement cannot be manipulated in any way (botting, reposts, etc.).",
+        "Logos of any kind are not allowed .",
+        "No collab posts. Tagging unrelated accounts as a collab is not allowed .",
+        "No hate farming. Clips that create a negative false narrative will be rejected and may lead to a ban .",
+        "English only. No non-English captions, on-screen text or descriptions.",
+        "No misleading thumbnails. Thumbnails must match the clip, and repetitive thumbnails are not allowed ."
+      ],
+      "hooks": [
+        "Funny moments , banter and reactions between the CORE members.",
+        "Big group moments from CORE's streams, videos and events (challenges, trips, IRL streams).",
+        "Memorable quotes and standout moments people will want to share."
+      ],
+      "resources": [
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@createownruneverything"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/createownruneverything"
+        },
+        {
+          "label": "TikTok",
+          "url": "https://www.tiktok.com/@core"
+        },
+        {
+          "label": "X",
+          "url": "https://x.com/thecoreboys"
+        }
+      ],
+      "summary": "Rules and how to join the $30,000 CORE Pool Campaign on Reach Clipping, powered by CORE. Clips on TikTok, Instagram, YouTube and X, minimum 2,000,000 views, a $30,000 pool split by approved views.",
+      "faq": "FAQ Who runs the CORE clipping campaign? Reach Clipping runs it. The campaign is powered by CORE. How does pay work? It is a revenue share: when the campaign ends, the $30,000 pool is split by each clipper's share of approved views. What is the minimum view requirement? The minimum view requirement (MVR) for this campaign is 2,000,000 views. Where ",
+      "firstSeenAt": "2026-12-31T09:35:36Z",
+      "lastSyncedAt": "2026-12-31T09:35:36Z",
+      "isNew": false
+    },
+    {
+      "id": "reach:MikiAgrawal",
+      "slug": "MikiAgrawal",
+      "source": "reachclipping",
+      "sourceName": "Reach Clipping",
+      "title": "$1,600 Mindful Podcast x Miki Agrawal Campaign",
+      "creator": "The Mindful Podcast. Clips on TikTok, Instagram, YouTube and X, minimum 10,000 views, $1 per 1K views.\">",
+      "status": "live",
+      "dealType": "per_view",
+      "primaryCategory": "podcast",
+      "categories": [
+        "podcast"
+      ],
+      "url": "https://reachclipping.com/MikiAgrawal",
+      "whopUrl": "https://whop.com/reachclipping/products/clipping-campaigns-1f/",
+      "discordUrl": "https://discord.gg/reachclipping",
+      "thumbnail": "https://pub-5d81aca719874567bd04db2d865626a0.r2.dev/MikiAgrawal/thumb-mxan3mfw-ydhva4.jpg",
+      "payLabel": "$1 per 1K views ($10 min, $100 max per video)",
+      "cpm": 1.0,
+      "minPayout": 10.0,
+      "maxPayout": 100.0,
+      "mvr": 10000,
+      "budget": {
+        "total": 1667.0,
+        "spent": 1193.8,
+        "remaining": 473.2,
+        "spentPct": 71.6,
+        "currency": "USD",
+        "hasLiveApi": true,
+        "source": "content-rewards",
+        "updatedAt": "2026-12-31T09:00:44.499Z"
+      },
+      "platforms": [
+        "TikTok",
+        "Instagram",
+        "YouTube",
+        "X"
+      ],
+      "logoRule": "banned",
+      "aspectRatio": "9:16",
+      "duration": "15 to 90 seconds",
+      "captionsRequired": true,
+      "submitWindow": "30 minutes",
+      "audienceReq": "50% native English-speaking countries (USA, CA, AU, UK, NZ)",
+      "hashtags": [
+        "#TheMindfulPodcast",
+        "#MikiAgrawal"
+      ],
+      "requirements": [
+        "Content must be sourced from The Mindful Podcast Episode 1 with Miki Agrawal : the full episode on YouTube or the edited clips in Resources .",
+        "Submitted videos must feature Miki Agrawal as the primary focus of the video.",
+        "Videos can only be posted on TikTok , Instagram Reels , YouTube Shorts , and X .",
+        "Audience must be at least 50% native English-speaking countries (USA, CA, AU, UK, NZ).",
+        "An account's usual audience must not be in a vastly different niche .",
+        "Your caption or text overlay must mention Miki Agrawal and The Mindful Podcast .",
+        "Your captions must use the hashtags: #TheMindfulPodcast and #MikiAgrawal",
+        "Payouts start once your video hits the Minimum View Requirement (10,000 views) and is approved.",
+        "Videos must be vertical 9:16 , 15 to 90 seconds , with burned-in captions .",
+        "Edited content must contain Miki . Videos that only feature Miki in the intro and not the actual edit will be rejected . Including the other speakers, Michael and Danny , is suggested.",
+        "Videos cannot portray Miki Agrawal or The Mindful Podcast in a negative light .",
+        "No out-of-context quotes , misleading edits , hate farming or rage-bait content.",
+        "No health or medical claims , and no clips that name or criticize other brands .",
+        "Views and engagement cannot be manipulated in any way. (Botting, Reposts, Collab Posts, ETC.)",
+        "Logos of any kind are not allowed .",
+        "No repetitive or non-content-matching thumbnails and captions."
+      ],
+      "finalRules": [
+        "Meet every quality standard listed in the Requirements article.",
+        "Submit The Mindful Podcast clips within 30 minutes of posting.",
+        "Read every section of this page before posting your first clip."
+      ],
+      "redFlags": [
+        "Audience must be at least 50% native English-speaking countries (USA, CA, AU, UK, NZ).",
+        "An account's usual audience must not be in a vastly different niche .",
+        "Edited content must contain Miki . Videos that only feature Miki in the intro and not the actual edit will be rejected . Including the other speakers, Michael and Danny , is suggested.",
+        "Videos cannot portray Miki Agrawal or The Mindful Podcast in a negative light .",
+        "No out-of-context quotes , misleading edits , hate farming or rage-bait content.",
+        "No health or medical claims , and no clips that name or criticize other brands .",
+        "Views and engagement cannot be manipulated in any way. (Botting, Reposts, Collab Posts, ETC.)",
+        "Logos of any kind are not allowed .",
+        "No repetitive or non-content-matching thumbnails and captions.",
+        "Submit The Mindful Podcast clips within 30 minutes of posting."
+      ],
+      "hooks": [
+        "Her spark: the childhood trip to India that made her want to become a social entrepreneur , and the 9/11 and ACL turning points that followed.",
+        "Founder advice: her Friday thinking days , and the questions she asks before starting any business ( \"What sucks in my world?\" ).",
+        "The Hiro origin story (fungi that can break down diapers), her call to slow down and live with \"enough,\" and her closing message: \"We got this.\""
+      ],
+      "resources": [
+        {
+          "label": "Full episode (YouTube)",
+          "url": "https://youtube.com/watch?v=v-iHBxaG-Gc"
+        },
+        {
+          "label": "Mika - Instagram",
+          "url": "https://www.instagram.com/mikiagrawal/"
+        },
+        {
+          "label": "The Mindful Podcast - Michael Instagram",
+          "url": "https://www.instagram.com/michaelgraziano/"
+        },
+        {
+          "label": "The Mindful Podcast - Danny Instagram",
+          "url": "https://www.instagram.com/dannykaufmanofficial/"
+        },
+        {
+          "label": "Footage / Examples",
+          "url": "https://drive.google.com/drive/folders/1PKBT8IvCq56kHr0TL1mCzdKf3VN6JKDv?usp=sharing"
+        }
+      ],
+      "summary": "Rules and how to join the $1,600 Mindful Podcast x Miki Agrawal Campaign on Reach Clipping, powered by The Mindful Podcast. Clips on TikTok, Instagram, YouTube and X, minimum 10,000 views, $1 per 1K views.",
+      "faq": "FAQ Who runs the Mindful Podcast x Miki Agrawal clipping campaign? Reach Clipping runs it. The campaign is powered by The Mindful Podcast. How does pay work? You earn $1 per 1K views, with a $10 minimum and a $100 maximum per video. Payouts start once a video reaches the minimum view requirement and is approved. What is the minimum view requirement",
+      "firstSeenAt": "2026-12-31T09:35:36Z",
+      "lastSyncedAt": "2026-12-31T09:35:36Z",
+      "isNew": false
+    },
+    {
+      "id": "reach:Yugi",
+      "slug": "Yugi",
+      "source": "reachclipping",
+      "sourceName": "Reach Clipping",
+      "title": "Yugi $3,000 Pool Campaign",
+      "creator": "Yugi. Clips on TikTok, Instagram, YouTube and X, minimum 250,000 views, a $3,000 pool split by approved views.\">",
+      "status": "live",
+      "dealType": "pool",
+      "primaryCategory": "youtuber",
+      "categories": [
+        "youtuber"
+      ],
+      "url": "https://reachclipping.com/Yugi",
+      "whopUrl": "https://whop.com/reachclipping/products/clipping-campaigns-1f/",
+      "discordUrl": "https://discord.gg/reachclipping",
+      "thumbnail": "https://pub-5d81aca719874567bd04db2d865626a0.r2.dev/Yugi/thumb-mxavc3gn-6m7liw.png",
+      "payLabel": "$3,000 pool, split by share of approved views",
+      "cpm": null,
+      "minPayout": null,
+      "maxPayout": null,
+      "mvr": 250000,
+      "budget": {
+        "total": 3000.0,
+        "spent": 0.0,
+        "remaining": 3000.0,
+        "spentPct": 0.0,
+        "currency": "USD",
+        "hasLiveApi": true,
+        "source": "content-rewards",
+        "updatedAt": "2026-12-31T09:00:44.499Z"
+      },
+      "platforms": [
+        "TikTok",
+        "Instagram",
+        "YouTube",
+        "X"
+      ],
+      "logoRule": "banned",
+      "aspectRatio": "",
+      "duration": "",
+      "captionsRequired": true,
+      "submitWindow": "30 minutes",
+      "audienceReq": "50% native English-speaking countries (USA, CA, AU, UK, NZ)",
+      "hashtags": [
+        "#Yugi2x"
+      ],
+      "requirements": [
+        "Content must be sourced from Yugi's livestreams and/or YouTube footage (links under resources).",
+        "Submitted videos must feature Yugi as the main focus .",
+        "Videos can only be posted on TikTok , Instagram Reels , YouTube Shorts , and X .",
+        "Audience must be at least 50% native English-speaking countries (USA, CA, AU, UK, NZ).",
+        "Your captions must use the hashtag: #Yugi2x",
+        "Audience must be in a similar niche. Off-branded account submissions are subject to rejection.",
+        "Revenue share — split by share of approved views. $3,000 pool, minimum 250,000 views to count. Paid when the campaign ends.",
+        "Videos cannot portray the creator in a negative light.",
+        "Views and engagement cannot be manipulated in any way (botting, reposts, collab posts, duplicate URLs, etc.).",
+        "AI-generated videos are not allowed .",
+        "Logos of any kind are not allowed .",
+        "No hate farming. Clips cut to provoke pile-ons, rage-bait captions and drama framing are rejected even when they perform .",
+        "An account's usual audience must not be in a vastly different niche . (e.g. posting Yugi clips on a bird watching profile may make your video subject to rejection )"
+      ],
+      "finalRules": [
+        "Meet every quality standard listed in the Requirements article.",
+        "Submit Yugi clips within 30 minutes of posting.",
+        "Read every section of this page before posting your first clip."
+      ],
+      "redFlags": [
+        "Audience must be at least 50% native English-speaking countries (USA, CA, AU, UK, NZ).",
+        "Videos cannot portray the creator in a negative light.",
+        "Views and engagement cannot be manipulated in any way (botting, reposts, collab posts, duplicate URLs, etc.).",
+        "AI-generated videos are not allowed .",
+        "Logos of any kind are not allowed .",
+        "No hate farming. Clips cut to provoke pile-ons, rage-bait captions and drama framing are rejected even when they perform .",
+        "An account's usual audience must not be in a vastly different niche . (e.g. posting Yugi clips on a bird watching profile may make your video subject to rejection )",
+        "Submit Yugi clips within 30 minutes of posting."
+      ],
+      "hooks": [
+        "Funny moments from Yugi's livestreams.",
+        "Memorable quotes and reactions from Yugi's livestreams.",
+        "Other standout moments or viral highlights from Yugi's livestreams."
+      ],
+      "resources": [
+        {
+          "label": "YouTube - Footage",
+          "url": "https://www.youtube.com/@Yugi2xLive"
+        },
+        {
+          "label": "YouTube - Footage (extra)",
+          "url": "https://www.youtube.com/@Yugi2xVods"
+        },
+        {
+          "label": "YouTube - Footage (extra)",
+          "url": "https://www.youtube.com/@Yugi2x"
+        },
+        {
+          "label": "Twitch - Footage",
+          "url": "https://www.twitch.tv/yugi2x"
+        }
+      ],
+      "summary": "Rules and how to join the Yugi $3,000 Pool Campaign on Reach Clipping, powered by Yugi. Clips on TikTok, Instagram, YouTube and X, minimum 250,000 views, a $3,000 pool split by approved views.",
+      "faq": "FAQ Who runs the Yugi clipping campaign? Reach Clipping runs it. The campaign is powered by Yugi. How does pay work? It is a revenue share: when the campaign ends, the $3,000 pool is split by each clipper's share of approved views. What is the minimum view requirement? The minimum view requirement (MVR) for this campaign is 250,000 views. Where is ",
+      "firstSeenAt": "2026-12-31T09:35:36Z",
+      "lastSyncedAt": "2026-12-31T09:35:36Z",
+      "isNew": false
+    },
+    {
+      "id": "reach:DoubleCoverage",
+      "slug": "DoubleCoverage",
+      "source": "reachclipping",
+      "sourceName": "Reach Clipping",
+      "title": "$5,000 Double Coverage x Shannon Briggs Clipping Campaign",
+      "creator": "Double Coverage. Clips on TikTok, Instagram, YouTube and X, minimum 10,000 views, $0.80 per 1K views.\">",
+      "status": "live",
+      "dealType": "per_view",
+      "primaryCategory": "youtuber",
+      "categories": [
+        "youtuber"
+      ],
+      "url": "https://reachclipping.com/DoubleCoverage",
+      "whopUrl": "",
+      "discordUrl": "https://discord.gg/reachclipping",
+      "thumbnail": "https://pub-5d81aca719874567bd04db2d865626a0.r2.dev/DoubleCoverage/thumb-mx21q4a7-wfpfui.jpg",
+      "payLabel": "$0.80 per 1K views ($8 min, $250 max per video)",
+      "cpm": 0.8,
+      "minPayout": 8.0,
+      "maxPayout": 250.0,
+      "mvr": 10000,
+      "budget": {
+        "total": 5000.0,
+        "spent": 4984.42,
+        "remaining": 15.58,
+        "spentPct": 99.7,
+        "currency": "USD",
+        "hasLiveApi": true,
+        "source": "content-rewards",
+        "updatedAt": "2026-12-22T19:00:44.529Z"
+      },
+      "platforms": [
+        "TikTok",
+        "Instagram",
+        "YouTube",
+        "X"
+      ],
+      "logoRule": "unspecified",
+      "aspectRatio": "",
+      "duration": "",
+      "captionsRequired": true,
+      "submitWindow": "30 minutes",
+      "audienceReq": "50% native English-speaking countries (USA, CA, AU, UK, NZ)",
+      "hashtags": [
+        "#DoubleCoverage"
+      ],
+      "requirements": [
+        "Content must be from the Double Coverage x Shannon Briggs Podcast.",
+        "Videos can only be posted on TikTok , Instagram Reels , YouTube Shorts , and X .",
+        "Tiktok, YT Shorts, and IG Reel Submissions MUST have the Podcast watermark provided clearly visible.",
+        "Audience must be at least 50% native English-speaking countries (USA, CA, AU, UK, NZ).",
+        "Audience must be in a similar niche (Sports, Podcasts, Entertainment, Celebrity, ETC). Off-branded account submissions are subject to rejection.",
+        "Must have one clip featuring podcast host Mystic Zach.",
+        "Your captions must use the hashtag: #DoubleCoverage",
+        "Payouts start once your video hits the Minimum View Requirement (10,000 views) and is approved.",
+        "Videos cannot portray the creators/guests/podcast in a negative light.",
+        "Views and engagement cannot be botted in any way.",
+        "AI-generated videos are not allowed .",
+        "The use of logos is not permitted , with the Double Coverage logo being the only exception .",
+        "No Repetitive/Non Content Matching Thumbnails & Japanese Captions/Descriptions."
+      ],
+      "finalRules": [
+        "Meet every quality standard listed in the Requirements article.",
+        "Submit Double Coverage clips within 30 minutes of posting.",
+        "Read every section of this page before posting your first clip."
+      ],
+      "redFlags": [
+        "Audience must be at least 50% native English-speaking countries (USA, CA, AU, UK, NZ).",
+        "Videos cannot portray the creators/guests/podcast in a negative light.",
+        "Views and engagement cannot be botted in any way.",
+        "AI-generated videos are not allowed .",
+        "The use of logos is not permitted , with the Double Coverage logo being the only exception .",
+        "No Repetitive/Non Content Matching Thumbnails & Japanese Captions/Descriptions.",
+        "Submit Double Coverage clips within 30 minutes of posting."
+      ],
+      "hooks": [
+        "Funny podcast moments",
+        "Memorable quotes from Double Coverage's podcasts",
+        "Reactions during podcasts",
+        "Memorable/Shocking Stories from Double Coverage's Podcast"
+      ],
+      "resources": [
+        {
+          "label": "Watermark",
+          "url": "https://drive.google.com/file/d/1bVsR2jUqmP5i61TuFWo0NzN7_0dSLAou/view?usp=sharing"
+        },
+        {
+          "label": "YouTube / Content",
+          "url": "https://www.youtube.com/@DOUBL3COVERAGEPODCAST"
+        }
+      ],
+      "summary": "Rules and how to join the $5,000 Double Coverage x Shannon Briggs Clipping Campaign on Reach Clipping, powered by Double Coverage. Clips on TikTok, Instagram, YouTube and X, minimum 10,000 views, $0.80 per 1K views.",
+      "faq": "FAQ Who runs the Double Coverage x Shannon Briggs clipping campaign? Reach Clipping runs it. The campaign is powered by Double Coverage. How does pay work? You earn $0.80 per 1K views, with a $8 minimum and a $250 maximum per video. Payouts start once a video reaches the minimum view requirement and is approved. What is the minimum view requirement",
+      "firstSeenAt": "2026-12-31T09:35:36Z",
+      "lastSyncedAt": "2026-12-31T09:35:36Z",
+      "isNew": false
+    },
+    {
+      "id": "reach:JasonTheWeen",
+      "slug": "JasonTheWeen",
+      "source": "reachclipping",
+      "sourceName": "Reach Clipping",
+      "title": "$9,000 Jason Pool Campaign",
+      "creator": "JasonTheWeen. Clips on TikTok, Instagram, YouTube and X, minimum 700,000 views, a $9,000 pool split by approved views.\">",
+      "status": "live",
+      "dealType": "pool",
+      "primaryCategory": "youtuber",
+      "categories": [
+        "youtuber"
+      ],
+      "url": "https://reachclipping.com/JasonTheWeen",
+      "whopUrl": "",
+      "discordUrl": "https://discord.gg/reachclipping",
+      "thumbnail": "https://pub-5d81aca719874567bd04db2d865626a0.r2.dev/JasonTheWeen/thumb-mvtvhk4i-srma9h.jpg",
+      "payLabel": "$9,000 pool, split by share of approved views",
+      "cpm": null,
+      "minPayout": null,
+      "maxPayout": null,
+      "mvr": 700000,
+      "budget": {
+        "total": 9000.0,
+        "spent": 0.0,
+        "remaining": 9000.0,
+        "spentPct": 0.0,
+        "currency": "USD",
+        "hasLiveApi": true,
+        "source": "content-rewards",
+        "updatedAt": "2026-12-01T05:00:45.359Z"
+      },
+      "platforms": [
+        "TikTok",
+        "Instagram",
+        "YouTube",
+        "X"
+      ],
+      "logoRule": "banned",
+      "aspectRatio": "",
+      "duration": "",
+      "captionsRequired": true,
+      "submitWindow": "30 minutes",
+      "audienceReq": "50% native English-speaking countries (USA, CA, AU, UK, NZ)",
+      "hashtags": [
+        "#JasonTheWeen"
+      ],
+      "requirements": [
+        "Content must be sourced from any video/stream/clip featuring JasonTheWeen, Content used must be from Twitch, Youtube, Snapchat, TikTok, Instagram, or X",
+        "Submitted videos must feature JasonTheWeen as the primary focus of the video",
+        "Videos can only be posted on TikTok , Instagram Reels , YouTube Shorts , and X .",
+        "Audience must be at least 50% native English-speaking countries (USA, CA, AU, UK, NZ).",
+        "Accounts usual audience may not be in a vastly different niche. (e.g posting JasonTheWeen clips on a bird watching profile may make your video subject to rejection).",
+        "Your caption/text overlay must mention JasonTheWeen's name",
+        "Your captions must use the hashtag: #JasonTheWeen",
+        "Only approved videos count, must meet TOTAL VIEW REQUIREMENT ( 700,000 views ) to participate in the Revenue share",
+        "Video can feature AI Generated content",
+        "Learn how pool campaigns work: https://docs.google.com/document/d/1E6aKQtlztz8aHXfP8B0ohk91ZBcok0DsQz5GLCE9mwM/edit?usp=sharing",
+        "Videos cannot portray JasonTheWeen in a negative light.",
+        "Videos CAN NOT “hate farm”, any videos creating a negative false narrative are subject to rejection and in some cases a ban.",
+        "Views and engagement cannot be manipulated in anyway. (Botting,Reposts,Collab Posts, ETC.)",
+        "Logos of any kind are not allowed .",
+        "No Repetitive/Non Content Matching Thumbnails & Japanese Captions/Descriptions."
+      ],
+      "finalRules": [
+        "Meet every quality standard listed in the Requirements article.",
+        "Submit JasonTheWeen clips within 30 minutes of posting.",
+        "Read every section of this page before posting your first clip."
+      ],
+      "redFlags": [
+        "Audience must be at least 50% native English-speaking countries (USA, CA, AU, UK, NZ).",
+        "Video can feature AI Generated content",
+        "Videos cannot portray JasonTheWeen in a negative light.",
+        "Views and engagement cannot be manipulated in anyway. (Botting,Reposts,Collab Posts, ETC.)",
+        "Logos of any kind are not allowed .",
+        "No Repetitive/Non Content Matching Thumbnails & Japanese Captions/Descriptions.",
+        "Submit JasonTheWeen clips within 30 minutes of posting."
+      ],
+      "hooks": [
+        "Funny moments from JasonTheWeen's social media accounts",
+        "Memorable quotes from JasonTheWeen's social media accounts",
+        "Other reactions or memorable moments from JasonTheWeen's social media accounts"
+      ],
+      "resources": [
+        {
+          "label": "How Pool campaigns work",
+          "url": "https://docs.google.com/document/d/1E6aKQtlztz8aHXfP8B0ohk91ZBcok0DsQz5GLCE9mwM/edit?usp=sharing"
+        },
+        {
+          "label": "Twitch",
+          "url": "https://www.twitch.tv/jasontheween"
+        },
+        {
+          "label": "TikTok",
+          "url": "https://www.tiktok.com/@jason.nms"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@JasonTheWeenie"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/jasontheween"
+        }
+      ],
+      "summary": "Rules and how to join the $9,000 Jason Pool Campaign on Reach Clipping, powered by JasonTheWeen. Clips on TikTok, Instagram, YouTube and X, minimum 700,000 views, a $9,000 pool split by approved views.",
+      "faq": "FAQ Who runs the JasonTheWeen clipping campaign? Reach Clipping runs it. The campaign is powered by JasonTheWeen. How does pay work? It is a revenue share: when the campaign ends, the $9,000 pool is split by each clipper's share of approved views. What is the minimum view requirement? The minimum view requirement (MVR) for this campaign is 700,000 ",
+      "firstSeenAt": "2026-12-31T09:35:36Z",
+      "lastSyncedAt": "2026-12-31T09:35:36Z",
+      "isNew": false
+    },
+    {
+      "id": "reach:REACH",
+      "slug": "REACH",
+      "source": "reachclipping",
+      "sourceName": "Reach Clipping",
+      "title": "$1,000 REACH Clipping Campaign",
+      "creator": "REACH. Clips on TikTok, Instagram, YouTube and X, minimum 5,000 views, $0.75 per 1K views.\">",
+      "status": "live",
+      "dealType": "per_view",
+      "primaryCategory": "youtuber",
+      "categories": [
+        "youtuber"
+      ],
+      "url": "https://reachclipping.com/REACH",
+      "whopUrl": "https://whop.com/reachclipping/products/clipping-campaigns-1f/",
+      "discordUrl": "https://discord.gg/reachclipping",
+      "thumbnail": "https://pub-5d81aca719874567bd04db2d865626a0.r2.dev/REACH/thumb-mwwplhwa-qlnouk.png",
+      "payLabel": "$0.75 per 1K views ($3.75 min, $250 max per video)",
+      "cpm": 0.75,
+      "minPayout": 3.75,
+      "maxPayout": 250.0,
+      "mvr": 5000,
+      "budget": {
+        "total": 1000.0,
+        "spent": 0.0,
+        "remaining": 1000.0,
+        "spentPct": 0.0,
+        "currency": "USD",
+        "hasLiveApi": true,
+        "source": "manual",
+        "updatedAt": "2026-11-26T02:48:36.833Z"
+      },
+      "platforms": [
+        "TikTok",
+        "Instagram",
+        "YouTube",
+        "X"
+      ],
+      "logoRule": "banned",
+      "aspectRatio": "",
+      "duration": "",
+      "captionsRequired": true,
+      "submitWindow": "30 minutes",
+      "audienceReq": "50% native English-speaking countries (USA, CA, AU, UK, NZ)",
+      "hashtags": [],
+      "requirements": [
+        "This campaign is for Reach staff only . Post content that shows what Reach does and why it works, and get paid for the views it brings in.",
+        "Keep it positive and accurate about Reach .",
+        "Videos can only be posted on TikTok , Instagram Reels , YouTube Shorts , and X .",
+        "Audience must be at least 50% native English-speaking countries (USA, CA, AU, UK, NZ).",
+        "Payouts start once your video hits the Minimum View Requirement (5,000 views) and is approved.",
+        "Posts must mention \" Reach \" or \" ReachClipping \" in the caption or tag the relevant platform account.",
+        "Internal information of any kind: submission numbers, review or rejection rates, pending or approved views, payouts, budgets or client terms that aren't public",
+        "Screenshots of dashboards, Content Rewards, Staff chat, review queues or internal documents Anything that could be pieced together to paint Reach, our clients or our clippers in a bad light",
+        "Negative or misleading posts about Reach, clients or competitors",
+        "Views and engagement cannot be manipulated in any way. (Botting, Reposts, Collab Posts, ETC.)",
+        "Logos of any kind are not allowed unless using the Reach logo."
+      ],
+      "finalRules": [
+        "Meet every quality standard listed in the Requirements article.",
+        "Submit REACH clips within 30 minutes of posting.",
+        "Read every section of this page before posting your first clip."
+      ],
+      "redFlags": [
+        "Audience must be at least 50% native English-speaking countries (USA, CA, AU, UK, NZ).",
+        "Negative or misleading posts about Reach, clients or competitors",
+        "Views and engagement cannot be manipulated in any way. (Botting, Reposts, Collab Posts, ETC.)",
+        "Logos of any kind are not allowed unless using the Reach logo.",
+        "Submit REACH clips within 30 minutes of posting."
+      ],
+      "hooks": [
+        "Simple explainers on what clipping is and how Reach helps brands and creators grow.",
+        "Tips for new clippers: getting started, getting clips approved and growing a page.",
+        "Behind-the-scenes of working at Reach, plus public campaign wins and results."
+      ],
+      "resources": [],
+      "summary": "Rules and how to join the $1,000 REACH Clipping Campaign on Reach Clipping, powered by REACH. Clips on TikTok, Instagram, YouTube and X, minimum 5,000 views, $0.75 per 1K views.",
+      "faq": "FAQ Who runs the REACH clipping campaign? Reach Clipping runs it. The campaign is powered by REACH. How does pay work? You earn $0.75 per 1K views, with a $3.75 minimum and a $250 maximum per video. Payouts start once a video reaches the minimum view requirement and is approved. What is the minimum view requirement? The minimum view requirement (MV",
+      "firstSeenAt": "2026-12-31T09:35:36Z",
+      "lastSyncedAt": "2026-12-31T09:35:36Z",
+      "isNew": false
+    },
+    {
+      "id": "reach:ThreadGuy",
+      "slug": "ThreadGuy",
+      "source": "reachclipping",
+      "sourceName": "Reach Clipping",
+      "title": "$10,000 ThreadGuy Clipping Campaign",
+      "creator": "ThreadGuy. Clips on TikTok, Instagram and YouTube, minimum 10,000 views, $1 per 1K views.\">",
+      "status": "live",
+      "dealType": "per_view",
+      "primaryCategory": "podcast",
+      "categories": [
+        "podcast"
+      ],
+      "url": "https://reachclipping.com/ThreadGuy",
+      "whopUrl": "https://whop.com/reachclipping/products/clipping-campaigns-1f/",
+      "discordUrl": "https://discord.gg/reachclipping",
+      "thumbnail": "https://pub-5d81aca719874567bd04db2d865626a0.r2.dev/ThreadGuy/thumb-mvq4hacz-u2hrjd.jpg",
+      "payLabel": "$1 per 1K views ($10 min, $500 max per video)",
+      "cpm": 1.0,
+      "minPayout": 10.0,
+      "maxPayout": 500.0,
+      "mvr": 10000,
+      "budget": {
+        "total": 10000.0,
+        "spent": 9999.77,
+        "remaining": 0.23,
+        "spentPct": 100.0,
+        "currency": "USD",
+        "hasLiveApi": true,
+        "source": "content-rewards",
+        "updatedAt": "2026-12-24T09:00:44.697Z"
+      },
+      "platforms": [
+        "TikTok",
+        "Instagram",
+        "YouTube"
+      ],
+      "logoRule": "banned",
+      "aspectRatio": "",
+      "duration": "",
+      "captionsRequired": true,
+      "submitWindow": "30 minutes",
+      "audienceReq": "50% native English-speaking countries (USA, CA, AU, UK, NZ)",
+      "hashtags": [
+        "#ThreadGuy"
+      ],
+      "requirements": [
+        "Content may be sourced from any video/stream/clip featuring ThreadGuy",
+        "Submitted videos must feature ThreadGuy as the main focus",
+        "Videos can only be posted on TikTok , Instagram Reels , and YouTube Shorts .",
+        "Audience must be at least 50% native English-speaking countries (USA, CA, AU, UK, NZ).",
+        "Your captions must use the hashtag: #ThreadGuy",
+        "Payouts start once your video hits the Minimum View Requirement (10,000 views) and is approved.",
+        "Videos cannot portray ThreadGuy in a negative light.",
+        "Views and engagement cannot be manipulated in any way. (Botting, Reposts, Collab Posts, ETC.)",
+        "Logos of any kind are not allowed .",
+        "No Repetitive/Non Content Matching Thumbnails & Japanese Captions/Descriptions."
+      ],
+      "finalRules": [
+        "Meet every quality standard listed in the Requirements article.",
+        "Submit ThreadGuy clips within 30 minutes of posting.",
+        "Read every section of this page before posting your first clip."
+      ],
+      "redFlags": [
+        "Audience must be at least 50% native English-speaking countries (USA, CA, AU, UK, NZ).",
+        "Videos cannot portray ThreadGuy in a negative light.",
+        "Views and engagement cannot be manipulated in any way. (Botting, Reposts, Collab Posts, ETC.)",
+        "Logos of any kind are not allowed .",
+        "No Repetitive/Non Content Matching Thumbnails & Japanese Captions/Descriptions.",
+        "Submit ThreadGuy clips within 30 minutes of posting."
+      ],
+      "hooks": [
+        "Funny moments from ThreadGuy's social media accounts",
+        "Memorable quotes from ThreadGuy's social media accounts",
+        "Other reactions or memorable moments from ThreadGuy's social media accounts"
+      ],
+      "resources": [
+        {
+          "label": "Youtube",
+          "url": "https://www.youtube.com/@notthreadguy"
+        },
+        {
+          "label": "Twitch",
+          "url": "https://www.twitch.tv/threadguy"
+        }
+      ],
+      "summary": "Rules and how to join the $10,000 ThreadGuy Clipping Campaign on Reach Clipping, powered by ThreadGuy. Clips on TikTok, Instagram and YouTube, minimum 10,000 views, $1 per 1K views.",
+      "faq": "FAQ Who runs the ThreadGuy clipping campaign? Reach Clipping runs it. The campaign is powered by ThreadGuy. How does pay work? You earn $1 per 1K views, with a $10 minimum and a $500 maximum per video. Payouts start once a video reaches the minimum view requirement and is approved. What is the minimum view requirement? The minimum view requirement ",
+      "firstSeenAt": "2026-12-31T09:35:36Z",
+      "lastSyncedAt": "2026-12-31T09:35:36Z",
+      "isNew": false
+    },
+    {
+      "id": "reach:Yusuf",
+      "slug": "Yusuf",
+      "source": "reachclipping",
+      "sourceName": "Reach Clipping",
+      "title": "Yusuf7n $2,500 Clipping Campaign",
+      "creator": "Yusuf. Clips on TikTok, Instagram and YouTube, minimum 10,000 views, $0.50 per 1K views.\">",
+      "status": "live",
+      "dealType": "per_view",
+      "primaryCategory": "youtuber",
+      "categories": [
+        "youtuber"
+      ],
+      "url": "https://reachclipping.com/Yusuf",
+      "whopUrl": "https://whop.com/joined/reachclipping/products/clipping-campaigns-1f/",
+      "discordUrl": "https://discord.gg/reachclipping",
+      "thumbnail": "https://pub-5d81aca719874567bd04db2d865626a0.r2.dev/Yusuf/thumb-mtywagc2-5l18uc.png",
+      "payLabel": "$0.50 per 1K views ($5 min, $250 max per video)",
+      "cpm": 0.5,
+      "minPayout": 5.0,
+      "maxPayout": 250.0,
+      "mvr": 10000,
+      "budget": {
+        "total": 2500.0,
+        "spent": 1185.77,
+        "remaining": 1314.23,
+        "spentPct": 47.4,
+        "currency": "USD",
+        "hasLiveApi": true,
+        "source": "content-rewards",
+        "updatedAt": "2026-12-31T09:00:44.499Z"
+      },
+      "platforms": [
+        "TikTok",
+        "Instagram",
+        "YouTube"
+      ],
+      "logoRule": "banned",
+      "aspectRatio": "",
+      "duration": "",
+      "captionsRequired": true,
+      "submitWindow": "30 minutes",
+      "audienceReq": "50% native English-speaking countries (USA, CA, AU, UK, NZ)",
+      "hashtags": [
+        "#Yusuf7n"
+      ],
+      "requirements": [
+        "Videos must be from Yusuf's Twitch livestreams or from Youtube Livestream Link: https://www.twitch.tv/yusuf7n https://www.youtube.com/channel/UCpGYHrLTH5CHuLCRTTybNTw",
+        "Videos can only be posted on Instagram Reels , TikTok , and YouTube Shorts .",
+        "Audience must be at least 50% native English-speaking countries (USA, CA, AU, UK, NZ).",
+        "Audience must be in a similar niche. Off-branded account submissions are subject to rejection.",
+        "Submissions must include the \"Yusuf7n\" twitch watermark. This can be found here: https://drive.google.com/file/d/1QVFKhXvHtIdBRefBeCfmjqMNvW-jpSuo/view?usp=sharing",
+        "Your captions must use the hashtag: #Yusuf7n",
+        "Payouts start once your video hits the Minimum View Requirement and is approved.",
+        "Videos cannot portray the creator in a negative light.",
+        "Views and engagement cannot be botted in any way.",
+        "AI-generated videos are not allowed .",
+        "Logos of any kind are not allowed ."
+      ],
+      "finalRules": [
+        "Meet every quality standard listed in the Requirements article.",
+        "Submit Yusuf within 30 minutes of posting.",
+        "Read every section of this page before posting your first clip."
+      ],
+      "redFlags": [
+        "Audience must be at least 50% native English-speaking countries (USA, CA, AU, UK, NZ).",
+        "Videos cannot portray the creator in a negative light.",
+        "Views and engagement cannot be botted in any way.",
+        "AI-generated videos are not allowed .",
+        "Logos of any kind are not allowed .",
+        "Submit Yusuf within 30 minutes of posting."
+      ],
+      "hooks": [
+        "Funny livestream moments",
+        "Memorable quotes from Yusuf's streams",
+        "Reactions during livestreams"
+      ],
+      "resources": [
+        {
+          "label": "Watermark",
+          "url": "https://drive.google.com/file/d/1QVFKhXvHtIdBRefBeCfmjqMNvW-jpSuo/view?usp=sharing"
+        },
+        {
+          "label": "Youtube",
+          "url": "https://www.youtube.com/channel/UCpGYHrLTH5CHuLCRTTybNTw"
+        },
+        {
+          "label": "Twitch",
+          "url": "https://www.twitch.tv/yusuf7n"
+        }
+      ],
+      "summary": "Rules and how to join the Yusuf7n $2,500 Clipping Campaign on Reach Clipping, powered by Yusuf. Clips on TikTok, Instagram and YouTube, minimum 10,000 views, $0.50 per 1K views.",
+      "faq": "FAQ Who runs the Yusuf7n clipping campaign? Reach Clipping runs it. The campaign is powered by Yusuf. How does pay work? You earn $0.50 per 1K views, with a $5 minimum and a $250 maximum per video. Payouts start once a video reaches the minimum view requirement and is approved. What is the minimum view requirement? The minimum view requirement (MVR",
+      "firstSeenAt": "2026-12-31T09:35:36Z",
+      "lastSyncedAt": "2026-12-31T09:35:36Z",
+      "isNew": false
+    },
+    {
+      "id": "reach:SypherPK",
+      "slug": "SypherPK",
+      "source": "reachclipping",
+      "sourceName": "Reach Clipping",
+      "title": "SypherPK $7,500 Clipping Campaign",
+      "creator": "SypherPK, has ended. See the live clipping campaigns you can join now on Reach Clipping.\">",
+      "status": "ended",
+      "dealType": "per_view",
+      "primaryCategory": "gaming",
+      "categories": [
+        "gaming",
+        "youtuber"
+      ],
+      "url": "https://reachclipping.com/SypherPK",
+      "whopUrl": "",
+      "discordUrl": "",
+      "thumbnail": "https://pub-5d81aca719874567bd04db2d865626a0.r2.dev/SypherPK/thumb-mwjhx6yn-4ylkkn.jpg",
+      "payLabel": "$2 per 1K views",
+      "cpm": 2.0,
+      "minPayout": null,
+      "maxPayout": null,
+      "mvr": 10000,
+      "budget": {
+        "total": 7500.0,
+        "spent": 7500.0,
+        "remaining": 0.0,
+        "spentPct": 100.0,
+        "currency": "USD",
+        "hasLiveApi": false,
+        "source": "",
+        "updatedAt": ""
+      },
+      "platforms": [
+        "TikTok",
+        "Instagram",
+        "YouTube",
+        "X"
+      ],
+      "logoRule": "unspecified",
+      "aspectRatio": "",
+      "duration": "",
+      "captionsRequired": false,
+      "submitWindow": "",
+      "audienceReq": "",
+      "hashtags": [],
+      "requirements": [],
+      "finalRules": [],
+      "redFlags": [],
+      "hooks": [],
+      "resources": [],
+      "summary": "The SypherPK $7,500 Clipping Campaign, powered by SypherPK, has ended. See the live clipping campaigns you can join now on Reach Clipping.",
+      "faq": "",
+      "firstSeenAt": "2026-12-31T09:35:36Z",
+      "lastSyncedAt": "2026-12-31T09:35:36Z",
+      "isNew": false
+    },
+    {
+      "id": "reach:Expedia-IShowSpeed",
+      "slug": "Expedia-IShowSpeed",
+      "source": "reachclipping",
+      "sourceName": "Reach Clipping",
+      "title": "$8,000 Expedia x IShowSpeed Campaign",
+      "creator": "Expedia, has ended. See the live clipping campaigns you can join now on Reach Clipping.\">",
+      "status": "ended",
+      "dealType": "per_view",
+      "primaryCategory": "logo",
+      "categories": [
+        "logo",
+        "youtuber"
+      ],
+      "url": "https://reachclipping.com/Expedia-IShowSpeed",
+      "whopUrl": "",
+      "discordUrl": "",
+      "thumbnail": "https://pub-5d81aca719874567bd04db2d865626a0.r2.dev/Expedia-IShowSpeed/thumb-mw2xwu5l-bs3plv.webp",
+      "payLabel": "$1 per 1K views",
+      "cpm": 1.0,
+      "minPayout": null,
+      "maxPayout": null,
+      "mvr": 10000,
+      "budget": {
+        "total": 8000.0,
+        "spent": 8000.0,
+        "remaining": 0.0,
+        "spentPct": 100.0,
+        "currency": "USD",
+        "hasLiveApi": false,
+        "source": "",
+        "updatedAt": ""
+      },
+      "platforms": [
+        "TikTok",
+        "Instagram",
+        "YouTube"
+      ],
+      "logoRule": "unspecified",
+      "aspectRatio": "",
+      "duration": "",
+      "captionsRequired": false,
+      "submitWindow": "",
+      "audienceReq": "",
+      "hashtags": [],
+      "requirements": [],
+      "finalRules": [],
+      "redFlags": [],
+      "hooks": [],
+      "resources": [],
+      "summary": "The $8,000 Expedia x IShowSpeed Campaign, powered by Expedia, has ended. See the live clipping campaigns you can join now on Reach Clipping.",
+      "faq": "",
+      "firstSeenAt": "2026-12-31T09:35:36Z",
+      "lastSyncedAt": "2026-12-31T09:35:36Z",
+      "isNew": false
+    },
+    {
+      "id": "reach:Lacy",
+      "slug": "Lacy",
+      "source": "reachclipping",
+      "sourceName": "Reach Clipping",
+      "title": "$30,000 Lacy Pool Campaign",
+      "creator": "Lacy, has ended. See the live clipping campaigns you can join now on Reach Clipping.\">",
+      "status": "ended",
+      "dealType": "pool",
+      "primaryCategory": "youtuber",
+      "categories": [
+        "youtuber"
+      ],
+      "url": "https://reachclipping.com/Lacy",
+      "whopUrl": "",
+      "discordUrl": "",
+      "thumbnail": "https://pub-5d81aca719874567bd04db2d865626a0.r2.dev/Lacy/thumb-mwql5bhk-08cc77.png",
+      "payLabel": "$30,000 pool",
+      "cpm": null,
+      "minPayout": null,
+      "maxPayout": null,
+      "mvr": 1000000,
+      "budget": {
+        "total": 30000.0,
+        "spent": 30000.0,
+        "remaining": 0.0,
+        "spentPct": 100.0,
+        "currency": "USD",
+        "hasLiveApi": false,
+        "source": "",
+        "updatedAt": ""
+      },
+      "platforms": [
+        "TikTok",
+        "Instagram",
+        "YouTube",
+        "X"
+      ],
+      "logoRule": "unspecified",
+      "aspectRatio": "",
+      "duration": "",
+      "captionsRequired": false,
+      "submitWindow": "",
+      "audienceReq": "",
+      "hashtags": [],
+      "requirements": [],
+      "finalRules": [],
+      "redFlags": [],
+      "hooks": [],
+      "resources": [],
+      "summary": "The $30,000 Lacy Pool Campaign, powered by Lacy, has ended. See the live clipping campaigns you can join now on Reach Clipping.",
+      "faq": "",
+      "firstSeenAt": "2026-12-31T09:35:36Z",
+      "lastSyncedAt": "2026-12-31T09:35:36Z",
+      "isNew": false
+    },
+    {
+      "id": "reach:YourRAGEPool",
+      "slug": "YourRAGEPool",
+      "source": "reachclipping",
+      "sourceName": "Reach Clipping",
+      "title": "YourRAGE $7,500 Pool Campaign",
+      "creator": "YourRAGE, has ended. See the live clipping campaigns you can join now on Reach Clipping.\">",
+      "status": "ended",
+      "dealType": "pool",
+      "primaryCategory": "youtuber",
+      "categories": [
+        "youtuber"
+      ],
+      "url": "https://reachclipping.com/YourRAGEPool",
+      "whopUrl": "",
+      "discordUrl": "",
+      "thumbnail": "https://pub-5d81aca719874567bd04db2d865626a0.r2.dev/YourRAGEPool/thumb-mwsfdpvv-bq7dlv.webp",
+      "payLabel": "$7,500 pool",
+      "cpm": null,
+      "minPayout": null,
+      "maxPayout": null,
+      "mvr": 250000,
+      "budget": {
+        "total": 7500.0,
+        "spent": 7500.0,
+        "remaining": 0.0,
+        "spentPct": 100.0,
+        "currency": "USD",
+        "hasLiveApi": false,
+        "source": "",
+        "updatedAt": ""
+      },
+      "platforms": [
+        "TikTok",
+        "Instagram",
+        "YouTube",
+        "X"
+      ],
+      "logoRule": "unspecified",
+      "aspectRatio": "",
+      "duration": "",
+      "captionsRequired": false,
+      "submitWindow": "",
+      "audienceReq": "",
+      "hashtags": [],
+      "requirements": [],
+      "finalRules": [],
+      "redFlags": [],
+      "hooks": [],
+      "resources": [],
+      "summary": "The YourRAGE $7,500 Pool Campaign, powered by YourRAGE, has ended. See the live clipping campaigns you can join now on Reach Clipping.",
+      "faq": "",
+      "firstSeenAt": "2026-12-31T09:35:36Z",
+      "lastSyncedAt": "2026-12-31T09:35:36Z",
+      "isNew": false
+    },
+    {
+      "id": "reach:JnA",
+      "slug": "JnA",
+      "source": "reachclipping",
+      "sourceName": "Reach Clipping",
+      "title": "$3,000 JNAGOLF Clipping Campaign",
+      "creator": "JNAGOLF, has ended. See the live clipping campaigns you can join now on Reach Clipping.\">",
+      "status": "ended",
+      "dealType": "per_view",
+      "primaryCategory": "youtuber",
+      "categories": [
+        "youtuber"
+      ],
+      "url": "https://reachclipping.com/JnA",
+      "whopUrl": "",
+      "discordUrl": "",
+      "thumbnail": "https://pub-5d81aca719874567bd04db2d865626a0.r2.dev/JnA/thumb-mwv33e0w-5p1dou.jpg",
+      "payLabel": "$1 per 1K views",
+      "cpm": 1.0,
+      "minPayout": null,
+      "maxPayout": null,
+      "mvr": 10000,
+      "budget": {
+        "total": 3000.0,
+        "spent": 3000.0,
+        "remaining": 0.0,
+        "spentPct": 100.0,
+        "currency": "USD",
+        "hasLiveApi": false,
+        "source": "",
+        "updatedAt": ""
+      },
+      "platforms": [
+        "TikTok",
+        "Instagram",
+        "YouTube"
+      ],
+      "logoRule": "unspecified",
+      "aspectRatio": "",
+      "duration": "",
+      "captionsRequired": false,
+      "submitWindow": "",
+      "audienceReq": "",
+      "hashtags": [],
+      "requirements": [],
+      "finalRules": [],
+      "redFlags": [],
+      "hooks": [],
+      "resources": [],
+      "summary": "The $3,000 JNAGOLF Clipping Campaign, powered by JNAGOLF, has ended. See the live clipping campaigns you can join now on Reach Clipping.",
+      "faq": "",
+      "firstSeenAt": "2026-12-31T09:35:36Z",
+      "lastSyncedAt": "2026-12-31T09:35:36Z",
+      "isNew": false
+    },
+    {
+      "id": "reach:Nogla",
+      "slug": "Nogla",
+      "source": "reachclipping",
+      "sourceName": "Reach Clipping",
+      "title": "Nogla $5,000 Clipping Campaign",
+      "creator": "Nogla, has ended. See the live clipping campaigns you can join now on Reach Clipping.\">",
+      "status": "ended",
+      "dealType": "per_view",
+      "primaryCategory": "youtuber",
+      "categories": [
+        "youtuber",
+        "gaming"
+      ],
+      "url": "https://reachclipping.com/Nogla",
+      "whopUrl": "",
+      "discordUrl": "",
+      "thumbnail": "https://pub-5d81aca719874567bd04db2d865626a0.r2.dev/Nogla/thumb-mwu4mrwx-hwgp88.webp",
+      "payLabel": "$2 per 1K views",
+      "cpm": 2.0,
+      "minPayout": null,
+      "maxPayout": null,
+      "mvr": 10000,
+      "budget": {
+        "total": 5000.0,
+        "spent": 5000.0,
+        "remaining": 0.0,
+        "spentPct": 100.0,
+        "currency": "USD",
+        "hasLiveApi": false,
+        "source": "",
+        "updatedAt": ""
+      },
+      "platforms": [
+        "TikTok",
+        "Instagram",
+        "YouTube",
+        "X"
+      ],
+      "logoRule": "unspecified",
+      "aspectRatio": "",
+      "duration": "",
+      "captionsRequired": false,
+      "submitWindow": "",
+      "audienceReq": "",
+      "hashtags": [],
+      "requirements": [],
+      "finalRules": [],
+      "redFlags": [],
+      "hooks": [],
+      "resources": [],
+      "summary": "The Nogla $5,000 Clipping Campaign, powered by Nogla, has ended. See the live clipping campaigns you can join now on Reach Clipping.",
+      "faq": "",
+      "firstSeenAt": "2026-12-31T09:35:36Z",
+      "lastSyncedAt": "2026-12-31T09:35:36Z",
+      "isNew": false
+    },
+    {
+      "id": "reach:Pilat",
+      "slug": "Pilat",
+      "source": "reachclipping",
+      "sourceName": "Reach Clipping",
+      "title": "$2,500 Pilat Clipping Campaign",
+      "creator": "Pilat, has ended. See the live clipping campaigns you can join now on Reach Clipping.\">",
+      "status": "ended",
+      "dealType": "per_view",
+      "primaryCategory": "youtuber",
+      "categories": [
+        "youtuber"
+      ],
+      "url": "https://reachclipping.com/Pilat",
+      "whopUrl": "",
+      "discordUrl": "",
+      "thumbnail": "https://pub-5d81aca719874567bd04db2d865626a0.r2.dev/Pilat/thumb-mwo88uw7-uo44qt.jpg",
+      "payLabel": "$1 per 1K views",
+      "cpm": 1.0,
+      "minPayout": null,
+      "maxPayout": null,
+      "mvr": 10000,
+      "budget": {
+        "total": 2500.0,
+        "spent": 2500.0,
+        "remaining": 0.0,
+        "spentPct": 100.0,
+        "currency": "USD",
+        "hasLiveApi": false,
+        "source": "",
+        "updatedAt": ""
+      },
+      "platforms": [
+        "TikTok",
+        "Instagram",
+        "YouTube",
+        "X"
+      ],
+      "logoRule": "unspecified",
+      "aspectRatio": "",
+      "duration": "",
+      "captionsRequired": false,
+      "submitWindow": "",
+      "audienceReq": "",
+      "hashtags": [],
+      "requirements": [],
+      "finalRules": [],
+      "redFlags": [],
+      "hooks": [],
+      "resources": [],
+      "summary": "The $2,500 Pilat Clipping Campaign, powered by Pilat, has ended. See the live clipping campaigns you can join now on Reach Clipping.",
+      "faq": "",
+      "firstSeenAt": "2026-12-31T09:35:36Z",
+      "lastSyncedAt": "2026-12-31T09:35:36Z",
+      "isNew": false
+    },
+    {
+      "id": "reach:Silky",
+      "slug": "Silky",
+      "source": "reachclipping",
+      "sourceName": "Reach Clipping",
+      "title": "$7,500 Silky Pool Campaign",
+      "creator": "Silky, has ended. See the live clipping campaigns you can join now on Reach Clipping.\">",
+      "status": "ended",
+      "dealType": "pool",
+      "primaryCategory": "youtuber",
+      "categories": [
+        "youtuber"
+      ],
+      "url": "https://reachclipping.com/Silky",
+      "whopUrl": "",
+      "discordUrl": "",
+      "thumbnail": "https://pub-5d81aca719874567bd04db2d865626a0.r2.dev/Silky/thumb-mx458xl3-6979xd.jpg",
+      "payLabel": "$7,500 pool",
+      "cpm": null,
+      "minPayout": null,
+      "maxPayout": null,
+      "mvr": 250000,
+      "budget": {
+        "total": 7500.0,
+        "spent": 7500.0,
+        "remaining": 0.0,
+        "spentPct": 100.0,
+        "currency": "USD",
+        "hasLiveApi": false,
+        "source": "",
+        "updatedAt": ""
+      },
+      "platforms": [
+        "TikTok",
+        "Instagram",
+        "YouTube",
+        "X"
+      ],
+      "logoRule": "unspecified",
+      "aspectRatio": "",
+      "duration": "",
+      "captionsRequired": false,
+      "submitWindow": "",
+      "audienceReq": "",
+      "hashtags": [],
+      "requirements": [],
+      "finalRules": [],
+      "redFlags": [],
+      "hooks": [],
+      "resources": [],
+      "summary": "The $7,500 Silky Pool Campaign, powered by Silky, has ended. See the live clipping campaigns you can join now on Reach Clipping.",
+      "faq": "",
+      "firstSeenAt": "2026-12-31T09:35:36Z",
+      "lastSyncedAt": "2026-12-31T09:35:36Z",
+      "isNew": false
+    },
+    {
+      "id": "reach:Emiru",
+      "slug": "Emiru",
+      "source": "reachclipping",
+      "sourceName": "Reach Clipping",
+      "title": "$7,500 Emiru Clipping Campaign",
+      "creator": "Emiru, has ended. See the live clipping campaigns you can join now on Reach Clipping.\">",
+      "status": "ended",
+      "dealType": "per_view",
+      "primaryCategory": "youtuber",
+      "categories": [
+        "youtuber"
+      ],
+      "url": "https://reachclipping.com/Emiru",
+      "whopUrl": "",
+      "discordUrl": "",
+      "thumbnail": "https://pub-5d81aca719874567bd04db2d865626a0.r2.dev/Emiru/thumb-mx5au9ng-l6nxl2.webp",
+      "payLabel": "$2 per 1K views",
+      "cpm": 2.0,
+      "minPayout": null,
+      "maxPayout": null,
+      "mvr": 10000,
+      "budget": {
+        "total": 7500.0,
+        "spent": 7500.0,
+        "remaining": 0.0,
+        "spentPct": 100.0,
+        "currency": "USD",
+        "hasLiveApi": false,
+        "source": "",
+        "updatedAt": ""
+      },
+      "platforms": [
+        "TikTok",
+        "Instagram",
+        "YouTube",
+        "X"
+      ],
+      "logoRule": "unspecified",
+      "aspectRatio": "",
+      "duration": "",
+      "captionsRequired": false,
+      "submitWindow": "",
+      "audienceReq": "",
+      "hashtags": [],
+      "requirements": [],
+      "finalRules": [],
+      "redFlags": [],
+      "hooks": [],
+      "resources": [],
+      "summary": "The $7,500 Emiru Clipping Campaign, powered by Emiru, has ended. See the live clipping campaigns you can join now on Reach Clipping.",
+      "faq": "",
+      "firstSeenAt": "2026-12-31T09:35:36Z",
+      "lastSyncedAt": "2026-12-31T09:35:36Z",
+      "isNew": false
+    },
+    {
+      "id": "reach:LanahCherry",
+      "slug": "LanahCherry",
+      "source": "reachclipping",
+      "sourceName": "Reach Clipping",
+      "title": "$2,500 Lanah Cherry Clipping Campaign",
+      "creator": "Lanah Cherry, has ended. See the live clipping campaigns you can join now on Reach Clipping.\">",
+      "status": "ended",
+      "dealType": "per_view",
+      "primaryCategory": "youtuber",
+      "categories": [
+        "youtuber"
+      ],
+      "url": "https://reachclipping.com/LanahCherry",
+      "whopUrl": "",
+      "discordUrl": "",
+      "thumbnail": "https://pub-5d81aca719874567bd04db2d865626a0.r2.dev/LanahCherry/thumb-mx50mdot-nzhm7x.jpg",
+      "payLabel": "$1 per 1K views",
+      "cpm": 1.0,
+      "minPayout": null,
+      "maxPayout": null,
+      "mvr": 10000,
+      "budget": {
+        "total": 2500.0,
+        "spent": 2500.0,
+        "remaining": 0.0,
+        "spentPct": 100.0,
+        "currency": "USD",
+        "hasLiveApi": false,
+        "source": "",
+        "updatedAt": ""
+      },
+      "platforms": [
+        "TikTok",
+        "Instagram",
+        "YouTube"
+      ],
+      "logoRule": "unspecified",
+      "aspectRatio": "",
+      "duration": "",
+      "captionsRequired": false,
+      "submitWindow": "",
+      "audienceReq": "",
+      "hashtags": [],
+      "requirements": [],
+      "finalRules": [],
+      "redFlags": [],
+      "hooks": [],
+      "resources": [],
+      "summary": "The $2,500 Lanah Cherry Clipping Campaign, powered by Lanah Cherry, has ended. See the live clipping campaigns you can join now on Reach Clipping.",
+      "faq": "",
+      "firstSeenAt": "2026-12-31T09:35:36Z",
+      "lastSyncedAt": "2026-12-31T09:35:36Z",
+      "isNew": false
+    },
+    {
+      "id": "reach:ClixmasJBL",
+      "slug": "ClixmasJBL",
+      "source": "reachclipping",
+      "sourceName": "Reach Clipping",
+      "title": "$8,000 Clixmas x JBL Clipping Campaign",
+      "creator": "Clix, has ended. See the live clipping campaigns you can join now on Reach Clipping.\">",
+      "status": "ended",
+      "dealType": "per_view",
+      "primaryCategory": "logo",
+      "categories": [
+        "logo",
+        "gaming",
+        "youtuber"
+      ],
+      "url": "https://reachclipping.com/ClixmasJBL",
+      "whopUrl": "",
+      "discordUrl": "",
+      "thumbnail": "https://pub-5d81aca719874567bd04db2d865626a0.r2.dev/ClixmasJBL/thumb-mx981odu-m6jrkx.jpg",
+      "payLabel": "$1 per 1K views",
+      "cpm": 1.0,
+      "minPayout": null,
+      "maxPayout": null,
+      "mvr": 10000,
+      "budget": {
+        "total": 8000.0,
+        "spent": 8000.0,
+        "remaining": 0.0,
+        "spentPct": 100.0,
+        "currency": "USD",
+        "hasLiveApi": false,
+        "source": "",
+        "updatedAt": ""
+      },
+      "platforms": [
+        "TikTok",
+        "Instagram",
+        "YouTube",
+        "X"
+      ],
+      "logoRule": "unspecified",
+      "aspectRatio": "",
+      "duration": "",
+      "captionsRequired": false,
+      "submitWindow": "",
+      "audienceReq": "",
+      "hashtags": [],
+      "requirements": [],
+      "finalRules": [],
+      "redFlags": [],
+      "hooks": [],
+      "resources": [],
+      "summary": "The $8,000 Clixmas x JBL Clipping Campaign, powered by Clix, has ended. See the live clipping campaigns you can join now on Reach Clipping.",
+      "faq": "",
+      "firstSeenAt": "2026-12-31T09:35:36Z",
+      "lastSyncedAt": "2026-12-31T09:35:36Z",
+      "isNew": false
+    },
+    {
+      "id": "reach:DedicatedDoubleCoverage",
+      "slug": "DedicatedDoubleCoverage",
+      "source": "reachclipping",
+      "sourceName": "Reach Clipping",
+      "title": "$5,000 Weekly Double Coverage Dedicated Pool Campaign",
+      "creator": "Double Coverage, has ended. See the live clipping campaigns you can join now on Reach Clipping.\">",
+      "status": "ended",
+      "dealType": "pool",
+      "primaryCategory": "youtuber",
+      "categories": [
+        "youtuber"
+      ],
+      "url": "https://reachclipping.com/DedicatedDoubleCoverage",
+      "whopUrl": "",
+      "discordUrl": "",
+      "thumbnail": "https://pub-5d81aca719874567bd04db2d865626a0.r2.dev/DedicatedDoubleCoverage/thumb-mw4cticj-dr6lt7.jpg",
+      "payLabel": "Per view",
+      "cpm": null,
+      "minPayout": null,
+      "maxPayout": null,
+      "mvr": 350000,
+      "budget": {
+        "total": 5000.0,
+        "spent": 5000.0,
+        "remaining": 0.0,
+        "spentPct": 100.0,
+        "currency": "USD",
+        "hasLiveApi": false,
+        "source": "",
+        "updatedAt": ""
+      },
+      "platforms": [
+        "TikTok",
+        "Instagram",
+        "YouTube",
+        "X"
+      ],
+      "logoRule": "unspecified",
+      "aspectRatio": "",
+      "duration": "",
+      "captionsRequired": false,
+      "submitWindow": "",
+      "audienceReq": "",
+      "hashtags": [],
+      "requirements": [],
+      "finalRules": [],
+      "redFlags": [],
+      "hooks": [],
+      "resources": [],
+      "summary": "The $5,000 Weekly Double Coverage Dedicated Pool Campaign, powered by Double Coverage, has ended. See the live clipping campaigns you can join now on Reach Clipping.",
+      "faq": "",
+      "firstSeenAt": "2026-12-31T09:35:36Z",
+      "lastSyncedAt": "2026-12-31T09:35:36Z",
+      "isNew": false
+    },
+    {
+      "id": "reach:SeanOMalley",
+      "slug": "SeanOMalley",
+      "source": "reachclipping",
+      "sourceName": "Reach Clipping",
+      "title": "$5,000 Double Coverage x Sean O'Malley Campaign",
+      "creator": "Double Coverage, has ended. See the live clipping campaigns you can join now on Reach Clipping.\">",
+      "status": "ended",
+      "dealType": "per_view",
+      "primaryCategory": "youtuber",
+      "categories": [
+        "youtuber"
+      ],
+      "url": "https://reachclipping.com/SeanOMalley",
+      "whopUrl": "",
+      "discordUrl": "",
+      "thumbnail": "https://pub-5d81aca719874567bd04db2d865626a0.r2.dev/SeanOMalley/thumb-mxhxqh9b-2hgnn0.webp",
+      "payLabel": "$0.75 per 1K views",
+      "cpm": 0.75,
+      "minPayout": null,
+      "maxPayout": null,
+      "mvr": 10000,
+      "budget": {
+        "total": 5000.0,
+        "spent": 5000.0,
+        "remaining": 0.0,
+        "spentPct": 100.0,
+        "currency": "USD",
+        "hasLiveApi": false,
+        "source": "",
+        "updatedAt": ""
+      },
+      "platforms": [
+        "TikTok",
+        "Instagram",
+        "YouTube",
+        "X"
+      ],
+      "logoRule": "unspecified",
+      "aspectRatio": "",
+      "duration": "",
+      "captionsRequired": false,
+      "submitWindow": "",
+      "audienceReq": "",
+      "hashtags": [],
+      "requirements": [],
+      "finalRules": [],
+      "redFlags": [],
+      "hooks": [],
+      "resources": [],
+      "summary": "The $5,000 Double Coverage x Sean O'Malley Campaign, powered by Double Coverage, has ended. See the live clipping campaigns you can join now on Reach Clipping.",
+      "faq": "",
+      "firstSeenAt": "2026-12-31T09:35:36Z",
+      "lastSyncedAt": "2026-12-31T09:35:36Z",
+      "isNew": false
+    },
+    {
+      "id": "reach:TJR",
+      "slug": "TJR",
+      "source": "reachclipping",
+      "sourceName": "Reach Clipping",
+      "title": "TJR $100,000 Clipping Campaign",
+      "creator": "TJR, has ended. See the live clipping campaigns you can join now on Reach Clipping.\">",
+      "status": "ended",
+      "dealType": "per_view",
+      "primaryCategory": "youtuber",
+      "categories": [
+        "youtuber"
+      ],
+      "url": "https://reachclipping.com/TJR",
+      "whopUrl": "",
+      "discordUrl": "",
+      "thumbnail": "https://pub-5d81aca719874567bd04db2d865626a0.r2.dev/TJR/thumb-mx452b65-bi82h7.png",
+      "payLabel": "$0.30 per 1K views",
+      "cpm": 0.3,
+      "minPayout": null,
+      "maxPayout": null,
+      "mvr": 5000,
+      "budget": {
+        "total": 100000.0,
+        "spent": 100000.0,
+        "remaining": 0.0,
+        "spentPct": 100.0,
+        "currency": "USD",
+        "hasLiveApi": false,
+        "source": "",
+        "updatedAt": ""
+      },
+      "platforms": [
+        "TikTok",
+        "Instagram",
+        "YouTube"
+      ],
+      "logoRule": "unspecified",
+      "aspectRatio": "",
+      "duration": "",
+      "captionsRequired": false,
+      "submitWindow": "",
+      "audienceReq": "",
+      "hashtags": [],
+      "requirements": [],
+      "finalRules": [],
+      "redFlags": [],
+      "hooks": [],
+      "resources": [],
+      "summary": "The TJR $100,000 Clipping Campaign, powered by TJR, has ended. See the live clipping campaigns you can join now on Reach Clipping.",
+      "faq": "",
+      "firstSeenAt": "2026-12-31T09:35:36Z",
+      "lastSyncedAt": "2026-12-31T09:35:36Z",
+      "isNew": false
+    },
+    {
+      "id": "reach:Brez",
+      "slug": "Brez",
+      "source": "reachclipping",
+      "sourceName": "Reach Clipping",
+      "title": "Double Coverage x Brez Podcast | $5,000 Clipping Campaign",
+      "creator": "Double Coverage, has ended. See the live clipping campaigns you can join now on Reach Clipping.\">",
+      "status": "ended",
+      "dealType": "per_view",
+      "primaryCategory": "podcast",
+      "categories": [
+        "podcast",
+        "youtuber"
+      ],
+      "url": "https://reachclipping.com/Brez",
+      "whopUrl": "",
+      "discordUrl": "",
+      "thumbnail": "https://pub-5d81aca719874567bd04db2d865626a0.r2.dev/Brez/thumb-mtokvfze-r12me3.png",
+      "payLabel": "$2 per 1K views",
+      "cpm": 2.0,
+      "minPayout": null,
+      "maxPayout": null,
+      "mvr": 10000,
+      "budget": {
+        "total": 5000.0,
+        "spent": 5000.0,
+        "remaining": 0.0,
+        "spentPct": 100.0,
+        "currency": "USD",
+        "hasLiveApi": false,
+        "source": "",
+        "updatedAt": ""
+      },
+      "platforms": [
+        "TikTok",
+        "Instagram",
+        "YouTube"
+      ],
+      "logoRule": "unspecified",
+      "aspectRatio": "",
+      "duration": "",
+      "captionsRequired": false,
+      "submitWindow": "",
+      "audienceReq": "",
+      "hashtags": [],
+      "requirements": [],
+      "finalRules": [],
+      "redFlags": [],
+      "hooks": [],
+      "resources": [],
+      "summary": "The Double Coverage x Brez Podcast | $5,000 Clipping Campaign, powered by Double Coverage, has ended. See the live clipping campaigns you can join now on Reach Clipping.",
+      "faq": "",
+      "firstSeenAt": "2026-12-31T09:35:36Z",
+      "lastSyncedAt": "2026-12-31T09:35:36Z",
+      "isNew": false
+    }
+  ]
+}

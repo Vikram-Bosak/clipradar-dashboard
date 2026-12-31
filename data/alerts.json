@@ -1,0 +1,126 @@
+{
+  "updatedAt": "2026-12-31T09:35:36Z",
+  "alerts": [
+    {
+      "id": "init:2026-12-31",
+      "type": "system",
+      "severity": "high",
+      "campaignId": "",
+      "category": "all",
+      "title": "Live Sync Active: 13 Active Campaigns Loaded",
+      "message": "Auto-categorized into Podcast, Logo/Brand, Gaming/GTA & YouTubers/Streamers.",
+      "url": "https://reachclipping.com/campaigns",
+      "timestamp": "2026-12-31T09:35:36Z"
+    },
+    {
+      "id": "low:reach:GirliesCup:2026-12-31",
+      "type": "low_budget",
+      "severity": "warning",
+      "campaignId": "reach:GirliesCup",
+      "category": "logo",
+      "title": "Low Budget Alert: $10,000 Girlies Cup Clipping Campaign",
+      "message": "Only $129 left (98.7% spent). Act fast or skip.",
+      "url": "https://reachclipping.com/GirliesCup",
+      "timestamp": "2026-12-31T09:35:36Z"
+    },
+    {
+      "id": "fresh:reach:Sisters:2026-12-31",
+      "type": "fresh_budget",
+      "severity": "info",
+      "campaignId": "reach:Sisters",
+      "category": "youtuber",
+      "title": "Fresh Budget: $5,000 Hamden Sisters Clipping Campaign",
+      "message": "$4,243 remaining of $5,000 (15.1% used) · $1.50 per 1K views ($15 min, $250 max per video)",
+      "url": "https://reachclipping.com/Sisters",
+      "timestamp": "2026-12-31T09:35:36Z"
+    },
+    {
+      "id": "low:reach:TapCaps:2026-12-31",
+      "type": "low_budget",
+      "severity": "warning",
+      "campaignId": "reach:TapCaps",
+      "category": "logo",
+      "title": "Low Budget Alert: $10,000 TapCaps Clipping Campaign",
+      "message": "Only $549 left (94.5% spent). Act fast or skip.",
+      "url": "https://reachclipping.com/TapCaps",
+      "timestamp": "2026-12-31T09:35:36Z"
+    },
+    {
+      "id": "low:reach:ClixBWW:2026-12-31",
+      "type": "low_budget",
+      "severity": "warning",
+      "campaignId": "reach:ClixBWW",
+      "category": "logo",
+      "title": "Low Budget Alert: $5,000 Clixmas x Buffalo Wild Wings Campaign",
+      "message": "Only $216 left (95.7% spent). Act fast or skip.",
+      "url": "https://reachclipping.com/ClixBWW",
+      "timestamp": "2026-12-31T09:35:36Z"
+    },
+    {
+      "id": "fresh:reach:Absorber:2026-12-31",
+      "type": "fresh_budget",
+      "severity": "info",
+      "campaignId": "reach:Absorber",
+      "category": "gaming",
+      "title": "Fresh Budget: $8,500 Absorber Fortnite Campaign",
+      "message": "$7,507 remaining of $8,500 (11.7% used) · $1 per 1K views ($10 min, $500 max per video)",
+      "url": "https://reachclipping.com/Absorber",
+      "timestamp": "2026-12-31T09:35:36Z"
+    },
+    {
+      "id": "fresh:reach:CORE30k:2026-12-31",
+      "type": "fresh_budget",
+      "severity": "info",
+      "campaignId": "reach:CORE30k",
+      "category": "youtuber",
+      "title": "Fresh Budget: $30,000 CORE Pool Campaign",
+      "message": "$30,000 remaining of $30,000 (0.0% used) · $30,000 pool, split by share of approved views",
+      "url": "https://reachclipping.com/CORE30k",
+      "timestamp": "2026-12-31T09:35:36Z"
+    },
+    {
+      "id": "low:reach:MikiAgrawal:2026-12-31",
+      "type": "low_budget",
+      "severity": "warning",
+      "campaignId": "reach:MikiAgrawal",
+      "category": "podcast",
+      "title": "Low Budget Alert: $1,600 Mindful Podcast x Miki Agrawal Campaign",
+      "message": "Only $473 left (71.6% spent). Act fast or skip.",
+      "url": "https://reachclipping.com/MikiAgrawal",
+      "timestamp": "2026-12-31T09:35:36Z"
+    },
+    {
+      "id": "low:reach:DoubleCoverage:2026-12-31",
+      "type": "low_budget",
+      "severity": "warning",
+      "campaignId": "reach:DoubleCoverage",
+      "category": "youtuber",
+      "title": "Low Budget Alert: $5,000 Double Coverage x Shannon Briggs Clipping Campaign",
+      "message": "Only $16 left (99.7% spent). Act fast or skip.",
+      "url": "https://reachclipping.com/DoubleCoverage",
+      "timestamp": "2026-12-31T09:35:36Z"
+    },
+    {
+      "id": "fresh:reach:JasonTheWeen:2026-12-31",
+      "type": "fresh_budget",
+      "severity": "info",
+      "campaignId": "reach:JasonTheWeen",
+      "category": "youtuber",
+      "title": "Fresh Budget: $9,000 Jason Pool Campaign",
+      "message": "$9,000 remaining of $9,000 (0.0% used) · $9,000 pool, split by share of approved views",
+      "url": "https://reachclipping.com/JasonTheWeen",
+      "timestamp": "2026-12-31T09:35:36Z"
+    },
+    {
+      "id": "low:reach:ThreadGuy:2026-12-31",
+      "type": "low_budget",
+      "severity": "warning",
+      "campaignId": "reach:ThreadGuy",
+      "category": "podcast",
+      "title": "Low Budget Alert: $10,000 ThreadGuy Clipping Campaign",
+      "message": "Only $0 left (100.0% spent). Act fast or skip.",
+      "url": "https://reachclipping.com/ThreadGuy",
+      "timestamp": "2026-12-31T09:35:36Z"
+    }
+  ]
+}

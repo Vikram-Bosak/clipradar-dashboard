@@ -1,0 +1,760 @@
+#!/usr/bin/env python3
+"""
+Sync public campaign data and live budgets from reachclipping.com.
+Zero external dependencies (Python 3 stdlib only) — designed for GitHub Actions & GitHub Pages.
+"""
+
+from __future__ import annotations
+
+import html as html_lib
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT / "data"
+CAMPAIGNS_FILE = DATA_DIR / "campaigns.json"
+ALERTS_FILE = DATA_DIR / "alerts.json"
+
+BASE_URL = "https://reachclipping.com"
+USER_AGENT = "ClippingCommandCenter/1.0 (+github-pages-sync)"
+REQUEST_TIMEOUT = 15
+MAX_ENDED_ARCHIVE = 15
+MAX_ALERTS = 150
+
+# Auto-categorization rules (easy to customize!)
+CATEGORY_RULES: list[tuple[str, list[str]]] = [
+    ("podcast", [
+        "podcast", "mindful", "threadguy", "brez", "interview", "episode",
+        "talk show", "conversation", "clip the pod",
+    ]),
+    ("gaming", [
+        "fortnite", "gta", "gaming", "game", "roblox", "minecraft", "valorant",
+        "cod", "warzone", "call of duty", "fifa", "fc25", "fc26", "esports",
+        "clix", "jynxzi", "absorber", "ohnepixel", "caedrel", "sypherpk",
+        "nogla", "twitch", "kick",
+    ]),
+    ("logo", [
+        "logo", "watermark", "branding", "buffalo wild wings", "bww", "expedia",
+        "jbl", "tapcaps", "sponsor", "brand deal", "girlies cup", "product",
+        "app promo", "repost", "banner",
+    ]),
+    ("youtuber", [
+        "ishowspeed", "speed", "jasontheween", "jason", "yugi", "yusuf",
+        "yusuf7n", "lacy", "yourrage", "silky", "emiru", "marlon", "lanah",
+        "hamden sisters", "sisters", "youtuber", "creator", "vlog", "core",
+        "double coverage", "shannon briggs", "sean o'malley", "benavidez",
+        "tjr", "hunter vess", "pilat", "reach clipping",
+    ]),
+]
+
+
+def utc_now_iso() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def fetch_text(url: str) -> str:
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as resp:
+        return resp.read().decode("utf-8", errors="ignore")
+
+
+def fetch_json(url: str) -> dict[str, Any] | None:
+    try:
+        raw = fetch_text(url)
+        return json.loads(raw)
+    except (urllib.error.URLError, json.JSONDecodeError, TimeoutError):
+        return None
+
+
+def strip_tags(fragment: str) -> str:
+    cleaned = re.sub(r"<(script|style|svg|noscript)[^>]*>.*?</\1>", " ", fragment, flags=re.S | re.I)
+    cleaned = re.sub(r"<br\s*/?>", "\n", cleaned, flags=re.I)
+    cleaned = re.sub(r"</(p|li|tr|div|h[1-6])>", "\n", cleaned, flags=re.I)
+    cleaned = re.sub(r"<[^>]+>", " ", cleaned)
+    cleaned = html_lib.unescape(cleaned)
+    lines = []
+    for line in cleaned.splitlines():
+        line = re.sub(r"\s+", " ", line).strip()
+        if line:
+            lines.append(line)
+    return "\n".join(lines)
+
+
+def extract_section(page_html: str, section_id: str) -> str:
+    pattern = rf'<section[^>]+id="{re.escape(section_id)}"[^>]*>(.*?)</section>'
+    m = re.search(pattern, page_html, flags=re.S | re.I)
+    return m.group(1) if m else ""
+
+
+def extract_list_items(section_html: str) -> list[str]:
+    items = []
+    for m in re.finditer(r"<li[^>]*>(.*?)</li>", section_html, flags=re.S | re.I):
+        text = " ".join(strip_tags(m.group(1)).split())
+        if text:
+            items.append(text)
+    return items
+
+
+def extract_links(section_html: str) -> list[dict[str, str]]:
+    links = []
+    seen = set()
+    for m in re.finditer(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', section_html, flags=re.S | re.I):
+        href = html_lib.unescape(m.group(1)).strip()
+        if not href.startswith("http"):
+            continue
+        if href in seen:
+            continue
+        label = " ".join(strip_tags(m.group(2)).split())
+        if not label or "reachclipping.com" in href or "fonts." in href:
+            continue
+        seen.add(href)
+        links.append({"label": label[:80], "url": href})
+    return links
+
+
+def parse_money(text: str) -> float | None:
+    if not text:
+        return None
+    m = re.search(r"\$\s*([\d,]+(?:\.\d+)?)", text)
+    if not m:
+        return None
+    try:
+        return float(m.group(1).replace(",", ""))
+    except ValueError:
+        return None
+
+
+def parse_int(text: str) -> int | None:
+    if not text:
+        return None
+    m = re.search(r"([\d,]+)", text)
+    if not m:
+        return None
+    try:
+        return int(m.group(1).replace(",", ""))
+    except ValueError:
+        return None
+
+
+def parse_platforms(text: str) -> list[str]:
+    lower = text.lower()
+    found = []
+    if "tiktok" in lower:
+        found.append("TikTok")
+    if "instagram" in lower or "reels" in lower:
+        found.append("Instagram")
+    if "youtube" in lower or "shorts" in lower:
+        found.append("YouTube")
+    if re.search(r"\bx\b|twitter", lower):
+        found.append("X")
+    return found
+
+
+def detect_logo_rule(full_text: str) -> str:
+    lower = full_text.lower()
+    if re.search(r"logos?\s+(?:of any kind\s+)?(?:are|is)\s+(?:not\s+allowed|prohibited|banned)|no\s+logos?\s+allowed|without\s+logos?", lower):
+        return "banned"
+    if re.search(r"must\s+include\s+(?:the\s+)?logo|logo\s+required|include\s+(?:our|the|brand)\s+logo|watermark\s+required|place\s+(?:the\s+)?logo|keep\s+(?:the\s+)?logo|logo\s+overlay|display\s+(?:the\s+)?logo", lower):
+        return "required"
+    if re.search(r"logo\s+(?:is\s+)?allowed|logos?\s+allowed|optional\s+logo|can\s+use\s+(?:the\s+)?logo", lower):
+        return "allowed"
+    return "unspecified"
+
+
+def detect_deal_type(title: str, pay_text: str, full_text: str) -> str:
+    blob = f"{title} {pay_text}".lower()
+    if "pool" in blob:
+        return "pool"
+    if "per 1k" in blob or "per view" in blob or "cpm" in blob or "/1k" in blob:
+        return "per_view"
+    if "pool" in full_text[:1200].lower():
+        return "pool"
+    return "per_view"
+
+
+def detect_categories(slug: str, title: str, creator: str, summary_text: str, logo_rule: str) -> tuple[str, list[str]]:
+    primary_blob = f"{slug} {title} {creator}".lower()
+    secondary_blob = f"{primary_blob} {summary_text[:1000]}".lower()
+
+    matched: list[str] = []
+
+    if logo_rule == "required":
+        matched.append("logo")
+
+    for cat, keywords in CATEGORY_RULES:
+        for kw in keywords:
+            if re.search(rf"\b{re.escape(kw)}\b", primary_blob):
+                if cat not in matched:
+                    matched.append(cat)
+                break
+
+    if not matched:
+        for cat, keywords in CATEGORY_RULES:
+            for kw in keywords:
+                if re.search(rf"\b{re.escape(kw)}\b", secondary_blob):
+                    if cat not in matched:
+                        matched.append(cat)
+                    break
+
+    # Specific priority ordering for primary category so Podcast / Logo / Gaming stand out clearly
+    if "podcast" in matched:
+        primary = "podcast"
+    elif "logo" in matched and (logo_rule == "required" or any(k in primary_blob for k in ("buffalo wild wings", "bww", "expedia", "jbl", "tapcaps", "girlies cup", "reach"))):
+        primary = "logo"
+    elif "gaming" in matched and any(k in primary_blob for k in ("fortnite", "gta", "gaming", "game", "roblox", "minecraft", "valorant", "jynxzi", "absorber", "clix", "sypherpk", "ohnepixel")):
+        primary = "gaming"
+    elif "youtuber" in matched:
+        primary = "youtuber"
+    elif matched:
+        primary = matched[0]
+    else:
+        primary = "other"
+        matched = ["other"]
+
+    # Ensure primary is first
+    ordered = [primary] + [c for c in matched if c != primary]
+    return primary, ordered
+
+
+def extract_hashtags(text: str) -> list[str]:
+    tags = []
+    seen = set()
+    for m in re.finditer(r"(?<![&\w])#([A-Za-z0-9_]{2,40})", text):
+        tag = f"#{m.group(1)}"
+        low = tag.lower()
+        if low in ("#fff", "#000", "#158af3"):
+            continue
+        if low not in seen:
+            seen.add(low)
+            tags.append(tag)
+    return tags[:10]
+
+
+def extract_submit_window(text: str) -> str:
+    m = re.search(r"within\s+(\d+\s*(?:minutes?|mins?|hours?|hrs?))\s+of\s+posting", text, flags=re.I)
+    return m.group(1) if m else ""
+
+
+def extract_duration(text: str) -> str:
+    m = re.search(r"(\d+\s*(?:to|-|–)\s*\d+\s*seconds?|\d+\+?\s*seconds?\s*(?:minimum|min|max)?)", text, flags=re.I)
+    return m.group(1).strip() if m else ""
+
+
+def extract_audience(text: str) -> str:
+    m = re.search(r"(?:at\s+least\s+)?(\d+%\s+(?:native\s+)?(?:english[- ]speaking|usa|us|tier[- ]?1|uk|english)[^.\n]{0,60})", text, flags=re.I)
+    return m.group(1).strip().rstrip(".,") if m else ""
+
+
+def extract_red_flags(items: list[str], final_rules: list[str]) -> list[str]:
+    keywords = (
+        "not allowed", "cannot", "no ", "rejected", "one strike", "permanent",
+        "botting", "ai-generated", "ai generated", "banned", "manipulated",
+        "negative light", "rage-bait", "out-of-context", "medical", "criticize",
+        "logo", "repost", "collab", "50%", "30 minutes", "must not", "misleading",
+    )
+    flags = []
+    seen = set()
+    for line in items + final_rules:
+        low = line.lower()
+        if any(k in low for k in keywords) and len(line) <= 220:
+            if line not in seen:
+                seen.add(line)
+                flags.append(line)
+    return flags[:10]
+
+
+def parse_directory() -> list[dict[str, Any]]:
+    page_html = fetch_text(f"{BASE_URL}/campaigns")
+    entries: list[dict[str, Any]] = []
+    seen: set[str] = set()
+
+    # Capture card links in order (live campaigns first, then ended)
+    for m in re.finditer(r'<a[^>]+href="(/[A-Za-z0-9_-]+)"[^>]*>(.*?)</a>', page_html, flags=re.S | re.I):
+        path = m.group(1)
+        slug = path.lstrip("/")
+        if slug in seen or slug.lower() in ("campaigns", "about", "contact", "terms", "privacy", "faq", "discord", "whop"):
+            continue
+        raw_card = m.group(2)
+        text = " ".join(strip_tags(raw_card).split())
+        if len(text) < 15:
+            continue
+        # Must look like a campaign card (has MVR, budget, pool, per 1K, Live, or Ended)
+        if not re.search(r"\b(Live|Ended|MVR|budget|pool|per 1K|Per view)\b", text, flags=re.I):
+            continue
+        seen.add(slug)
+        is_live = bool(re.search(r"^Live\b", text))
+        is_ended = bool(re.search(r"\bEnded\b", text))
+        status = "live" if (is_live and not is_ended) else "ended"
+
+        # Try extracting MVR and budget from card text
+        mvr = None
+        m_mvr = re.search(r"([\d,]+)\s*MVR", text, flags=re.I)
+        if m_mvr:
+            mvr = int(m_mvr.group(1).replace(",", ""))
+
+        budget_hint = None
+        m_bud = re.search(r"\$\s*([\d,]+(?:\.\d+)?)\s*(?:budget|pool)", text, flags=re.I)
+        if m_bud:
+            budget_hint = float(m_bud.group(1).replace(",", ""))
+
+        # Extract title loosely
+        title_clean = re.sub(r"^Live\s+", "", text)
+        title_clean = re.sub(r"\s*[\d,]+\s*MVR.*$", "", title_clean).strip()
+        title_clean = re.sub(r"\s*Ended\s*·.*$", "", title_clean).strip()
+
+        entries.append({
+            "slug": slug,
+            "url": f"{BASE_URL}/{slug}",
+            "status": status,
+            "cardText": text,
+            "cardTitle": title_clean,
+            "mvrHint": mvr,
+            "budgetHint": budget_hint,
+        })
+
+    # Also cross-check JSON-LD ItemList for canonical names
+    for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', page_html, flags=re.S | re.I):
+        try:
+            payload = json.loads(m.group(1))
+        except json.JSONDecodeError:
+            continue
+        for g in payload.get("@graph", []):
+            items = g.get("mainEntity", {}).get("itemListElement", [])
+            for item in items:
+                url = item.get("url", "")
+                slug = url.rstrip("/").split("/")[-1]
+                for entry in entries:
+                    if entry["slug"] == slug:
+                        entry["canonicalName"] = item.get("name", "")
+    return entries
+
+
+def parse_campaign_page(entry: dict[str, Any]) -> dict[str, Any]:
+    slug = entry["slug"]
+    url = entry["url"]
+    page_html = fetch_text(url)
+
+    # Title
+    m_h1 = re.search(r"<h1[^>]*>(.*?)</h1>", page_html, flags=re.S | re.I)
+    title = " ".join(strip_tags(m_h1.group(1)).split()) if m_h1 else (entry.get("canonicalName") or entry["cardTitle"])
+
+    # Meta description
+    m_desc = re.search(r'<meta[^>]+name="description"[^>]+content="([^"]*)"', page_html, flags=re.I)
+    meta_desc = html_lib.unescape(m_desc.group(1)).strip() if m_desc else ""
+
+    # Thumbnail
+    m_img = re.search(r'<meta[^>]+property="og:image"[^>]+content="([^"]+)"', page_html, flags=re.I)
+    thumbnail = html_lib.unescape(m_img.group(1)).strip() if m_img else ""
+
+    # Creator / Eyebrow ("A Reach Campaign · Powered by X")
+    m_eye = re.search(r"Powered by\s+([^<\n]+)", page_html, flags=re.I)
+    creator = html_lib.unescape(m_eye.group(1)).strip() if m_eye else ""
+
+    # Sections
+    summary_html = extract_section(page_html, "campaign-summary")
+    req_html = extract_section(page_html, "requirements")
+    res_html = extract_section(page_html, "resources")
+    get_paid_html = extract_section(page_html, "get-paid")
+    acct_html = extract_section(page_html, "account-creation")
+    usa_html = extract_section(page_html, "targeting-usa")
+    final_html = extract_section(page_html, "final-rules")
+    faq_html = extract_section(page_html, "campaign-faq")
+
+    summary_text = strip_tags(summary_html)
+    req_text = strip_tags(req_html)
+    final_text = strip_tags(final_html)
+    get_paid_text = strip_tags(get_paid_html)
+    usa_text = strip_tags(usa_html)
+    acct_text = strip_tags(acct_html)
+    full_text = "\n".join([title, meta_desc, summary_text, req_text, final_text, get_paid_text, usa_text, acct_text])
+
+    # Summary key/value extraction
+    pay_line = ""
+    m_pay = re.search(r"Pay\s*\n([^\n]+)", summary_text, flags=re.I)
+    if m_pay:
+        pay_line = m_pay.group(1).strip()
+    elif meta_desc:
+        m_pm = re.search(r"(\$[\d.]+\s*per\s*1K\s*views)", meta_desc, flags=re.I)
+        if m_pm:
+            pay_line = m_pm.group(1)
+
+    cpm = parse_money(pay_line) if ("1k" in pay_line.lower() or "per view" in pay_line.lower()) else None
+    min_payout = None
+    max_payout = None
+    m_min = re.search(r"\$\s*([\d,]+(?:\.\d+)?)\s*min", pay_line, flags=re.I)
+    if m_min:
+        min_payout = float(m_min.group(1).replace(",", ""))
+    m_max = re.search(r"\$\s*([\d,]+(?:\.\d+)?)\s*max", pay_line, flags=re.I)
+    if m_max:
+        max_payout = float(m_max.group(1).replace(",", ""))
+
+    budget_summary = None
+    m_bs = re.search(r"Budget\s*\n([^\n]+)", summary_text, flags=re.I)
+    if m_bs:
+        budget_summary = parse_money(m_bs.group(1))
+    if budget_summary is None:
+        budget_summary = entry.get("budgetHint") or parse_money(title)
+
+    mvr = None
+    m_mvr = re.search(r"Minimum views\s*\n([^\n]+)", summary_text, flags=re.I)
+    if m_mvr:
+        mvr = parse_int(m_mvr.group(1))
+    if mvr is None:
+        mvr = entry.get("mvrHint")
+
+    platforms_line = ""
+    m_pl = re.search(r"Platforms\s*\n([^\n]+)", summary_text, flags=re.I)
+    if m_pl:
+        platforms_line = m_pl.group(1)
+    platforms = parse_platforms(platforms_line or full_text)
+
+    # Requirements, hooks, red flags
+    req_items = extract_list_items(req_html)
+    final_items = extract_list_items(final_html)
+
+    # Split "What to look for" hooks if present
+    requirements = []
+    hooks = []
+    hooks_marker = re.search(r"What to look for:?(.*)$", req_html, flags=re.S | re.I)
+    if hooks_marker:
+        before_hooks = req_html[: hooks_marker.start()]
+        requirements = extract_list_items(before_hooks)
+        hooks = extract_list_items(hooks_marker.group(1))
+    else:
+        requirements = req_items
+
+    # Resources & action links
+    resources = extract_links(res_html)
+    whop_url = ""
+    discord_url = ""
+    for m in re.finditer(r'href="(https://(?:whop\.com|discord\.gg)/[^"]+)"', page_html, flags=re.I):
+        href = html_lib.unescape(m.group(1))
+        if "whop.com" in href and not whop_url:
+            whop_url = href
+        if "discord.gg" in href and not discord_url:
+            discord_url = href
+
+    # Live status check directly on campaign page
+    is_live_page = bool(re.search(r"status\s*!==\s*'live'|class=\"[^\"]*status[^\"]*\"[^>]*>\s*Live\s*<", page_html, flags=re.I))
+    status = entry["status"]
+    if re.search(r"\bCampaign\s+Ended\b|data-status=\"ended\"|>\s*Ended\s*<", page_html, flags=re.I):
+        status = "ended"
+    elif is_live_page and status != "ended":
+        status = "live"
+
+    # Fetch live budget API for live campaigns (and mark ended campaigns cleanly)
+    budget_data = fetch_json(f"{BASE_URL}/api/budget/{slug}") if status == "live" else None
+    budget_total = float(budget_data.get("budget")) if (budget_data and budget_data.get("budget") is not None) else (budget_summary or 0.0)
+    if status == "ended" and budget_data is None:
+        budget_spent = budget_total
+        budget_remaining = 0.0
+        spent_pct = 100.0 if budget_total > 0 else 0.0
+    else:
+        budget_spent = float(budget_data.get("spent")) if (budget_data and budget_data.get("spent") is not None) else 0.0
+        budget_remaining = max(0.0, round(budget_total - budget_spent, 2))
+        spent_pct = round(min(100.0, (budget_spent / budget_total) * 100.0), 1) if budget_total > 0 else 0.0
+    budget_updated = (budget_data or {}).get("updatedAt", "")
+
+    if not pay_line:
+        m_card_pay = re.search(r"Ended\s*·\s*(.+)$", entry.get("cardText", ""), flags=re.I)
+        if m_card_pay:
+            pay_line = m_card_pay.group(1).strip()
+            if "1k" in pay_line.lower() and cpm is None:
+                cpm = parse_money(pay_line)
+
+    deal_type = detect_deal_type(title, pay_line, full_text)
+    logo_rule = detect_logo_rule(full_text)
+    primary_category, categories = detect_categories(slug, title, creator, summary_text, logo_rule)
+    hashtags = extract_hashtags(req_text + "\n" + full_text[:2500])
+    submit_window = extract_submit_window(full_text)
+    duration = extract_duration(req_text)
+    audience = extract_audience(req_text + "\n" + usa_text)
+    red_flags = extract_red_flags(requirements, final_items)
+
+    # Extract concise aspect ratio & caption rules
+    aspect_ratio = "9:16" if "9:16" in req_text else ""
+    captions_required = bool(re.search(r"(burned[- ]in|on[- ]screen|auto)?\s*captions?", req_text, flags=re.I))
+
+    return {
+        "id": f"reach:{slug}",
+        "slug": slug,
+        "source": "reachclipping",
+        "sourceName": "Reach Clipping",
+        "title": title,
+        "creator": creator or slug,
+        "status": status,
+        "dealType": deal_type,
+        "primaryCategory": primary_category,
+        "categories": categories,
+        "url": url,
+        "whopUrl": whop_url,
+        "discordUrl": discord_url,
+        "thumbnail": thumbnail,
+        "payLabel": pay_line or ("Pool split by views" if deal_type == "pool" else "Per view"),
+        "cpm": cpm,
+        "minPayout": min_payout,
+        "maxPayout": max_payout,
+        "mvr": mvr,
+        "budget": {
+            "total": round(budget_total, 2),
+            "spent": round(budget_spent, 2),
+            "remaining": budget_remaining,
+            "spentPct": spent_pct,
+            "currency": (budget_data or {}).get("currency", "USD"),
+            "hasLiveApi": budget_data is not None,
+            "source": (budget_data or {}).get("source", ""),
+            "updatedAt": budget_updated,
+        },
+        "platforms": platforms,
+        "logoRule": logo_rule,
+        "aspectRatio": aspect_ratio,
+        "duration": duration,
+        "captionsRequired": captions_required,
+        "submitWindow": submit_window,
+        "audienceReq": audience,
+        "hashtags": hashtags,
+        "requirements": requirements[:18],
+        "finalRules": final_items[:10],
+        "redFlags": red_flags,
+        "hooks": hooks[:10],
+        "resources": resources[:12],
+        "summary": meta_desc,
+        "faq": " ".join(strip_tags(faq_html).split())[:350],
+    }
+
+
+def load_json(path: Path, default: Any) -> Any:
+    if not path.exists():
+        return default
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return default
+
+
+def build_alerts(
+    prev_map: dict[str, dict[str, Any]],
+    current: list[dict[str, Any]],
+    now_iso: str,
+    existing_alerts: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    new_alerts: list[dict[str, Any]] = []
+    first_run = len(prev_map) == 0
+
+    for c in current:
+        cid = c["id"]
+        old = prev_map.get(cid)
+        b = c["budget"]
+
+        # New live campaign detected
+        if c["status"] == "live" and old is None:
+            if first_run:
+                # On initial seed, highlight top fresh live campaigns and low-budget warnings
+                if b["total"] >= 5000 and b["spentPct"] < 50:
+                    new_alerts.append({
+                        "id": f"fresh:{cid}:{now_iso[:10]}",
+                        "type": "fresh_budget",
+                        "severity": "info",
+                        "campaignId": cid,
+                        "category": c["primaryCategory"],
+                        "title": f"Fresh Budget: {c['title']}",
+                        "message": f"${b['remaining']:,.0f} remaining of ${b['total']:,.0f} ({b['spentPct']}% used) · {c['payLabel']}",
+                        "url": c["url"],
+                        "timestamp": now_iso,
+                    })
+                elif b["spentPct"] >= 70:
+                    new_alerts.append({
+                        "id": f"low:{cid}:{now_iso[:10]}",
+                        "type": "low_budget",
+                        "severity": "warning",
+                        "campaignId": cid,
+                        "category": c["primaryCategory"],
+                        "title": f"Low Budget Alert: {c['title']}",
+                        "message": f"Only ${b['remaining']:,.0f} left ({b['spentPct']}% spent). Act fast or skip.",
+                        "url": c["url"],
+                        "timestamp": now_iso,
+                    })
+            else:
+                new_alerts.append({
+                    "id": f"new:{cid}:{now_iso}",
+                    "type": "new_campaign",
+                    "severity": "high",
+                    "campaignId": cid,
+                    "category": c["primaryCategory"],
+                    "title": f"NEW Campaign in {c['primaryCategory'].upper()}: {c['title']}",
+                    "message": f"Budget ${b['total']:,.0f} · {c['payLabel']} · {', '.join(c['platforms']) or 'Multi-platform'}",
+                    "url": c["url"],
+                    "timestamp": now_iso,
+                })
+            continue
+
+        if old is None:
+            continue
+
+        # Status change live -> ended
+        if old.get("status") == "live" and c["status"] == "ended":
+            new_alerts.append({
+                "id": f"ended:{cid}:{now_iso}",
+                "type": "ended",
+                "severity": "neutral",
+                "campaignId": cid,
+                "category": c["primaryCategory"],
+                "title": f"Campaign Ended: {c['title']}",
+                "message": "Moved from Live to Archive.",
+                "url": c["url"],
+                "timestamp": now_iso,
+            })
+
+        # Budget crossed 70% or 90% threshold
+        if c["status"] == "live" and b["total"] > 0:
+            old_pct = float((old.get("budget") or {}).get("spentPct", 0))
+            if old_pct < 90 <= b["spentPct"]:
+                new_alerts.append({
+                    "id": f"crit:{cid}:{now_iso}",
+                    "type": "critical_budget",
+                    "severity": "danger",
+                    "campaignId": cid,
+                    "category": c["primaryCategory"],
+                    "title": f"90%+ Spent: {c['title']}",
+                    "message": f"Only ${b['remaining']:,.0f} left out of ${b['total']:,.0f} ({b['spentPct']}% used).",
+                    "url": c["url"],
+                    "timestamp": now_iso,
+                })
+            elif old_pct < 70 <= b["spentPct"]:
+                new_alerts.append({
+                    "id": f"low:{cid}:{now_iso}",
+                    "type": "low_budget",
+                    "severity": "warning",
+                    "campaignId": cid,
+                    "category": c["primaryCategory"],
+                    "title": f"70%+ Spent: {c['title']}",
+                    "message": f"${b['remaining']:,.0f} remaining out of ${b['total']:,.0f} ({b['spentPct']}% used).",
+                    "url": c["url"],
+                    "timestamp": now_iso,
+                })
+
+            # Budget topped up (increased by >= $100)
+            old_total = float((old.get("budget") or {}).get("total", 0))
+            if b["total"] - old_total >= 100:
+                new_alerts.append({
+                    "id": f"topup:{cid}:{now_iso}",
+                    "type": "budget_increase",
+                    "severity": "high",
+                    "campaignId": cid,
+                    "category": c["primaryCategory"],
+                    "title": f"Budget Top-Up: {c['title']}",
+                    "message": f"Budget raised from ${old_total:,.0f} to ${b['total']:,.0f}!",
+                    "url": c["url"],
+                    "timestamp": now_iso,
+                })
+
+    if first_run:
+        live_count = sum(1 for c in current if c["status"] == "live")
+        new_alerts.insert(0, {
+            "id": f"init:{now_iso[:10]}",
+            "type": "system",
+            "severity": "high",
+            "campaignId": "",
+            "category": "all",
+            "title": f"Live Sync Active: {live_count} Active Campaigns Loaded",
+            "message": "Auto-categorized into Podcast, Logo/Brand, Gaming/GTA & YouTubers/Streamers.",
+            "url": f"{BASE_URL}/campaigns",
+            "timestamp": now_iso,
+        })
+
+    # Deduplicate by id, newest first
+    merged = new_alerts + existing_alerts
+    deduped = []
+    seen = set()
+    for a in merged:
+        aid = a.get("id")
+        if aid in seen:
+            continue
+        seen.add(aid)
+        deduped.append(a)
+    return deduped[:MAX_ALERTS]
+
+
+def main() -> int:
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    now_iso = utc_now_iso()
+
+    prev_payload = load_json(CAMPAIGNS_FILE, {"campaigns": []})
+    prev_map = {c["id"]: c for c in prev_payload.get("campaigns", [])}
+    existing_alerts = load_json(ALERTS_FILE, {"alerts": []}).get("alerts", [])
+
+    print(f"[{now_iso}] Fetching Reach Clipping directory...")
+    directory = parse_directory()
+    live_entries = [e for e in directory if e["status"] == "live"]
+    ended_entries = [e for e in directory if e["status"] == "ended"][:MAX_ENDED_ARCHIVE]
+    selected = live_entries + ended_entries
+    print(f"Found {len(live_entries)} live and {len(ended_entries)} archived campaigns to sync.")
+
+    campaigns: list[dict[str, Any]] = []
+    errors = 0
+    for idx, entry in enumerate(selected, 1):
+        try:
+            item = parse_campaign_page(entry)
+            prev = prev_map.get(item["id"])
+            item["firstSeenAt"] = prev.get("firstSeenAt", now_iso) if prev else now_iso
+            item["lastSyncedAt"] = now_iso
+            item["isNew"] = (prev is None) if len(prev_map) > 0 else False
+            campaigns.append(item)
+            print(
+                f"  [{idx}/{len(selected)}] {item['status'].upper():5s} | "
+                f"{item['primaryCategory']:8s} | {item['logoRule']:11s} | "
+                f"${item['budget']['remaining']:>8,.0f} left | {item['slug']}"
+            )
+        except Exception as exc:
+            errors += 1
+            print(f"  [{idx}/{len(selected)}] ERROR {entry['slug']}: {exc}", file=sys.stderr)
+            prev = prev_map.get(f"reach:{entry['slug']}")
+            if prev:
+                campaigns.append(prev)
+
+    if not campaigns:
+        print("No campaigns fetched; keeping existing files.", file=sys.stderr)
+        return 1
+
+    # Compute summary stats
+    live = [c for c in campaigns if c["status"] == "live"]
+    category_counts: dict[str, int] = {}
+    for c in live:
+        cat = c["primaryCategory"]
+        category_counts[cat] = category_counts.get(cat, 0) + 1
+
+    alerts = build_alerts(prev_map, campaigns, now_iso, existing_alerts)
+
+    output = {
+        "updatedAt": now_iso,
+        "source": f"{BASE_URL}/campaigns",
+        "stats": {
+            "liveCount": len(live),
+            "endedCount": sum(1 for c in campaigns if c["status"] == "ended"),
+            "totalLiveBudget": round(sum(c["budget"]["total"] for c in live), 2),
+            "totalLiveRemaining": round(sum(c["budget"]["remaining"] for c in live), 2),
+            "categoryCounts": category_counts,
+            "syncErrors": errors,
+        },
+        "campaigns": campaigns,
+    }
+
+    CAMPAIGNS_FILE.write_text(json.dumps(output, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    ALERTS_FILE.write_text(
+        json.dumps({"updatedAt": now_iso, "alerts": alerts}, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+
+    print(f"Saved {len(campaigns)} campaigns to {CAMPAIGNS_FILE} and {len(alerts)} alerts to {ALERTS_FILE}.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
