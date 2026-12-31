@@ -20,7 +20,7 @@
         <div class="brand-logo" aria-hidden="true">CR</div>
         <div>
           <h1>ClipRadar <span class="badge-live" id="syncBadge">LIVE SYNC</span></h1>
-          <p class="subtitle">Podcast · Logo/Brand · Gaming/GTA · YouTubers &amp; Streamers</p>
+          <p class="subtitle">Reach Clipping + Clip Farm (Content Rewards) · Podcast · Logo/Watermark · Gaming · Sports · Music · Reposting</p>
         </div>
       </div>
 
@@ -116,14 +116,31 @@
         </div>
 
         <div class="filter-row">
+          <select id="filterSource" aria-label="Hub Source">
+            <option value="all">Hub: सभी (Reach + Clip Farm)</option>
+            <option value="clipfarm">🟠 Clip Farm (Content Rewards)</option>
+            <option value="reachclipping">🔵 Reach Clipping</option>
+            <option value="manual">🟣 Manual Entry</option>
+          </select>
+
           <select id="filterStatus" aria-label="Status">
             <option value="live">Status: सिर्फ़ Live</option>
             <option value="all">Status: Live + पुरानें (Archive)</option>
             <option value="ended">Status: सिर्फ़ खत्म हुए (Ended)</option>
           </select>
 
+          <select id="filterFormat" aria-label="Campaign Format">
+            <option value="all">Format: सभी Types</option>
+            <option value="clipping">✂️ Clipping</option>
+            <option value="watermark">🏷️ Watermark / Logo</option>
+            <option value="reposting">🔁 Reposting</option>
+            <option value="music">🎵 Song / Music</option>
+            <option value="edits">✨ Aura Edits</option>
+            <option value="pool">🏆 Pool Split</option>
+          </select>
+
           <select id="filterDealType" aria-label="Deal Type">
-            <option value="all">Deal: सभी Type</option>
+            <option value="all">Deal: Per-View + Pool</option>
             <option value="per_view">Per-View (CPM)</option>
             <option value="pool">Pool Split (हिस्सा)</option>
           </select>
@@ -134,13 +151,20 @@
             <option value="Instagram">Instagram Reels</option>
             <option value="YouTube">YouTube Shorts</option>
             <option value="X">X (Twitter)</option>
+            <option value="Facebook">Facebook</option>
           </select>
 
           <select id="filterLogo" aria-label="Logo Rule">
             <option value="all">Logo नियम: सभी</option>
-            <option value="allowed_or_req">Logo Allowed / ज़रूरी</option>
+            <option value="allowed_or_req">🏷️ Watermark / Logo ज़रूरी</option>
             <option value="banned">🚫 Logo मना है (No Logo)</option>
             <option value="unspecified">साफ़ नहीं लिखा (Unspecified)</option>
+          </select>
+
+          <select id="filterApp" aria-label="Application">
+            <option value="all">Join: सभी</option>
+            <option value="direct">⚡ Direct Join (No Apply)</option>
+            <option value="apply">📝 Apply ज़रूरी</option>
           </select>
 
           <select id="filterBudget" aria-label="Budget Health">
@@ -157,6 +181,7 @@
             <option value="freshness">Sort: सबसे Fresh (% कम खर्च)</option>
             <option value="cpm_desc">Sort: सबसे ज़्यादा CPM ($/1K)</option>
             <option value="budget_desc">Sort: सबसे बड़ा Total Budget</option>
+            <option value="creators_asc">Sort: सबसे कम Competition (Clippers)</option>
             <option value="mvr_asc">Sort: सबसे कम Min Views (MVR)</option>
             <option value="newest">Sort: सबसे नया आया हुआ</option>
           </select>
@@ -200,9 +225,13 @@
           <select id="cfCategory" aria-label="Category">
             <option value="all">Niche: सभी</option>
             <option value="podcast">🎙️ Podcast</option>
-            <option value="logo">🏷️ Logo / Brand</option>
+            <option value="logo">🏷️ Logo / Watermark / Brand</option>
             <option value="gaming">🎮 Gaming / GTA</option>
             <option value="youtuber">📺 YouTubers &amp; Streamers</option>
+            <option value="sports">🏀 Sports &amp; MMA</option>
+            <option value="music">🎵 Music / Song &amp; Edits</option>
+            <option value="reposting">🔁 Reposting</option>
+            <option value="business">💼 Business &amp; Finance</option>
           </select>
           <select id="cfKind" aria-label="Video Type">
             <option value="all">Type: सभी Videos</option>
@@ -268,9 +297,13 @@
           <input type="text" id="clipCampaign" placeholder="Campaign का नाम (जैसे Miki Agrawal)" required />
           <select id="clipCategory">
             <option value="podcast">🎙️ Podcast</option>
-            <option value="logo">🏷️ Logo / Brand</option>
+            <option value="logo">🏷️ Logo / Watermark</option>
             <option value="gaming">🎮 Gaming / GTA</option>
             <option value="youtuber">📺 YouTubers / Streamers</option>
+            <option value="sports">🏀 Sports &amp; MMA</option>
+            <option value="music">🎵 Music &amp; Edits</option>
+            <option value="reposting">🔁 Reposting</option>
+            <option value="business">💼 Business &amp; Finance</option>
             <option value="other">📦 Other</option>
           </select>
           <select id="clipPlatform">
@@ -403,9 +436,13 @@
         <label>Category *
           <select id="mcCategory">
             <option value="podcast">🎙️ Podcast</option>
-            <option value="logo">🏷️ Logo / Brand</option>
+            <option value="logo">🏷️ Logo / Watermark</option>
             <option value="gaming">🎮 Gaming / GTA</option>
             <option value="youtuber">📺 YouTubers / Streamers</option>
+            <option value="sports">🏀 Sports &amp; MMA</option>
+            <option value="music">🎵 Music &amp; Edits</option>
+            <option value="reposting">🔁 Reposting</option>
+            <option value="business">💼 Business &amp; Finance</option>
             <option value="other">📦 Other</option>
           </select>
         </label>

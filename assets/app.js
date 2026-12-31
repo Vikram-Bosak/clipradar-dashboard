@@ -4,10 +4,23 @@
   const CATEGORY_META = {
     all: { label: "सभी Campaigns", icon: "🌐", cls: "cat-other" },
     podcast: { label: "Podcast", icon: "🎙️", cls: "cat-podcast" },
-    logo: { label: "Logo / Brand", icon: "🏷️", cls: "cat-logo" },
+    logo: { label: "Logo / Watermark", icon: "🏷️", cls: "cat-logo" },
     gaming: { label: "Gaming / GTA", icon: "🎮", cls: "cat-gaming" },
     youtuber: { label: "YouTubers & Streamers", icon: "📺", cls: "cat-youtuber" },
+    sports: { label: "Sports & MMA", icon: "🏀", cls: "cat-sports" },
+    music: { label: "Music & Edits", icon: "🎵", cls: "cat-music" },
+    reposting: { label: "Reposting", icon: "🔁", cls: "cat-reposting" },
+    business: { label: "Business & Finance", icon: "💼", cls: "cat-business" },
     other: { label: "Other", icon: "📦", cls: "cat-other" },
+  };
+
+  const FORMAT_LABELS = {
+    clipping: "✂️ Clipping",
+    watermark: "🏷️ Watermark",
+    reposting: "🔁 Reposting",
+    music: "🎵 Song/Music",
+    edits: "✨ Aura Edits",
+    pool: "🏆 Pool",
   };
 
   const STORE_KEYS = {
@@ -477,8 +490,14 @@
 
   function renderCategories() {
     const statusMode = $("filterStatus").value;
-    const pool = getAllCampaigns().filter((c) => statusMode === "all" || c.status === statusMode);
-    const counts = { all: pool.length, podcast: 0, logo: 0, gaming: 0, youtuber: 0, other: 0 };
+    const sourceMode = $("filterSource")?.value || "all";
+    const pool = getAllCampaigns().filter((c) => {
+      if (statusMode !== "all" && c.status !== statusMode) return false;
+      if (sourceMode !== "all" && c.source !== sourceMode) return false;
+      return true;
+    });
+    const counts = { all: pool.length };
+    Object.keys(CATEGORY_META).forEach((k) => { if (k !== "all") counts[k] = 0; });
 
     for (const c of pool) {
       const cats = Array.isArray(c.categories) && c.categories.length ? c.categories : [c.primaryCategory || "other"];
@@ -488,6 +507,7 @@
     }
 
     $("categoryBar").innerHTML = Object.keys(CATEGORY_META)
+      .filter((key) => key === "all" || counts[key] > 0 || ["podcast", "logo", "gaming", "youtuber", "sports", "music", "reposting"].includes(key))
       .map((key) => {
         const meta = CATEGORY_META[key];
         const active = state.activeCategory === key ? "active" : "";
@@ -506,15 +526,20 @@
 
   function getFilteredCampaigns() {
     const q = $("searchInput").value.trim().toLowerCase();
+    const sourceMode = $("filterSource")?.value || "all";
     const statusMode = $("filterStatus").value;
+    const formatMode = $("filterFormat")?.value || "all";
     const dealType = $("filterDealType").value;
     const platform = $("filterPlatform").value;
     const logoRule = $("filterLogo").value;
+    const appMode = $("filterApp")?.value || "all";
     const budgetFilter = $("filterBudget").value;
     const sortBy = $("sortBy").value;
 
     let list = getAllCampaigns().filter((c) => {
+      if (sourceMode !== "all" && c.source !== sourceMode) return false;
       if (statusMode !== "all" && c.status !== statusMode) return false;
+      if (formatMode !== "all" && (c.campaignFormat || (c.dealType === "pool" ? "pool" : "clipping")) !== formatMode) return false;
 
       if (state.activeCategory !== "all") {
         const cats = c.categories || [c.primaryCategory];
@@ -528,6 +553,9 @@
       if (logoRule === "banned" && c.logoRule !== "banned") return false;
       if (logoRule === "unspecified" && c.logoRule !== "unspecified") return false;
 
+      if (appMode === "direct" && c.requiresApplication) return false;
+      if (appMode === "apply" && !c.requiresApplication) return false;
+
       const spentPct = Number(c.budget?.spentPct || 0);
       const rem = Number(c.budget?.remaining || 0);
       const delta = Number(c.budget?.spentDelta || 0);
@@ -539,7 +567,7 @@
 
       if (q) {
         const hay = [
-          c.title, c.creator, c.slug, c.payLabel, c.summary,
+          c.title, c.creator, c.sourceName, c.slug, c.payLabel, c.summary, c.campaignFormat, c.nativeCategory,
           ...(c.categories || []),
           ...(c.hashtags || []),
           ...(c.platforms || []),
@@ -556,6 +584,7 @@
       if (sortBy === "freshness") return Number(a.budget?.spentPct || 0) - Number(b.budget?.spentPct || 0);
       if (sortBy === "cpm_desc") return Number(b.cpm || 0) - Number(a.cpm || 0);
       if (sortBy === "budget_desc") return Number(b.budget?.total || 0) - Number(a.budget?.total || 0);
+      if (sortBy === "creators_asc") return Number(a.creatorCount ?? 9e9) - Number(b.creatorCount ?? 9e9);
       if (sortBy === "mvr_asc") return Number(a.mvr || 9e9) - Number(b.mvr || 9e9);
       if (sortBy === "newest") return new Date(b.firstSeenAt || 0) - new Date(a.firstSeenAt || 0);
       return 0;
@@ -592,14 +621,15 @@
           <div class="thumb-badges-top">
             <div class="badges-row">
               ${isEnded ? `<span class="badge badge-ended">खत्म</span>` : `<span class="badge badge-live-dot">● LIVE</span>`}
+              ${c.source === "clipfarm" ? `<span class="badge badge-hub-clipfarm">🟠 Clip Farm</span>` : c.source === "reachclipping" ? `<span class="badge badge-hub-reach">🔵 Reach</span>` : `<span class="badge badge-manual">MANUAL</span>`}
               ${c.isNew ? `<span class="badge badge-new">नया</span>` : ""}
-              ${c.isManual ? `<span class="badge badge-manual">MANUAL</span>` : ""}
             </div>
             <span class="badge ${c.dealType === "pool" ? "badge-pool" : "badge-cpm"}">${esc(payShort)}</span>
           </div>
           <div class="thumb-badges-bottom">
             <div class="badges-row">
               <span class="badge ${meta.cls}">${meta.icon} ${esc(meta.label)}</span>
+              ${c.campaignFormat && c.campaignFormat !== "clipping" ? `<span class="badge badge-format">${esc(FORMAT_LABELS[c.campaignFormat] || c.campaignFormat)}</span>` : ""}
               ${extraCats}
             </div>
           </div>
@@ -608,7 +638,12 @@
         <div class="card-body">
           <div>
             <h3 class="card-title">${esc(c.title)}</h3>
-            <div class="card-creator">${esc(c.creator || c.sourceName)} ${c.submitWindow ? `· Submit: <strong>${esc(c.submitWindow)}</strong> में` : ""}</div>
+            <div class="card-creator">
+              ${esc(c.creator || c.sourceName)}
+              ${c.creatorCount != null ? ` · 👥 <strong>${fmtNum(c.creatorCount)}</strong> clippers` : ""}
+              ${c.submissionCount != null ? ` · 🎞️ ${fmtNum(c.submissionCount)} clips` : ""}
+              ${c.submitWindow && c.submitWindow !== "Check brief" ? ` · Submit: <strong>${esc(c.submitWindow)}</strong> में` : ""}
+            </div>
           </div>
 
           <div class="budget-box">
@@ -1084,7 +1119,9 @@
     const s = state.payload?.stats || {};
     $("syncInfoList").innerHTML = `
       <div class="kv-row"><span>आख़िरी Auto-Sync</span><strong class="mono">${esc(state.payload?.updatedAt || "—")}</strong></div>
-      <div class="kv-row"><span>Live Campaigns</span><strong>${s.liveCount ?? "—"}</strong></div>
+      <div class="kv-row"><span>कुल Live Campaigns</span><strong>${s.liveCount ?? "—"}</strong></div>
+      <div class="kv-row"><span>🟠 Clip Farm (Live)</span><strong>${s.bySource?.clipfarm ?? 0}</strong></div>
+      <div class="kv-row"><span>🔵 Reach Clipping (Live)</span><strong>${s.bySource?.reachclipping ?? 0}</strong></div>
       <div class="kv-row"><span>पुरानें (Archive)</span><strong>${s.endedCount ?? "—"}</strong></div>
       <div class="kv-row"><span>Sync Errors</span><strong>${s.syncErrors ?? 0}</strong></div>
       <div class="kv-row"><span>Manual Campaigns</span><strong>${state.manualCampaigns.length}</strong></div>
@@ -1118,9 +1155,9 @@
     });
 
     // Filters
-    ["searchInput", "filterStatus", "filterDealType", "filterPlatform", "filterLogo", "filterBudget", "sortBy"].forEach((id) => {
-      $(id).addEventListener(id === "searchInput" ? "input" : "change", () => {
-        if (id === "filterStatus") renderCategories();
+    ["searchInput", "filterSource", "filterStatus", "filterFormat", "filterDealType", "filterPlatform", "filterLogo", "filterApp", "filterBudget", "sortBy"].forEach((id) => {
+      $(id)?.addEventListener(id === "searchInput" ? "input" : "change", () => {
+        if (id === "filterStatus" || id === "filterSource") renderCategories();
         renderCampaigns();
       });
     });
@@ -1128,10 +1165,13 @@
     const resetAllFilters = () => {
       state.activeCategory = "all";
       $("searchInput").value = "";
+      $("filterSource").value = "all";
       $("filterStatus").value = "live";
+      $("filterFormat").value = "all";
       $("filterDealType").value = "all";
       $("filterPlatform").value = "all";
       $("filterLogo").value = "all";
+      $("filterApp").value = "all";
       $("filterBudget").value = "all";
       $("sortBy").value = "remaining_desc";
       renderCategories();
