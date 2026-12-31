@@ -1,6 +1,83 @@
 {
-  "updatedAt": "2026-12-31T15:01:28Z",
+  "updatedAt": "2026-12-31T17:35:53Z",
   "alerts": [
+    {
+      "id": "burn:cr:ab601e43-9404-4375-8e1e-2b49db1aef26:2026-12-31T17:35:53Z",
+      "type": "budget_burn",
+      "severity": "info",
+      "campaignId": "cr:ab601e43-9404-4375-8e1e-2b49db1aef26",
+      "category": "music",
+      "title": "📉 बजट कम हुआ: Mumford & Sons / Chris Stapleton Live Performance",
+      "message": "पिछले sync से $130 खर्च हुआ · अब $2,231 बचा है (82.05% used)।",
+      "url": "https://contentrewards.com/c/campaigns/ab601e43-9404-4375-8e1e-2b49db1aef26",
+      "timestamp": "2026-12-31T17:35:53Z"
+    },
+    {
+      "id": "new:cr:5f708159-a7e9-457c-9791-850f60fb513a:2026-12-31T17:35:53Z",
+      "type": "new_campaign",
+      "severity": "high",
+      "campaignId": "cr:5f708159-a7e9-457c-9791-850f60fb513a",
+      "category": "other",
+      "title": "🚀 नया Campaign (OTHER): Nixly [UGC]",
+      "message": "कुल बजट $2,000 · $4 per 1K views · Instagram, TikTok",
+      "url": "https://contentrewards.com/c/campaigns/5f708159-a7e9-457c-9791-850f60fb513a",
+      "timestamp": "2026-12-31T17:35:53Z"
+    },
+    {
+      "id": "burn:cr:d2443ce7-3895-488c-9e40-2cbe93ae934e:2026-12-31T17:35:53Z",
+      "type": "budget_burn",
+      "severity": "info",
+      "campaignId": "cr:d2443ce7-3895-488c-9e40-2cbe93ae934e",
+      "category": "entertainment",
+      "title": "📉 बजट कम हुआ: [VIRAL] XSHOT V4 Clipping",
+      "message": "पिछले sync से $108 खर्च हुआ · अब $4,460 बचा है (10.8% used)।",
+      "url": "https://contentrewards.com/c/campaigns/d2443ce7-3895-488c-9e40-2cbe93ae934e",
+      "timestamp": "2026-12-31T17:35:53Z"
+    },
+    {
+      "id": "low:cr:0920f245-8601-407a-8531-c1ecd26233de:2026-12-31T17:35:53Z",
+      "type": "low_budget",
+      "severity": "warning",
+      "campaignId": "cr:0920f245-8601-407a-8531-c1ecd26233de",
+      "category": "entertainment",
+      "title": "⚠️ 70%+ बजट खत्म: Howard Lutnick Clipping",
+      "message": "अब $2,100 बचा है ($7,000 में से, 70.0% spent)।",
+      "url": "https://contentrewards.com/c/campaigns/0920f245-8601-407a-8531-c1ecd26233de",
+      "timestamp": "2026-12-31T17:35:53Z"
+    },
+    {
+      "id": "burn:cr:1db63081-715e-4e04-9b11-fbc1d4e8e700:2026-12-31T17:35:53Z",
+      "type": "budget_burn",
+      "severity": "info",
+      "campaignId": "cr:1db63081-715e-4e04-9b11-fbc1d4e8e700",
+      "category": "business",
+      "title": "📉 बजट कम हुआ: ForgeGUI [UNLIMITED]",
+      "message": "पिछले sync से $594 खर्च हुआ · अब $4,406 बचा है (98.53% used)।",
+      "url": "https://contentrewards.com/c/campaigns/1db63081-715e-4e04-9b11-fbc1d4e8e700",
+      "timestamp": "2026-12-31T17:35:53Z"
+    },
+    {
+      "id": "burn:cr:5e1554aa-c435-4ae9-8430-7f251f60bc13:2026-12-31T17:35:53Z",
+      "type": "budget_burn",
+      "severity": "info",
+      "campaignId": "cr:5e1554aa-c435-4ae9-8430-7f251f60bc13",
+      "category": "logo",
+      "title": "📉 बजट कम हुआ: My Mini Pregnant Doll V5 Clipping",
+      "message": "पिछले sync से $78 खर्च हुआ · अब $13,968 बचा है (53.44% used)।",
+      "url": "https://contentrewards.com/c/campaigns/5e1554aa-c435-4ae9-8430-7f251f60bc13",
+      "timestamp": "2026-12-31T17:35:53Z"
+    },
+    {
+      "id": "low:cr:edf90ec0-6bcc-41ba-b97a-3d61fd421467:2026-12-31T17:35:53Z",
+      "type": "low_budget",
+      "severity": "warning",
+      "campaignId": "cr:edf90ec0-6bcc-41ba-b97a-3d61fd421467",
+      "category": "podcast",
+      "title": "⚠️ 70%+ बजट खत्म: Bringing Extinct Animals Back to Life",
+      "message": "अब $5,899 बचा है ($20,000 में से, 70.5% spent)।",
+      "url": "https://contentrewards.com/c/campaigns/edf90ec0-6bcc-41ba-b97a-3d61fd421467",
+      "timestamp": "2026-12-31T17:35:53Z"
+    },
     {
       "id": "low:cr:f0ae8d65-caff-47e3-ac24-c5264a0c8880:2026-12-31T15:01:28Z",
       "type": "low_budget",
