@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T09:45:08Z",
+  "updatedAt": "2026-12-31T09:56:22Z",
   "source": "https://reachclipping.com/campaigns",
   "stats": {
     "liveCount": 13,
@@ -21,7 +21,7 @@
       "source": "reachclipping",
       "sourceName": "Reach Clipping",
       "title": "$10,000 Girlies Cup Clipping Campaign",
-      "creator": "Girlies Squad. Clips on TikTok, Instagram, YouTube and X, minimum 10,000 views, $1 per 1K views.\">",
+      "creator": "Girlies Squad",
       "status": "live",
       "dealType": "per_view",
       "primaryCategory": "logo",
@@ -109,10 +109,28 @@
           "url": "https://docs.google.com/document/d/1UDJWIpOtVDiU4X4ipNkRKownVBMiVjzIKNIHBWF3US4/edit?usp=sharing"
         }
       ],
+      "competitorSearch": {
+        "query": "#GirliesCup",
+        "primaryTag": "#GirliesCup",
+        "tags": [
+          "#GirliesCup"
+        ],
+        "links": {
+          "youtubeViral": "https://www.youtube.com/results?search_query=%23GirliesCup&sp=CAMSAggE",
+          "youtubeLatest": "https://www.youtube.com/results?search_query=%23GirliesCup&sp=CAISBAgCEAE%253D",
+          "youtubeHashtag": "https://www.youtube.com/hashtag/girliescup",
+          "instagramTag": "https://www.instagram.com/explore/tags/girliescup/",
+          "tiktokTag": "https://www.tiktok.com/tag/girliescup",
+          "xLive": "https://x.com/search?q=%23GirliesCup&f=live",
+          "googleIgReels": "https://www.google.com/search?q=site%3Ainstagram.com%2Freel+%22GirliesCup%22",
+          "googleYtShorts": "https://www.google.com/search?q=site%3Ayoutube.com%2Fshorts+%22GirliesCup%22"
+        }
+      },
+      "competitorClips": [],
       "summary": "Rules and how to join the $10,000 Girlies Cup Clipping Campaign on Reach Clipping, powered by Girlies Squad. Clips on TikTok, Instagram, YouTube and X, minimum 10,000 views, $1 per 1K views.",
       "faq": "FAQ Who runs the Girlies Cup clipping campaign? Reach Clipping runs it. The campaign is powered by Girlies Squad. How does pay work? You earn $1 per 1K views, with a $10 minimum and a $300 maximum per video. Payouts start once a video reaches the minimum view requirement and is approved. What is the minimum view requirement? The minimum view requir",
       "firstSeenAt": "2026-12-31T09:35:36Z",
-      "lastSyncedAt": "2026-12-31T09:45:08Z",
+      "lastSyncedAt": "2026-12-31T09:56:22Z",
       "isNew": false
     },
     {
@@ -121,7 +139,7 @@
       "source": "reachclipping",
       "sourceName": "Reach Clipping",
       "title": "$5,000 Hamden Sisters Clipping Campaign",
-      "creator": "Hamden Sisters. Clips on Instagram and YouTube, minimum 10,000 views, $1.50 per 1K views.\">",
+      "creator": "Hamden Sisters",
       "status": "live",
       "dealType": "per_view",
       "primaryCategory": "youtuber",
@@ -210,10 +228,28 @@
           "url": "https://www.youtube.com/watch?v=jMk9uR1IUP8&feature=youtu.be"
         }
       ],
+      "competitorSearch": {
+        "query": "#HamdenSisters",
+        "primaryTag": "#HamdenSisters",
+        "tags": [
+          "#HamdenSisters"
+        ],
+        "links": {
+          "youtubeViral": "https://www.youtube.com/results?search_query=%23HamdenSisters&sp=CAMSAggE",
+          "youtubeLatest": "https://www.youtube.com/results?search_query=%23HamdenSisters&sp=CAISBAgCEAE%253D",
+          "youtubeHashtag": "https://www.youtube.com/hashtag/hamdensisters",
+          "instagramTag": "https://www.instagram.com/explore/tags/hamdensisters/",
+          "tiktokTag": "https://www.tiktok.com/tag/hamdensisters",
+          "xLive": "https://x.com/search?q=%23HamdenSisters&f=live",
+          "googleIgReels": "https://www.google.com/search?q=site%3Ainstagram.com%2Freel+%22HamdenSisters%22",
+          "googleYtShorts": "https://www.google.com/search?q=site%3Ayoutube.com%2Fshorts+%22HamdenSisters%22"
+        }
+      },
+      "competitorClips": [],
       "summary": "Rules and how to join the $5,000 Hamden Sisters Clipping Campaign on Reach Clipping, powered by Hamden Sisters. Clips on Instagram and YouTube, minimum 10,000 views, $1.50 per 1K views.",
       "faq": "FAQ Who runs the Hamden Sisters clipping campaign? Reach Clipping runs it. The campaign is powered by Hamden Sisters. How does pay work? You earn $1.50 per 1K views, with a $15 minimum and a $250 maximum per video. Payouts start once a video reaches the minimum view requirement and is approved. What is the minimum view requirement? The minimum view",
       "firstSeenAt": "2026-12-31T09:35:36Z",
-      "lastSyncedAt": "2026-12-31T09:45:08Z",
+      "lastSyncedAt": "2026-12-31T09:56:22Z",
       "isNew": false
     },
     {
@@ -222,7 +258,7 @@
       "source": "reachclipping",
       "sourceName": "Reach Clipping",
       "title": "$10,000 TapCaps Clipping Campaign",
-      "creator": "TapCaps. Clips on TikTok, Instagram, YouTube and X, minimum 10,000 views, $0.70 per 1K views.\">",
+      "creator": "TapCaps",
       "status": "live",
       "dealType": "per_view",
       "primaryCategory": "logo",
@@ -309,10 +345,28 @@
           "url": "https://drive.google.com/file/d/1XRwTqJR56CmHCY8Bq8htgJhw2E1QhWqB/view?usp=sharing"
         }
       ],
+      "competitorSearch": {
+        "query": "#TapCaps",
+        "primaryTag": "#TapCaps",
+        "tags": [
+          "#TapCaps"
+        ],
+        "links": {
+          "youtubeViral": "https://www.youtube.com/results?search_query=%23TapCaps&sp=CAMSAggE",
+          "youtubeLatest": "https://www.youtube.com/results?search_query=%23TapCaps&sp=CAISBAgCEAE%253D",
+          "youtubeHashtag": "https://www.youtube.com/hashtag/tapcaps",
+          "instagramTag": "https://www.instagram.com/explore/tags/tapcaps/",
+          "tiktokTag": "https://www.tiktok.com/tag/tapcaps",
+          "xLive": "https://x.com/search?q=%23TapCaps&f=live",
+          "googleIgReels": "https://www.google.com/search?q=site%3Ainstagram.com%2Freel+%22TapCaps%22",
+          "googleYtShorts": "https://www.google.com/search?q=site%3Ayoutube.com%2Fshorts+%22TapCaps%22"
+        }
+      },
+      "competitorClips": [],
       "summary": "Rules and how to join the $10,000 TapCaps Clipping Campaign on Reach Clipping, powered by TapCaps. Clips on TikTok, Instagram, YouTube and X, minimum 10,000 views, $0.70 per 1K views.",
       "faq": "FAQ Who runs the TapCaps clipping campaign? Reach Clipping runs it. The campaign is powered by TapCaps. How does pay work? You earn $0.70 per 1K views, with a $7 minimum and a $500 maximum per video. Payouts start once a video reaches the minimum view requirement and is approved. What is the minimum view requirement? The minimum view requirement (M",
       "firstSeenAt": "2026-12-31T09:35:36Z",
-      "lastSyncedAt": "2026-12-31T09:45:08Z",
+      "lastSyncedAt": "2026-12-31T09:56:22Z",
       "isNew": false
     },
     {
@@ -321,7 +375,7 @@
       "source": "reachclipping",
       "sourceName": "Reach Clipping",
       "title": "$5,000 Clixmas x Buffalo Wild Wings Campaign",
-      "creator": "Clix. Clips on TikTok, Instagram, YouTube and X, minimum 5,000 views, $1.25 per 1K views.\">",
+      "creator": "Clix",
       "status": "live",
       "dealType": "per_view",
       "primaryCategory": "logo",
@@ -418,10 +472,28 @@
           "url": "https://drive.google.com/drive/folders/1UNrd5Pad4neiC--G0DkNCkA-kp1FRUto"
         }
       ],
+      "competitorSearch": {
+        "query": "#bwwpartner",
+        "primaryTag": "#bwwpartner",
+        "tags": [
+          "#bwwpartner"
+        ],
+        "links": {
+          "youtubeViral": "https://www.youtube.com/results?search_query=%23bwwpartner&sp=CAMSAggE",
+          "youtubeLatest": "https://www.youtube.com/results?search_query=%23bwwpartner&sp=CAISBAgCEAE%253D",
+          "youtubeHashtag": "https://www.youtube.com/hashtag/bwwpartner",
+          "instagramTag": "https://www.instagram.com/explore/tags/bwwpartner/",
+          "tiktokTag": "https://www.tiktok.com/tag/bwwpartner",
+          "xLive": "https://x.com/search?q=%23bwwpartner&f=live",
+          "googleIgReels": "https://www.google.com/search?q=site%3Ainstagram.com%2Freel+%22bwwpartner%22",
+          "googleYtShorts": "https://www.google.com/search?q=site%3Ayoutube.com%2Fshorts+%22bwwpartner%22"
+        }
+      },
+      "competitorClips": [],
       "summary": "Rules and how to join the $5,000 Clixmas x Buffalo Wild Wings Campaign on Reach Clipping, powered by Clix. Clips on TikTok, Instagram, YouTube and X, minimum 5,000 views, $1.25 per 1K views.",
       "faq": "FAQ Who runs the Clixmas x Buffalo Wild Wings clipping campaign? Reach Clipping runs it. The campaign is powered by Clix. How does pay work? You earn $1.25 per 1K views, with a $6.25 minimum and a $500 maximum per video. Payouts start once a video reaches the minimum view requirement and is approved. What is the minimum view requirement? The minimu",
       "firstSeenAt": "2026-12-31T09:35:36Z",
-      "lastSyncedAt": "2026-12-31T09:45:08Z",
+      "lastSyncedAt": "2026-12-31T09:56:22Z",
       "isNew": false
     },
     {
@@ -430,7 +502,7 @@
       "source": "reachclipping",
       "sourceName": "Reach Clipping",
       "title": "$8,500 Absorber Fortnite Campaign",
-      "creator": "Absorber. Clips on TikTok, Instagram and YouTube, minimum 10,000 views, $1 per 1K views.\">",
+      "creator": "Absorber",
       "status": "live",
       "dealType": "per_view",
       "primaryCategory": "gaming",
@@ -524,10 +596,28 @@
           "url": "https://www.tiktok.com/@hamzah"
         }
       ],
+      "competitorSearch": {
+        "query": "#absorberfortnite",
+        "primaryTag": "#absorberfortnite",
+        "tags": [
+          "#absorberfortnite"
+        ],
+        "links": {
+          "youtubeViral": "https://www.youtube.com/results?search_query=%23absorberfortnite&sp=CAMSAggE",
+          "youtubeLatest": "https://www.youtube.com/results?search_query=%23absorberfortnite&sp=CAISBAgCEAE%253D",
+          "youtubeHashtag": "https://www.youtube.com/hashtag/absorberfortnite",
+          "instagramTag": "https://www.instagram.com/explore/tags/absorberfortnite/",
+          "tiktokTag": "https://www.tiktok.com/tag/absorberfortnite",
+          "xLive": "https://x.com/search?q=%23absorberfortnite&f=live",
+          "googleIgReels": "https://www.google.com/search?q=site%3Ainstagram.com%2Freel+%22absorberfortnite%22",
+          "googleYtShorts": "https://www.google.com/search?q=site%3Ayoutube.com%2Fshorts+%22absorberfortnite%22"
+        }
+      },
+      "competitorClips": [],
       "summary": "Rules and how to join the $8,500 Absorber Fortnite Campaign on Reach Clipping, powered by Absorber. Clips on TikTok, Instagram and YouTube, minimum 10,000 views, $1 per 1K views.",
       "faq": "FAQ Who runs the Absorber Fortnite clipping campaign? Reach Clipping runs it. The campaign is powered by Absorber. How does pay work? You earn $1 per 1K views, with a $10 minimum and a $500 maximum per video. Payouts start once a video reaches the minimum view requirement and is approved. What is the minimum view requirement? The minimum view requi",
       "firstSeenAt": "2026-12-31T09:35:36Z",
-      "lastSyncedAt": "2026-12-31T09:45:08Z",
+      "lastSyncedAt": "2026-12-31T09:56:22Z",
       "isNew": false
     },
     {
@@ -536,7 +626,7 @@
       "source": "reachclipping",
       "sourceName": "Reach Clipping",
       "title": "$30,000 CORE Pool Campaign",
-      "creator": "CORE. Clips on TikTok, Instagram, YouTube and X, minimum 2,000,000 views, a $30,000 pool split by approved views.\">",
+      "creator": "CORE",
       "status": "live",
       "dealType": "pool",
       "primaryCategory": "youtuber",
@@ -641,10 +731,28 @@
           "url": "https://x.com/thecoreboys"
         }
       ],
+      "competitorSearch": {
+        "query": "#CORE",
+        "primaryTag": "#CORE",
+        "tags": [
+          "#CORE"
+        ],
+        "links": {
+          "youtubeViral": "https://www.youtube.com/results?search_query=%23CORE&sp=CAMSAggE",
+          "youtubeLatest": "https://www.youtube.com/results?search_query=%23CORE&sp=CAISBAgCEAE%253D",
+          "youtubeHashtag": "https://www.youtube.com/hashtag/core",
+          "instagramTag": "https://www.instagram.com/explore/tags/core/",
+          "tiktokTag": "https://www.tiktok.com/tag/core",
+          "xLive": "https://x.com/search?q=%23CORE&f=live",
+          "googleIgReels": "https://www.google.com/search?q=site%3Ainstagram.com%2Freel+%22CORE%22",
+          "googleYtShorts": "https://www.google.com/search?q=site%3Ayoutube.com%2Fshorts+%22CORE%22"
+        }
+      },
+      "competitorClips": [],
       "summary": "Rules and how to join the $30,000 CORE Pool Campaign on Reach Clipping, powered by CORE. Clips on TikTok, Instagram, YouTube and X, minimum 2,000,000 views, a $30,000 pool split by approved views.",
       "faq": "FAQ Who runs the CORE clipping campaign? Reach Clipping runs it. The campaign is powered by CORE. How does pay work? It is a revenue share: when the campaign ends, the $30,000 pool is split by each clipper's share of approved views. What is the minimum view requirement? The minimum view requirement (MVR) for this campaign is 2,000,000 views. Where ",
       "firstSeenAt": "2026-12-31T09:35:36Z",
-      "lastSyncedAt": "2026-12-31T09:45:08Z",
+      "lastSyncedAt": "2026-12-31T09:56:22Z",
       "isNew": false
     },
     {
@@ -653,7 +761,7 @@
       "source": "reachclipping",
       "sourceName": "Reach Clipping",
       "title": "$1,600 Mindful Podcast x Miki Agrawal Campaign",
-      "creator": "The Mindful Podcast. Clips on TikTok, Instagram, YouTube and X, minimum 10,000 views, $1 per 1K views.\">",
+      "creator": "The Mindful Podcast",
       "status": "live",
       "dealType": "per_view",
       "primaryCategory": "podcast",
@@ -761,10 +869,29 @@
           "url": "https://drive.google.com/drive/folders/1PKBT8IvCq56kHr0TL1mCzdKf3VN6JKDv?usp=sharing"
         }
       ],
+      "competitorSearch": {
+        "query": "#TheMindfulPodcast #MikiAgrawal",
+        "primaryTag": "#TheMindfulPodcast",
+        "tags": [
+          "#TheMindfulPodcast",
+          "#MikiAgrawal"
+        ],
+        "links": {
+          "youtubeViral": "https://www.youtube.com/results?search_query=%23TheMindfulPodcast+%23MikiAgrawal&sp=CAMSAggE",
+          "youtubeLatest": "https://www.youtube.com/results?search_query=%23TheMindfulPodcast+%23MikiAgrawal&sp=CAISBAgCEAE%253D",
+          "youtubeHashtag": "https://www.youtube.com/hashtag/themindfulpodcast",
+          "instagramTag": "https://www.instagram.com/explore/tags/themindfulpodcast/",
+          "tiktokTag": "https://www.tiktok.com/tag/themindfulpodcast",
+          "xLive": "https://x.com/search?q=%23TheMindfulPodcast+%23MikiAgrawal&f=live",
+          "googleIgReels": "https://www.google.com/search?q=site%3Ainstagram.com%2Freel+%22TheMindfulPodcast+MikiAgrawal%22",
+          "googleYtShorts": "https://www.google.com/search?q=site%3Ayoutube.com%2Fshorts+%22TheMindfulPodcast+MikiAgrawal%22"
+        }
+      },
+      "competitorClips": [],
       "summary": "Rules and how to join the $1,600 Mindful Podcast x Miki Agrawal Campaign on Reach Clipping, powered by The Mindful Podcast. Clips on TikTok, Instagram, YouTube and X, minimum 10,000 views, $1 per 1K views.",
       "faq": "FAQ Who runs the Mindful Podcast x Miki Agrawal clipping campaign? Reach Clipping runs it. The campaign is powered by The Mindful Podcast. How does pay work? You earn $1 per 1K views, with a $10 minimum and a $100 maximum per video. Payouts start once a video reaches the minimum view requirement and is approved. What is the minimum view requirement",
       "firstSeenAt": "2026-12-31T09:35:36Z",
-      "lastSyncedAt": "2026-12-31T09:45:08Z",
+      "lastSyncedAt": "2026-12-31T09:56:22Z",
       "isNew": false
     },
     {
@@ -773,7 +900,7 @@
       "source": "reachclipping",
       "sourceName": "Reach Clipping",
       "title": "Yugi $3,000 Pool Campaign",
-      "creator": "Yugi. Clips on TikTok, Instagram, YouTube and X, minimum 250,000 views, a $3,000 pool split by approved views.\">",
+      "creator": "Yugi",
       "status": "live",
       "dealType": "pool",
       "primaryCategory": "youtuber",
@@ -871,10 +998,28 @@
           "url": "https://www.twitch.tv/yugi2x"
         }
       ],
+      "competitorSearch": {
+        "query": "#Yugi2x",
+        "primaryTag": "#Yugi2x",
+        "tags": [
+          "#Yugi2x"
+        ],
+        "links": {
+          "youtubeViral": "https://www.youtube.com/results?search_query=%23Yugi2x&sp=CAMSAggE",
+          "youtubeLatest": "https://www.youtube.com/results?search_query=%23Yugi2x&sp=CAISBAgCEAE%253D",
+          "youtubeHashtag": "https://www.youtube.com/hashtag/yugi2x",
+          "instagramTag": "https://www.instagram.com/explore/tags/yugi2x/",
+          "tiktokTag": "https://www.tiktok.com/tag/yugi2x",
+          "xLive": "https://x.com/search?q=%23Yugi2x&f=live",
+          "googleIgReels": "https://www.google.com/search?q=site%3Ainstagram.com%2Freel+%22Yugi2x%22",
+          "googleYtShorts": "https://www.google.com/search?q=site%3Ayoutube.com%2Fshorts+%22Yugi2x%22"
+        }
+      },
+      "competitorClips": [],
       "summary": "Rules and how to join the Yugi $3,000 Pool Campaign on Reach Clipping, powered by Yugi. Clips on TikTok, Instagram, YouTube and X, minimum 250,000 views, a $3,000 pool split by approved views.",
       "faq": "FAQ Who runs the Yugi clipping campaign? Reach Clipping runs it. The campaign is powered by Yugi. How does pay work? It is a revenue share: when the campaign ends, the $3,000 pool is split by each clipper's share of approved views. What is the minimum view requirement? The minimum view requirement (MVR) for this campaign is 250,000 views. Where is ",
       "firstSeenAt": "2026-12-31T09:35:36Z",
-      "lastSyncedAt": "2026-12-31T09:45:08Z",
+      "lastSyncedAt": "2026-12-31T09:56:22Z",
       "isNew": false
     },
     {
@@ -883,7 +1028,7 @@
       "source": "reachclipping",
       "sourceName": "Reach Clipping",
       "title": "$5,000 Double Coverage x Shannon Briggs Clipping Campaign",
-      "creator": "Double Coverage. Clips on TikTok, Instagram, YouTube and X, minimum 10,000 views, $0.80 per 1K views.\">",
+      "creator": "Double Coverage",
       "status": "live",
       "dealType": "per_view",
       "primaryCategory": "youtuber",
@@ -973,10 +1118,28 @@
           "url": "https://www.youtube.com/@DOUBL3COVERAGEPODCAST"
         }
       ],
+      "competitorSearch": {
+        "query": "#DoubleCoverage",
+        "primaryTag": "#DoubleCoverage",
+        "tags": [
+          "#DoubleCoverage"
+        ],
+        "links": {
+          "youtubeViral": "https://www.youtube.com/results?search_query=%23DoubleCoverage&sp=CAMSAggE",
+          "youtubeLatest": "https://www.youtube.com/results?search_query=%23DoubleCoverage&sp=CAISBAgCEAE%253D",
+          "youtubeHashtag": "https://www.youtube.com/hashtag/doublecoverage",
+          "instagramTag": "https://www.instagram.com/explore/tags/doublecoverage/",
+          "tiktokTag": "https://www.tiktok.com/tag/doublecoverage",
+          "xLive": "https://x.com/search?q=%23DoubleCoverage&f=live",
+          "googleIgReels": "https://www.google.com/search?q=site%3Ainstagram.com%2Freel+%22DoubleCoverage%22",
+          "googleYtShorts": "https://www.google.com/search?q=site%3Ayoutube.com%2Fshorts+%22DoubleCoverage%22"
+        }
+      },
+      "competitorClips": [],
       "summary": "Rules and how to join the $5,000 Double Coverage x Shannon Briggs Clipping Campaign on Reach Clipping, powered by Double Coverage. Clips on TikTok, Instagram, YouTube and X, minimum 10,000 views, $0.80 per 1K views.",
       "faq": "FAQ Who runs the Double Coverage x Shannon Briggs clipping campaign? Reach Clipping runs it. The campaign is powered by Double Coverage. How does pay work? You earn $0.80 per 1K views, with a $8 minimum and a $250 maximum per video. Payouts start once a video reaches the minimum view requirement and is approved. What is the minimum view requirement",
       "firstSeenAt": "2026-12-31T09:35:36Z",
-      "lastSyncedAt": "2026-12-31T09:45:08Z",
+      "lastSyncedAt": "2026-12-31T09:56:22Z",
       "isNew": false
     },
     {
@@ -985,7 +1148,7 @@
       "source": "reachclipping",
       "sourceName": "Reach Clipping",
       "title": "$9,000 Jason Pool Campaign",
-      "creator": "JasonTheWeen. Clips on TikTok, Instagram, YouTube and X, minimum 700,000 views, a $9,000 pool split by approved views.\">",
+      "creator": "JasonTheWeen",
       "status": "live",
       "dealType": "pool",
       "primaryCategory": "youtuber",
@@ -1088,10 +1251,28 @@
           "url": "https://www.instagram.com/jasontheween"
         }
       ],
+      "competitorSearch": {
+        "query": "#JasonTheWeen",
+        "primaryTag": "#JasonTheWeen",
+        "tags": [
+          "#JasonTheWeen"
+        ],
+        "links": {
+          "youtubeViral": "https://www.youtube.com/results?search_query=%23JasonTheWeen&sp=CAMSAggE",
+          "youtubeLatest": "https://www.youtube.com/results?search_query=%23JasonTheWeen&sp=CAISBAgCEAE%253D",
+          "youtubeHashtag": "https://www.youtube.com/hashtag/jasontheween",
+          "instagramTag": "https://www.instagram.com/explore/tags/jasontheween/",
+          "tiktokTag": "https://www.tiktok.com/tag/jasontheween",
+          "xLive": "https://x.com/search?q=%23JasonTheWeen&f=live",
+          "googleIgReels": "https://www.google.com/search?q=site%3Ainstagram.com%2Freel+%22JasonTheWeen%22",
+          "googleYtShorts": "https://www.google.com/search?q=site%3Ayoutube.com%2Fshorts+%22JasonTheWeen%22"
+        }
+      },
+      "competitorClips": [],
       "summary": "Rules and how to join the $9,000 Jason Pool Campaign on Reach Clipping, powered by JasonTheWeen. Clips on TikTok, Instagram, YouTube and X, minimum 700,000 views, a $9,000 pool split by approved views.",
       "faq": "FAQ Who runs the JasonTheWeen clipping campaign? Reach Clipping runs it. The campaign is powered by JasonTheWeen. How does pay work? It is a revenue share: when the campaign ends, the $9,000 pool is split by each clipper's share of approved views. What is the minimum view requirement? The minimum view requirement (MVR) for this campaign is 700,000 ",
       "firstSeenAt": "2026-12-31T09:35:36Z",
-      "lastSyncedAt": "2026-12-31T09:45:08Z",
+      "lastSyncedAt": "2026-12-31T09:56:22Z",
       "isNew": false
     },
     {
@@ -1100,7 +1281,7 @@
       "source": "reachclipping",
       "sourceName": "Reach Clipping",
       "title": "$1,000 REACH Clipping Campaign",
-      "creator": "REACH. Clips on TikTok, Instagram, YouTube and X, minimum 5,000 views, $0.75 per 1K views.\">",
+      "creator": "REACH",
       "status": "live",
       "dealType": "per_view",
       "primaryCategory": "youtuber",
@@ -1174,10 +1355,26 @@
         "Behind-the-scenes of working at Reach, plus public campaign wins and results."
       ],
       "resources": [],
+      "competitorSearch": {
+        "query": "REACH clips",
+        "primaryTag": "#REACH",
+        "tags": [],
+        "links": {
+          "youtubeViral": "https://www.youtube.com/results?search_query=REACH+clips&sp=CAMSAggE",
+          "youtubeLatest": "https://www.youtube.com/results?search_query=REACH+clips&sp=CAISBAgCEAE%253D",
+          "youtubeHashtag": "https://www.youtube.com/hashtag/reach",
+          "instagramTag": "https://www.instagram.com/explore/tags/reach/",
+          "tiktokTag": "https://www.tiktok.com/tag/reach",
+          "xLive": "https://x.com/search?q=REACH+clips&f=live",
+          "googleIgReels": "https://www.google.com/search?q=site%3Ainstagram.com%2Freel+%22REACH+shorts%22",
+          "googleYtShorts": "https://www.google.com/search?q=site%3Ayoutube.com%2Fshorts+%22REACH+shorts%22"
+        }
+      },
+      "competitorClips": [],
       "summary": "Rules and how to join the $1,000 REACH Clipping Campaign on Reach Clipping, powered by REACH. Clips on TikTok, Instagram, YouTube and X, minimum 5,000 views, $0.75 per 1K views.",
       "faq": "FAQ Who runs the REACH clipping campaign? Reach Clipping runs it. The campaign is powered by REACH. How does pay work? You earn $0.75 per 1K views, with a $3.75 minimum and a $250 maximum per video. Payouts start once a video reaches the minimum view requirement and is approved. What is the minimum view requirement? The minimum view requirement (MV",
       "firstSeenAt": "2026-12-31T09:35:36Z",
-      "lastSyncedAt": "2026-12-31T09:45:08Z",
+      "lastSyncedAt": "2026-12-31T09:56:22Z",
       "isNew": false
     },
     {
@@ -1186,7 +1383,7 @@
       "source": "reachclipping",
       "sourceName": "Reach Clipping",
       "title": "$10,000 ThreadGuy Clipping Campaign",
-      "creator": "ThreadGuy. Clips on TikTok, Instagram and YouTube, minimum 10,000 views, $1 per 1K views.\">",
+      "creator": "ThreadGuy",
       "status": "live",
       "dealType": "per_view",
       "primaryCategory": "podcast",
@@ -1270,10 +1467,28 @@
           "url": "https://www.twitch.tv/threadguy"
         }
       ],
+      "competitorSearch": {
+        "query": "#ThreadGuy",
+        "primaryTag": "#ThreadGuy",
+        "tags": [
+          "#ThreadGuy"
+        ],
+        "links": {
+          "youtubeViral": "https://www.youtube.com/results?search_query=%23ThreadGuy&sp=CAMSAggE",
+          "youtubeLatest": "https://www.youtube.com/results?search_query=%23ThreadGuy&sp=CAISBAgCEAE%253D",
+          "youtubeHashtag": "https://www.youtube.com/hashtag/threadguy",
+          "instagramTag": "https://www.instagram.com/explore/tags/threadguy/",
+          "tiktokTag": "https://www.tiktok.com/tag/threadguy",
+          "xLive": "https://x.com/search?q=%23ThreadGuy&f=live",
+          "googleIgReels": "https://www.google.com/search?q=site%3Ainstagram.com%2Freel+%22ThreadGuy%22",
+          "googleYtShorts": "https://www.google.com/search?q=site%3Ayoutube.com%2Fshorts+%22ThreadGuy%22"
+        }
+      },
+      "competitorClips": [],
       "summary": "Rules and how to join the $10,000 ThreadGuy Clipping Campaign on Reach Clipping, powered by ThreadGuy. Clips on TikTok, Instagram and YouTube, minimum 10,000 views, $1 per 1K views.",
       "faq": "FAQ Who runs the ThreadGuy clipping campaign? Reach Clipping runs it. The campaign is powered by ThreadGuy. How does pay work? You earn $1 per 1K views, with a $10 minimum and a $500 maximum per video. Payouts start once a video reaches the minimum view requirement and is approved. What is the minimum view requirement? The minimum view requirement ",
       "firstSeenAt": "2026-12-31T09:35:36Z",
-      "lastSyncedAt": "2026-12-31T09:45:08Z",
+      "lastSyncedAt": "2026-12-31T09:56:22Z",
       "isNew": false
     },
     {
@@ -1282,7 +1497,7 @@
       "source": "reachclipping",
       "sourceName": "Reach Clipping",
       "title": "Yusuf7n $2,500 Clipping Campaign",
-      "creator": "Yusuf. Clips on TikTok, Instagram and YouTube, minimum 10,000 views, $0.50 per 1K views.\">",
+      "creator": "Yusuf",
       "status": "live",
       "dealType": "per_view",
       "primaryCategory": "youtuber",
@@ -1371,10 +1586,28 @@
           "url": "https://www.twitch.tv/yusuf7n"
         }
       ],
+      "competitorSearch": {
+        "query": "#Yusuf7n",
+        "primaryTag": "#Yusuf7n",
+        "tags": [
+          "#Yusuf7n"
+        ],
+        "links": {
+          "youtubeViral": "https://www.youtube.com/results?search_query=%23Yusuf7n&sp=CAMSAggE",
+          "youtubeLatest": "https://www.youtube.com/results?search_query=%23Yusuf7n&sp=CAISBAgCEAE%253D",
+          "youtubeHashtag": "https://www.youtube.com/hashtag/yusuf7n",
+          "instagramTag": "https://www.instagram.com/explore/tags/yusuf7n/",
+          "tiktokTag": "https://www.tiktok.com/tag/yusuf7n",
+          "xLive": "https://x.com/search?q=%23Yusuf7n&f=live",
+          "googleIgReels": "https://www.google.com/search?q=site%3Ainstagram.com%2Freel+%22Yusuf7n%22",
+          "googleYtShorts": "https://www.google.com/search?q=site%3Ayoutube.com%2Fshorts+%22Yusuf7n%22"
+        }
+      },
+      "competitorClips": [],
       "summary": "Rules and how to join the Yusuf7n $2,500 Clipping Campaign on Reach Clipping, powered by Yusuf. Clips on TikTok, Instagram and YouTube, minimum 10,000 views, $0.50 per 1K views.",
       "faq": "FAQ Who runs the Yusuf7n clipping campaign? Reach Clipping runs it. The campaign is powered by Yusuf. How does pay work? You earn $0.50 per 1K views, with a $5 minimum and a $250 maximum per video. Payouts start once a video reaches the minimum view requirement and is approved. What is the minimum view requirement? The minimum view requirement (MVR",
       "firstSeenAt": "2026-12-31T09:35:36Z",
-      "lastSyncedAt": "2026-12-31T09:45:08Z",
+      "lastSyncedAt": "2026-12-31T09:56:22Z",
       "isNew": false
     },
     {
@@ -1383,13 +1616,12 @@
       "source": "reachclipping",
       "sourceName": "Reach Clipping",
       "title": "SypherPK $7,500 Clipping Campaign",
-      "creator": "SypherPK, has ended. See the live clipping campaigns you can join now on Reach Clipping.\">",
+      "creator": "SypherPK",
       "status": "ended",
       "dealType": "per_view",
       "primaryCategory": "gaming",
       "categories": [
-        "gaming",
-        "youtuber"
+        "gaming"
       ],
       "url": "https://reachclipping.com/SypherPK",
       "whopUrl": "",
@@ -1432,10 +1664,26 @@
       "redFlags": [],
       "hooks": [],
       "resources": [],
+      "competitorSearch": {
+        "query": "SypherPK clips",
+        "primaryTag": "#SypherPK",
+        "tags": [],
+        "links": {
+          "youtubeViral": "https://www.youtube.com/results?search_query=SypherPK+clips&sp=CAMSAggE",
+          "youtubeLatest": "https://www.youtube.com/results?search_query=SypherPK+clips&sp=CAISBAgCEAE%253D",
+          "youtubeHashtag": "https://www.youtube.com/hashtag/sypherpk",
+          "instagramTag": "https://www.instagram.com/explore/tags/sypherpk/",
+          "tiktokTag": "https://www.tiktok.com/tag/sypherpk",
+          "xLive": "https://x.com/search?q=SypherPK+clips&f=live",
+          "googleIgReels": "https://www.google.com/search?q=site%3Ainstagram.com%2Freel+%22SypherPK+shorts%22",
+          "googleYtShorts": "https://www.google.com/search?q=site%3Ayoutube.com%2Fshorts+%22SypherPK+shorts%22"
+        }
+      },
+      "competitorClips": [],
       "summary": "The SypherPK $7,500 Clipping Campaign, powered by SypherPK, has ended. See the live clipping campaigns you can join now on Reach Clipping.",
       "faq": "",
       "firstSeenAt": "2026-12-31T09:35:36Z",
-      "lastSyncedAt": "2026-12-31T09:45:08Z",
+      "lastSyncedAt": "2026-12-31T09:56:22Z",
       "isNew": false
     },
     {
@@ -1444,7 +1692,7 @@
       "source": "reachclipping",
       "sourceName": "Reach Clipping",
       "title": "$8,000 Expedia x IShowSpeed Campaign",
-      "creator": "Expedia, has ended. See the live clipping campaigns you can join now on Reach Clipping.\">",
+      "creator": "Expedia",
       "status": "ended",
       "dealType": "per_view",
       "primaryCategory": "logo",
@@ -1492,10 +1740,26 @@
       "redFlags": [],
       "hooks": [],
       "resources": [],
+      "competitorSearch": {
+        "query": "Expedia clips",
+        "primaryTag": "#Expedia",
+        "tags": [],
+        "links": {
+          "youtubeViral": "https://www.youtube.com/results?search_query=Expedia+clips&sp=CAMSAggE",
+          "youtubeLatest": "https://www.youtube.com/results?search_query=Expedia+clips&sp=CAISBAgCEAE%253D",
+          "youtubeHashtag": "https://www.youtube.com/hashtag/expedia",
+          "instagramTag": "https://www.instagram.com/explore/tags/expedia/",
+          "tiktokTag": "https://www.tiktok.com/tag/expedia",
+          "xLive": "https://x.com/search?q=Expedia+clips&f=live",
+          "googleIgReels": "https://www.google.com/search?q=site%3Ainstagram.com%2Freel+%22Expedia+shorts%22",
+          "googleYtShorts": "https://www.google.com/search?q=site%3Ayoutube.com%2Fshorts+%22Expedia+shorts%22"
+        }
+      },
+      "competitorClips": [],
       "summary": "The $8,000 Expedia x IShowSpeed Campaign, powered by Expedia, has ended. See the live clipping campaigns you can join now on Reach Clipping.",
       "faq": "",
       "firstSeenAt": "2026-12-31T09:35:36Z",
-      "lastSyncedAt": "2026-12-31T09:45:08Z",
+      "lastSyncedAt": "2026-12-31T09:56:22Z",
       "isNew": false
     },
     {
@@ -1504,7 +1768,7 @@
       "source": "reachclipping",
       "sourceName": "Reach Clipping",
       "title": "$30,000 Lacy Pool Campaign",
-      "creator": "Lacy, has ended. See the live clipping campaigns you can join now on Reach Clipping.\">",
+      "creator": "Lacy",
       "status": "ended",
       "dealType": "pool",
       "primaryCategory": "youtuber",
@@ -1552,10 +1816,26 @@
       "redFlags": [],
       "hooks": [],
       "resources": [],
+      "competitorSearch": {
+        "query": "Lacy clips",
+        "primaryTag": "#Lacy",
+        "tags": [],
+        "links": {
+          "youtubeViral": "https://www.youtube.com/results?search_query=Lacy+clips&sp=CAMSAggE",
+          "youtubeLatest": "https://www.youtube.com/results?search_query=Lacy+clips&sp=CAISBAgCEAE%253D",
+          "youtubeHashtag": "https://www.youtube.com/hashtag/lacy",
+          "instagramTag": "https://www.instagram.com/explore/tags/lacy/",
+          "tiktokTag": "https://www.tiktok.com/tag/lacy",
+          "xLive": "https://x.com/search?q=Lacy+clips&f=live",
+          "googleIgReels": "https://www.google.com/search?q=site%3Ainstagram.com%2Freel+%22Lacy+shorts%22",
+          "googleYtShorts": "https://www.google.com/search?q=site%3Ayoutube.com%2Fshorts+%22Lacy+shorts%22"
+        }
+      },
+      "competitorClips": [],
       "summary": "The $30,000 Lacy Pool Campaign, powered by Lacy, has ended. See the live clipping campaigns you can join now on Reach Clipping.",
       "faq": "",
       "firstSeenAt": "2026-12-31T09:35:36Z",
-      "lastSyncedAt": "2026-12-31T09:45:08Z",
+      "lastSyncedAt": "2026-12-31T09:56:22Z",
       "isNew": false
     },
     {
@@ -1564,7 +1844,7 @@
       "source": "reachclipping",
       "sourceName": "Reach Clipping",
       "title": "YourRAGE $7,500 Pool Campaign",
-      "creator": "YourRAGE, has ended. See the live clipping campaigns you can join now on Reach Clipping.\">",
+      "creator": "YourRAGE",
       "status": "ended",
       "dealType": "pool",
       "primaryCategory": "youtuber",
@@ -1612,10 +1892,26 @@
       "redFlags": [],
       "hooks": [],
       "resources": [],
+      "competitorSearch": {
+        "query": "YourRAGE clips",
+        "primaryTag": "#YourRAGE",
+        "tags": [],
+        "links": {
+          "youtubeViral": "https://www.youtube.com/results?search_query=YourRAGE+clips&sp=CAMSAggE",
+          "youtubeLatest": "https://www.youtube.com/results?search_query=YourRAGE+clips&sp=CAISBAgCEAE%253D",
+          "youtubeHashtag": "https://www.youtube.com/hashtag/yourrage",
+          "instagramTag": "https://www.instagram.com/explore/tags/yourrage/",
+          "tiktokTag": "https://www.tiktok.com/tag/yourrage",
+          "xLive": "https://x.com/search?q=YourRAGE+clips&f=live",
+          "googleIgReels": "https://www.google.com/search?q=site%3Ainstagram.com%2Freel+%22YourRAGE+shorts%22",
+          "googleYtShorts": "https://www.google.com/search?q=site%3Ayoutube.com%2Fshorts+%22YourRAGE+shorts%22"
+        }
+      },
+      "competitorClips": [],
       "summary": "The YourRAGE $7,500 Pool Campaign, powered by YourRAGE, has ended. See the live clipping campaigns you can join now on Reach Clipping.",
       "faq": "",
       "firstSeenAt": "2026-12-31T09:35:36Z",
-      "lastSyncedAt": "2026-12-31T09:45:08Z",
+      "lastSyncedAt": "2026-12-31T09:56:22Z",
       "isNew": false
     },
     {
@@ -1624,7 +1920,7 @@
       "source": "reachclipping",
       "sourceName": "Reach Clipping",
       "title": "$3,000 JNAGOLF Clipping Campaign",
-      "creator": "JNAGOLF, has ended. See the live clipping campaigns you can join now on Reach Clipping.\">",
+      "creator": "JNAGOLF",
       "status": "ended",
       "dealType": "per_view",
       "primaryCategory": "youtuber",
@@ -1671,10 +1967,26 @@
       "redFlags": [],
       "hooks": [],
       "resources": [],
+      "competitorSearch": {
+        "query": "JNAGOLF clips",
+        "primaryTag": "#JNAGOLF",
+        "tags": [],
+        "links": {
+          "youtubeViral": "https://www.youtube.com/results?search_query=JNAGOLF+clips&sp=CAMSAggE",
+          "youtubeLatest": "https://www.youtube.com/results?search_query=JNAGOLF+clips&sp=CAISBAgCEAE%253D",
+          "youtubeHashtag": "https://www.youtube.com/hashtag/jnagolf",
+          "instagramTag": "https://www.instagram.com/explore/tags/jnagolf/",
+          "tiktokTag": "https://www.tiktok.com/tag/jnagolf",
+          "xLive": "https://x.com/search?q=JNAGOLF+clips&f=live",
+          "googleIgReels": "https://www.google.com/search?q=site%3Ainstagram.com%2Freel+%22JNAGOLF+shorts%22",
+          "googleYtShorts": "https://www.google.com/search?q=site%3Ayoutube.com%2Fshorts+%22JNAGOLF+shorts%22"
+        }
+      },
+      "competitorClips": [],
       "summary": "The $3,000 JNAGOLF Clipping Campaign, powered by JNAGOLF, has ended. See the live clipping campaigns you can join now on Reach Clipping.",
       "faq": "",
       "firstSeenAt": "2026-12-31T09:35:36Z",
-      "lastSyncedAt": "2026-12-31T09:45:08Z",
+      "lastSyncedAt": "2026-12-31T09:56:22Z",
       "isNew": false
     },
     {
@@ -1683,12 +1995,11 @@
       "source": "reachclipping",
       "sourceName": "Reach Clipping",
       "title": "Nogla $5,000 Clipping Campaign",
-      "creator": "Nogla, has ended. See the live clipping campaigns you can join now on Reach Clipping.\">",
+      "creator": "Nogla",
       "status": "ended",
       "dealType": "per_view",
-      "primaryCategory": "youtuber",
+      "primaryCategory": "gaming",
       "categories": [
-        "youtuber",
         "gaming"
       ],
       "url": "https://reachclipping.com/Nogla",
@@ -1732,10 +2043,26 @@
       "redFlags": [],
       "hooks": [],
       "resources": [],
+      "competitorSearch": {
+        "query": "Nogla clips",
+        "primaryTag": "#Nogla",
+        "tags": [],
+        "links": {
+          "youtubeViral": "https://www.youtube.com/results?search_query=Nogla+clips&sp=CAMSAggE",
+          "youtubeLatest": "https://www.youtube.com/results?search_query=Nogla+clips&sp=CAISBAgCEAE%253D",
+          "youtubeHashtag": "https://www.youtube.com/hashtag/nogla",
+          "instagramTag": "https://www.instagram.com/explore/tags/nogla/",
+          "tiktokTag": "https://www.tiktok.com/tag/nogla",
+          "xLive": "https://x.com/search?q=Nogla+clips&f=live",
+          "googleIgReels": "https://www.google.com/search?q=site%3Ainstagram.com%2Freel+%22Nogla+shorts%22",
+          "googleYtShorts": "https://www.google.com/search?q=site%3Ayoutube.com%2Fshorts+%22Nogla+shorts%22"
+        }
+      },
+      "competitorClips": [],
       "summary": "The Nogla $5,000 Clipping Campaign, powered by Nogla, has ended. See the live clipping campaigns you can join now on Reach Clipping.",
       "faq": "",
       "firstSeenAt": "2026-12-31T09:35:36Z",
-      "lastSyncedAt": "2026-12-31T09:45:08Z",
+      "lastSyncedAt": "2026-12-31T09:56:22Z",
       "isNew": false
     },
     {
@@ -1744,7 +2071,7 @@
       "source": "reachclipping",
       "sourceName": "Reach Clipping",
       "title": "$2,500 Pilat Clipping Campaign",
-      "creator": "Pilat, has ended. See the live clipping campaigns you can join now on Reach Clipping.\">",
+      "creator": "Pilat",
       "status": "ended",
       "dealType": "per_view",
       "primaryCategory": "youtuber",
@@ -1792,10 +2119,26 @@
       "redFlags": [],
       "hooks": [],
       "resources": [],
+      "competitorSearch": {
+        "query": "Pilat clips",
+        "primaryTag": "#Pilat",
+        "tags": [],
+        "links": {
+          "youtubeViral": "https://www.youtube.com/results?search_query=Pilat+clips&sp=CAMSAggE",
+          "youtubeLatest": "https://www.youtube.com/results?search_query=Pilat+clips&sp=CAISBAgCEAE%253D",
+          "youtubeHashtag": "https://www.youtube.com/hashtag/pilat",
+          "instagramTag": "https://www.instagram.com/explore/tags/pilat/",
+          "tiktokTag": "https://www.tiktok.com/tag/pilat",
+          "xLive": "https://x.com/search?q=Pilat+clips&f=live",
+          "googleIgReels": "https://www.google.com/search?q=site%3Ainstagram.com%2Freel+%22Pilat+shorts%22",
+          "googleYtShorts": "https://www.google.com/search?q=site%3Ayoutube.com%2Fshorts+%22Pilat+shorts%22"
+        }
+      },
+      "competitorClips": [],
       "summary": "The $2,500 Pilat Clipping Campaign, powered by Pilat, has ended. See the live clipping campaigns you can join now on Reach Clipping.",
       "faq": "",
       "firstSeenAt": "2026-12-31T09:35:36Z",
-      "lastSyncedAt": "2026-12-31T09:45:08Z",
+      "lastSyncedAt": "2026-12-31T09:56:22Z",
       "isNew": false
     },
     {
@@ -1804,7 +2147,7 @@
       "source": "reachclipping",
       "sourceName": "Reach Clipping",
       "title": "$7,500 Silky Pool Campaign",
-      "creator": "Silky, has ended. See the live clipping campaigns you can join now on Reach Clipping.\">",
+      "creator": "Silky",
       "status": "ended",
       "dealType": "pool",
       "primaryCategory": "youtuber",
@@ -1852,10 +2195,26 @@
       "redFlags": [],
       "hooks": [],
       "resources": [],
+      "competitorSearch": {
+        "query": "Silky clips",
+        "primaryTag": "#Silky",
+        "tags": [],
+        "links": {
+          "youtubeViral": "https://www.youtube.com/results?search_query=Silky+clips&sp=CAMSAggE",
+          "youtubeLatest": "https://www.youtube.com/results?search_query=Silky+clips&sp=CAISBAgCEAE%253D",
+          "youtubeHashtag": "https://www.youtube.com/hashtag/silky",
+          "instagramTag": "https://www.instagram.com/explore/tags/silky/",
+          "tiktokTag": "https://www.tiktok.com/tag/silky",
+          "xLive": "https://x.com/search?q=Silky+clips&f=live",
+          "googleIgReels": "https://www.google.com/search?q=site%3Ainstagram.com%2Freel+%22Silky+shorts%22",
+          "googleYtShorts": "https://www.google.com/search?q=site%3Ayoutube.com%2Fshorts+%22Silky+shorts%22"
+        }
+      },
+      "competitorClips": [],
       "summary": "The $7,500 Silky Pool Campaign, powered by Silky, has ended. See the live clipping campaigns you can join now on Reach Clipping.",
       "faq": "",
       "firstSeenAt": "2026-12-31T09:35:36Z",
-      "lastSyncedAt": "2026-12-31T09:45:08Z",
+      "lastSyncedAt": "2026-12-31T09:56:22Z",
       "isNew": false
     },
     {
@@ -1864,7 +2223,7 @@
       "source": "reachclipping",
       "sourceName": "Reach Clipping",
       "title": "$7,500 Emiru Clipping Campaign",
-      "creator": "Emiru, has ended. See the live clipping campaigns you can join now on Reach Clipping.\">",
+      "creator": "Emiru",
       "status": "ended",
       "dealType": "per_view",
       "primaryCategory": "youtuber",
@@ -1912,10 +2271,26 @@
       "redFlags": [],
       "hooks": [],
       "resources": [],
+      "competitorSearch": {
+        "query": "Emiru clips",
+        "primaryTag": "#Emiru",
+        "tags": [],
+        "links": {
+          "youtubeViral": "https://www.youtube.com/results?search_query=Emiru+clips&sp=CAMSAggE",
+          "youtubeLatest": "https://www.youtube.com/results?search_query=Emiru+clips&sp=CAISBAgCEAE%253D",
+          "youtubeHashtag": "https://www.youtube.com/hashtag/emiru",
+          "instagramTag": "https://www.instagram.com/explore/tags/emiru/",
+          "tiktokTag": "https://www.tiktok.com/tag/emiru",
+          "xLive": "https://x.com/search?q=Emiru+clips&f=live",
+          "googleIgReels": "https://www.google.com/search?q=site%3Ainstagram.com%2Freel+%22Emiru+shorts%22",
+          "googleYtShorts": "https://www.google.com/search?q=site%3Ayoutube.com%2Fshorts+%22Emiru+shorts%22"
+        }
+      },
+      "competitorClips": [],
       "summary": "The $7,500 Emiru Clipping Campaign, powered by Emiru, has ended. See the live clipping campaigns you can join now on Reach Clipping.",
       "faq": "",
       "firstSeenAt": "2026-12-31T09:35:36Z",
-      "lastSyncedAt": "2026-12-31T09:45:08Z",
+      "lastSyncedAt": "2026-12-31T09:56:22Z",
       "isNew": false
     },
     {
@@ -1924,7 +2299,7 @@
       "source": "reachclipping",
       "sourceName": "Reach Clipping",
       "title": "$2,500 Lanah Cherry Clipping Campaign",
-      "creator": "Lanah Cherry, has ended. See the live clipping campaigns you can join now on Reach Clipping.\">",
+      "creator": "Lanah Cherry",
       "status": "ended",
       "dealType": "per_view",
       "primaryCategory": "youtuber",
@@ -1971,10 +2346,26 @@
       "redFlags": [],
       "hooks": [],
       "resources": [],
+      "competitorSearch": {
+        "query": "Lanah Cherry clips",
+        "primaryTag": "#LanahCherry",
+        "tags": [],
+        "links": {
+          "youtubeViral": "https://www.youtube.com/results?search_query=Lanah+Cherry+clips&sp=CAMSAggE",
+          "youtubeLatest": "https://www.youtube.com/results?search_query=Lanah+Cherry+clips&sp=CAISBAgCEAE%253D",
+          "youtubeHashtag": "https://www.youtube.com/hashtag/lanahcherry",
+          "instagramTag": "https://www.instagram.com/explore/tags/lanahcherry/",
+          "tiktokTag": "https://www.tiktok.com/tag/lanahcherry",
+          "xLive": "https://x.com/search?q=Lanah+Cherry+clips&f=live",
+          "googleIgReels": "https://www.google.com/search?q=site%3Ainstagram.com%2Freel+%22Lanah+Cherry+shorts%22",
+          "googleYtShorts": "https://www.google.com/search?q=site%3Ayoutube.com%2Fshorts+%22Lanah+Cherry+shorts%22"
+        }
+      },
+      "competitorClips": [],
       "summary": "The $2,500 Lanah Cherry Clipping Campaign, powered by Lanah Cherry, has ended. See the live clipping campaigns you can join now on Reach Clipping.",
       "faq": "",
       "firstSeenAt": "2026-12-31T09:35:36Z",
-      "lastSyncedAt": "2026-12-31T09:45:08Z",
+      "lastSyncedAt": "2026-12-31T09:56:22Z",
       "isNew": false
     },
     {
@@ -1983,14 +2374,13 @@
       "source": "reachclipping",
       "sourceName": "Reach Clipping",
       "title": "$8,000 Clixmas x JBL Clipping Campaign",
-      "creator": "Clix, has ended. See the live clipping campaigns you can join now on Reach Clipping.\">",
+      "creator": "Clix",
       "status": "ended",
       "dealType": "per_view",
       "primaryCategory": "logo",
       "categories": [
         "logo",
-        "gaming",
-        "youtuber"
+        "gaming"
       ],
       "url": "https://reachclipping.com/ClixmasJBL",
       "whopUrl": "",
@@ -2033,10 +2423,26 @@
       "redFlags": [],
       "hooks": [],
       "resources": [],
+      "competitorSearch": {
+        "query": "Clix clips",
+        "primaryTag": "#Clix",
+        "tags": [],
+        "links": {
+          "youtubeViral": "https://www.youtube.com/results?search_query=Clix+clips&sp=CAMSAggE",
+          "youtubeLatest": "https://www.youtube.com/results?search_query=Clix+clips&sp=CAISBAgCEAE%253D",
+          "youtubeHashtag": "https://www.youtube.com/hashtag/clix",
+          "instagramTag": "https://www.instagram.com/explore/tags/clix/",
+          "tiktokTag": "https://www.tiktok.com/tag/clix",
+          "xLive": "https://x.com/search?q=Clix+clips&f=live",
+          "googleIgReels": "https://www.google.com/search?q=site%3Ainstagram.com%2Freel+%22Clix+shorts%22",
+          "googleYtShorts": "https://www.google.com/search?q=site%3Ayoutube.com%2Fshorts+%22Clix+shorts%22"
+        }
+      },
+      "competitorClips": [],
       "summary": "The $8,000 Clixmas x JBL Clipping Campaign, powered by Clix, has ended. See the live clipping campaigns you can join now on Reach Clipping.",
       "faq": "",
       "firstSeenAt": "2026-12-31T09:35:36Z",
-      "lastSyncedAt": "2026-12-31T09:45:08Z",
+      "lastSyncedAt": "2026-12-31T09:56:22Z",
       "isNew": false
     },
     {
@@ -2045,7 +2451,7 @@
       "source": "reachclipping",
       "sourceName": "Reach Clipping",
       "title": "$5,000 Weekly Double Coverage Dedicated Pool Campaign",
-      "creator": "Double Coverage, has ended. See the live clipping campaigns you can join now on Reach Clipping.\">",
+      "creator": "Double Coverage",
       "status": "ended",
       "dealType": "pool",
       "primaryCategory": "youtuber",
@@ -2093,10 +2499,26 @@
       "redFlags": [],
       "hooks": [],
       "resources": [],
+      "competitorSearch": {
+        "query": "Double Coverage clips",
+        "primaryTag": "#DoubleCoverage",
+        "tags": [],
+        "links": {
+          "youtubeViral": "https://www.youtube.com/results?search_query=Double+Coverage+clips&sp=CAMSAggE",
+          "youtubeLatest": "https://www.youtube.com/results?search_query=Double+Coverage+clips&sp=CAISBAgCEAE%253D",
+          "youtubeHashtag": "https://www.youtube.com/hashtag/doublecoverage",
+          "instagramTag": "https://www.instagram.com/explore/tags/doublecoverage/",
+          "tiktokTag": "https://www.tiktok.com/tag/doublecoverage",
+          "xLive": "https://x.com/search?q=Double+Coverage+clips&f=live",
+          "googleIgReels": "https://www.google.com/search?q=site%3Ainstagram.com%2Freel+%22Double+Coverage+shorts%22",
+          "googleYtShorts": "https://www.google.com/search?q=site%3Ayoutube.com%2Fshorts+%22Double+Coverage+shorts%22"
+        }
+      },
+      "competitorClips": [],
       "summary": "The $5,000 Weekly Double Coverage Dedicated Pool Campaign, powered by Double Coverage, has ended. See the live clipping campaigns you can join now on Reach Clipping.",
       "faq": "",
       "firstSeenAt": "2026-12-31T09:35:36Z",
-      "lastSyncedAt": "2026-12-31T09:45:08Z",
+      "lastSyncedAt": "2026-12-31T09:56:22Z",
       "isNew": false
     },
     {
@@ -2105,7 +2527,7 @@
       "source": "reachclipping",
       "sourceName": "Reach Clipping",
       "title": "$5,000 Double Coverage x Sean O'Malley Campaign",
-      "creator": "Double Coverage, has ended. See the live clipping campaigns you can join now on Reach Clipping.\">",
+      "creator": "Double Coverage",
       "status": "ended",
       "dealType": "per_view",
       "primaryCategory": "youtuber",
@@ -2153,10 +2575,26 @@
       "redFlags": [],
       "hooks": [],
       "resources": [],
+      "competitorSearch": {
+        "query": "Double Coverage clips",
+        "primaryTag": "#DoubleCoverage",
+        "tags": [],
+        "links": {
+          "youtubeViral": "https://www.youtube.com/results?search_query=Double+Coverage+clips&sp=CAMSAggE",
+          "youtubeLatest": "https://www.youtube.com/results?search_query=Double+Coverage+clips&sp=CAISBAgCEAE%253D",
+          "youtubeHashtag": "https://www.youtube.com/hashtag/doublecoverage",
+          "instagramTag": "https://www.instagram.com/explore/tags/doublecoverage/",
+          "tiktokTag": "https://www.tiktok.com/tag/doublecoverage",
+          "xLive": "https://x.com/search?q=Double+Coverage+clips&f=live",
+          "googleIgReels": "https://www.google.com/search?q=site%3Ainstagram.com%2Freel+%22Double+Coverage+shorts%22",
+          "googleYtShorts": "https://www.google.com/search?q=site%3Ayoutube.com%2Fshorts+%22Double+Coverage+shorts%22"
+        }
+      },
+      "competitorClips": [],
       "summary": "The $5,000 Double Coverage x Sean O'Malley Campaign, powered by Double Coverage, has ended. See the live clipping campaigns you can join now on Reach Clipping.",
       "faq": "",
       "firstSeenAt": "2026-12-31T09:35:36Z",
-      "lastSyncedAt": "2026-12-31T09:45:08Z",
+      "lastSyncedAt": "2026-12-31T09:56:22Z",
       "isNew": false
     },
     {
@@ -2165,7 +2603,7 @@
       "source": "reachclipping",
       "sourceName": "Reach Clipping",
       "title": "TJR $100,000 Clipping Campaign",
-      "creator": "TJR, has ended. See the live clipping campaigns you can join now on Reach Clipping.\">",
+      "creator": "TJR",
       "status": "ended",
       "dealType": "per_view",
       "primaryCategory": "youtuber",
@@ -2212,10 +2650,26 @@
       "redFlags": [],
       "hooks": [],
       "resources": [],
+      "competitorSearch": {
+        "query": "TJR clips",
+        "primaryTag": "#TJR",
+        "tags": [],
+        "links": {
+          "youtubeViral": "https://www.youtube.com/results?search_query=TJR+clips&sp=CAMSAggE",
+          "youtubeLatest": "https://www.youtube.com/results?search_query=TJR+clips&sp=CAISBAgCEAE%253D",
+          "youtubeHashtag": "https://www.youtube.com/hashtag/tjr",
+          "instagramTag": "https://www.instagram.com/explore/tags/tjr/",
+          "tiktokTag": "https://www.tiktok.com/tag/tjr",
+          "xLive": "https://x.com/search?q=TJR+clips&f=live",
+          "googleIgReels": "https://www.google.com/search?q=site%3Ainstagram.com%2Freel+%22TJR+shorts%22",
+          "googleYtShorts": "https://www.google.com/search?q=site%3Ayoutube.com%2Fshorts+%22TJR+shorts%22"
+        }
+      },
+      "competitorClips": [],
       "summary": "The TJR $100,000 Clipping Campaign, powered by TJR, has ended. See the live clipping campaigns you can join now on Reach Clipping.",
       "faq": "",
       "firstSeenAt": "2026-12-31T09:35:36Z",
-      "lastSyncedAt": "2026-12-31T09:45:08Z",
+      "lastSyncedAt": "2026-12-31T09:56:22Z",
       "isNew": false
     },
     {
@@ -2224,7 +2678,7 @@
       "source": "reachclipping",
       "sourceName": "Reach Clipping",
       "title": "Double Coverage x Brez Podcast | $5,000 Clipping Campaign",
-      "creator": "Double Coverage, has ended. See the live clipping campaigns you can join now on Reach Clipping.\">",
+      "creator": "Double Coverage",
       "status": "ended",
       "dealType": "per_view",
       "primaryCategory": "podcast",
@@ -2272,10 +2726,26 @@
       "redFlags": [],
       "hooks": [],
       "resources": [],
+      "competitorSearch": {
+        "query": "Double Coverage clips",
+        "primaryTag": "#DoubleCoverage",
+        "tags": [],
+        "links": {
+          "youtubeViral": "https://www.youtube.com/results?search_query=Double+Coverage+clips&sp=CAMSAggE",
+          "youtubeLatest": "https://www.youtube.com/results?search_query=Double+Coverage+clips&sp=CAISBAgCEAE%253D",
+          "youtubeHashtag": "https://www.youtube.com/hashtag/doublecoverage",
+          "instagramTag": "https://www.instagram.com/explore/tags/doublecoverage/",
+          "tiktokTag": "https://www.tiktok.com/tag/doublecoverage",
+          "xLive": "https://x.com/search?q=Double+Coverage+clips&f=live",
+          "googleIgReels": "https://www.google.com/search?q=site%3Ainstagram.com%2Freel+%22Double+Coverage+shorts%22",
+          "googleYtShorts": "https://www.google.com/search?q=site%3Ayoutube.com%2Fshorts+%22Double+Coverage+shorts%22"
+        }
+      },
+      "competitorClips": [],
       "summary": "The Double Coverage x Brez Podcast | $5,000 Clipping Campaign, powered by Double Coverage, has ended. See the live clipping campaigns you can join now on Reach Clipping.",
       "faq": "",
       "firstSeenAt": "2026-12-31T09:35:36Z",
-      "lastSyncedAt": "2026-12-31T09:45:08Z",
+      "lastSyncedAt": "2026-12-31T09:56:22Z",
       "isNew": false
     }
   ]

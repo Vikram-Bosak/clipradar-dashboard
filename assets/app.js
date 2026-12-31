@@ -18,6 +18,7 @@
     seenCampaigns: "clipradar_seen_campaigns_v1",
     checks: "clipradar_checks_v1",
     lang: "clipradar_lang_v1",
+    inspo: "clipradar_inspo_v1",
   };
 
   const state = {
@@ -32,6 +33,7 @@
     seenAlerts: new Set(loadStore(STORE_KEYS.seenAlerts, [])),
     seenCampaigns: new Set(loadStore(STORE_KEYS.seenCampaigns, [])),
     checks: loadStore(STORE_KEYS.checks, {}),
+    inspo: loadStore(STORE_KEYS.inspo, {}),
     openCampaignId: null,
   };
 
@@ -501,6 +503,7 @@
             </select>
             <div class="btn-row-tight">
               ${c.isManual ? `<button class="btn btn-sm btn-ghost" data-del-manual="${esc(c.id)}" title="Delete">🗑</button>` : ""}
+              <button class="btn btn-sm btn-ghost" data-open-clippers="${esc(c.id)}" title="दूसरे Clippers के Videos देखें">🕵️</button>
               <button class="btn btn-sm btn-primary" data-open-id="${esc(c.id)}">नियम देखें →</button>
             </div>
           </div>
@@ -512,6 +515,9 @@
   function bindCardEvents(container) {
     container.querySelectorAll("[data-open-id]").forEach((btn) => {
       btn.addEventListener("click", () => openDetailDrawer(btn.dataset.openId));
+    });
+    container.querySelectorAll("[data-open-clippers]").forEach((btn) => {
+      btn.addEventListener("click", () => openDetailDrawer(btn.dataset.openClippers, "otherClippersSection"));
     });
     container.querySelectorAll("[data-track-id]").forEach((sel) => {
       sel.addEventListener("change", () => {
@@ -565,7 +571,30 @@
     bindCardEvents(grid);
   }
 
-  function openDetailDrawer(id) {
+  function buildFallbackSearch(c) {
+    const firstTag = (c.hashtags || [])[0] || "";
+    const rawTag = firstTag.replace(/^#/, "") || (c.creator || c.slug || "").replace(/[^A-Za-z0-9]/g, "");
+    const q = (c.hashtags || []).length ? c.hashtags.slice(0, 2).join(" ") : `${c.creator || c.title} clips`;
+    const p = (c.hashtags || []).length ? c.hashtags.slice(0, 2).map((h) => h.replace(/^#/, "")).join(" ") : (c.creator || c.title);
+    const qEnc = encodeURIComponent(q);
+    const tagSlug = encodeURIComponent(rawTag.toLowerCase());
+    return {
+      query: q,
+      primaryTag: rawTag ? `#${rawTag}` : "",
+      links: {
+        youtubeViral: `https://www.youtube.com/results?search_query=${qEnc}&sp=CAMSAggE`,
+        youtubeLatest: `https://www.youtube.com/results?search_query=${qEnc}&sp=CAISBAgCEAE%253D`,
+        youtubeHashtag: `https://www.youtube.com/hashtag/${tagSlug}`,
+        instagramTag: `https://www.instagram.com/explore/tags/${tagSlug}/`,
+        tiktokTag: `https://www.tiktok.com/tag/${tagSlug}`,
+        xLive: `https://x.com/search?q=${qEnc}&f=live`,
+        googleIgReels: `https://www.google.com/search?q=${encodeURIComponent(`site:instagram.com/reel "${p}"`)}`,
+        googleYtShorts: `https://www.google.com/search?q=${encodeURIComponent(`site:youtube.com/shorts "${p}"`)}`,
+      },
+    };
+  }
+
+  function openDetailDrawer(id, scrollToId = null) {
     const c = getAllCampaigns().find((item) => item.id === id);
     if (!c) return;
     state.openCampaignId = id;
@@ -622,6 +651,56 @@
       ...(c.resources || []),
     ].filter(Boolean);
 
+    const cs = c.competitorSearch?.links ? c.competitorSearch : buildFallbackSearch(c);
+    const ytClips = Array.isArray(c.competitorClips) ? c.competitorClips : [];
+    const savedInspo = state.inspo[id] || [];
+
+    const ytGridHtml = ytClips.length
+      ? `<div class="clippers-grid">${ytClips.map((v) => `
+          <a class="clip-ref-card" href="${esc(v.url)}" target="_blank" rel="noopener">
+            <img class="clip-ref-thumb" src="${esc(v.thumbnail)}" alt="${esc(v.title)}" loading="lazy" />
+            <div class="clip-ref-info">
+              <div class="clip-ref-title">${esc(v.title)}</div>
+              <div class="clip-ref-meta">${esc(v.channel)} · ${fmtNum(v.views)} views</div>
+            </div>
+          </a>
+        `).join("")}</div>`
+      : `<p class="muted" style="margin-top:8px;font-size:12px;">💡 नीचे के 1-click बटन से तुरंत YouTube Shorts, Instagram Reels &amp; TikTok पर इस campaign के <code>${esc(cs.query)}</code> clips देखें। <em>(GitHub Secret में free <code>YOUTUBE_API_KEY</code> डालते ही top YouTube Shorts यहाँ सीधे thumbnail + views के साथ दिखने लगेंगे!)</em></p>`;
+
+    const inspoListHtml = savedInspo.length
+      ? `<div class="saved-inspo-list">${savedInspo.map((item, idx) => `
+          <div class="saved-inspo-item">
+            <div>
+              <a href="${esc(item.url)}" target="_blank" rel="noopener">${esc(item.platform || "Clip")} Video ↗</a>
+              <span class="muted"> · ${esc(item.note || "No note")}</span>
+            </div>
+            <button class="btn btn-sm btn-ghost" data-del-inspo="${idx}">✕</button>
+          </div>
+        `).join("")}</div>`
+      : "";
+
+    const otherClippersHtml = `
+      <div class="detail-section clippers" id="otherClippersSection">
+        <h3>🕵️ दूसरे Clippers के Videos (Competitor Finder)</h3>
+        <p class="muted" style="font-size:12px;">इस campaign के ज़रूरी hashtags/keywords (<code>${esc(cs.query)}</code>) के हिसाब से public uploaded clips खोजें — देखें दूसरे clippers किस style, hook और caption में वीडियो डाल रहे हैं:</p>
+        <div class="clippers-links">
+          <a class="btn btn-sm btn-primary" href="${esc(cs.links.youtubeViral)}" target="_blank" rel="noopener">▶ YT Shorts (Viral) ↗</a>
+          <a class="btn btn-sm btn-ghost" href="${esc(cs.links.youtubeLatest)}" target="_blank" rel="noopener">🕒 YT Shorts (Latest) ↗</a>
+          <a class="btn btn-sm btn-ghost" href="${esc(cs.links.instagramTag)}" target="_blank" rel="noopener">📸 IG Reels ${esc(cs.primaryTag || "#tag")} ↗</a>
+          <a class="btn btn-sm btn-ghost" href="${esc(cs.links.tiktokTag)}" target="_blank" rel="noopener">🎵 TikTok ${esc(cs.primaryTag || "#tag")} ↗</a>
+          <a class="btn btn-sm btn-ghost" href="${esc(cs.links.xLive)}" target="_blank" rel="noopener">𝕏 X (Latest) ↗</a>
+          <a class="btn btn-sm btn-ghost" href="${esc(cs.links.googleIgReels)}" target="_blank" rel="noopener">🔎 Google IG Reels ↗</a>
+        </div>
+        ${ytGridHtml}
+        <form class="inspo-form" id="inspoForm">
+          <input type="url" id="inspoUrl" placeholder="पसंद आई Reel/Short का link paste करें…" required />
+          <input type="text" id="inspoNote" placeholder="Hook / editing note (जैसे Fast captions)" />
+          <button type="submit" class="btn btn-sm btn-primary">+ Save</button>
+        </form>
+        ${inspoListHtml}
+      </div>
+    `;
+
     $("drawerBody").innerHTML = `
       <div class="detail-section">
         <h3>💰 Live Budget स्थिति</h3>
@@ -638,6 +717,8 @@
         </div>
         ${c.source === "reachclipping" && c.status === "live" ? `<div style="margin-top:8px"><button class="btn btn-sm btn-ghost" id="btnLiveBudgetCheck">↻ अभी Live Budget Check करें</button></div>` : ""}
       </div>
+
+      ${otherClippersHtml}
 
       <div class="detail-section">
         <h3>📐 मुख्य Specifications (ज़रूरी Specs)</h3>
@@ -725,8 +806,33 @@
       }
     });
 
+    $("inspoForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const url = $("inspoUrl").value.trim();
+      const note = $("inspoNote").value.trim();
+      const plat = /instagram/i.test(url) ? "IG Reel" : /tiktok/i.test(url) ? "TikTok" : /youtu/i.test(url) ? "YT Short" : /x\.com|twitter/i.test(url) ? "X" : "Clip";
+      state.inspo[id] = [{ url, note, platform: plat, savedAt: new Date().toISOString() }, ...(state.inspo[id] || [])];
+      saveStore(STORE_KEYS.inspo, state.inspo);
+      openDetailDrawer(id, "otherClippersSection");
+      showToast("✓ Competitor clip inspiration save हो गई!");
+    });
+
+    $("drawerBody").querySelectorAll("[data-del-inspo]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.delInspo);
+        state.inspo[id] = (state.inspo[id] || []).filter((_, i) => i !== idx);
+        saveStore(STORE_KEYS.inspo, state.inspo);
+        openDetailDrawer(id, "otherClippersSection");
+      });
+    });
+
     $("detailOverlay").classList.remove("hidden");
     $("detailDrawer").classList.remove("hidden");
+    if (scrollToId) {
+      setTimeout(() => {
+        document.getElementById(scrollToId)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
+    }
   }
 
   function closeDrawers() {
@@ -1036,6 +1142,7 @@
         manualCampaigns: state.manualCampaigns,
         clips: state.clips,
         checks: state.checks,
+        inspo: state.inspo,
       }, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
@@ -1055,10 +1162,12 @@
           if (Array.isArray(data.manualCampaigns)) state.manualCampaigns = data.manualCampaigns;
           if (Array.isArray(data.clips)) state.clips = data.clips;
           if (data.checks) state.checks = data.checks;
+          if (data.inspo) state.inspo = data.inspo;
           saveStore(STORE_KEYS.tracker, state.tracker);
           saveStore(STORE_KEYS.manual, state.manualCampaigns);
           saveStore(STORE_KEYS.clips, state.clips);
           saveStore(STORE_KEYS.checks, state.checks);
+          saveStore(STORE_KEYS.inspo, state.inspo);
           renderAll();
           showToast("✓ Backup import हो गया!");
         } catch {

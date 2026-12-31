@@ -12,6 +12,7 @@ import os
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -336,6 +337,90 @@ def parse_directory() -> list[dict[str, Any]]:
     return entries
 
 
+def build_competitor_search(title: str, creator: str, slug: str, hashtags: list[str]) -> dict[str, Any]:
+    clean_tags = [h.lstrip("#").strip() for h in hashtags if h.lstrip("#").strip()]
+    primary_tag = clean_tags[0] if clean_tags else re.sub(r"[^A-Za-z0-9]", "", creator or slug)
+    clean_creator = re.sub(r"\s*Campaign.*$", "", creator or slug, flags=re.I).strip()
+
+    # Build sharp search query from mandatory campaign hashtag(s) + creator
+    if clean_tags:
+        yt_query = " ".join(f"#{t}" for t in clean_tags[:2])
+        plain_query = " ".join(clean_tags[:2])
+    else:
+        yt_query = f"{clean_creator} clips"
+        plain_query = f"{clean_creator} shorts"
+
+    q_enc = urllib.parse.quote_plus(yt_query)
+    p_enc = urllib.parse.quote_plus(plain_query)
+    tag_slug = urllib.parse.quote(primary_tag.lower())
+    google_ig_q = urllib.parse.quote_plus(f'site:instagram.com/reel "{plain_query}"')
+    google_yt_q = urllib.parse.quote_plus(f'site:youtube.com/shorts "{plain_query}"')
+
+    return {
+        "query": yt_query,
+        "primaryTag": f"#{primary_tag}" if primary_tag else "",
+        "tags": hashtags[:5],
+        "links": {
+            "youtubeViral": f"https://www.youtube.com/results?search_query={q_enc}&sp=CAMSAggE",
+            "youtubeLatest": f"https://www.youtube.com/results?search_query={q_enc}&sp=CAISBAgCEAE%253D",
+            "youtubeHashtag": f"https://www.youtube.com/hashtag/{tag_slug}" if primary_tag else f"https://www.youtube.com/results?search_query={p_enc}",
+            "instagramTag": f"https://www.instagram.com/explore/tags/{tag_slug}/" if primary_tag else f"https://www.instagram.com/explore/search/keyword/?q={p_enc}",
+            "tiktokTag": f"https://www.tiktok.com/tag/{tag_slug}" if primary_tag else f"https://www.tiktok.com/search?q={p_enc}",
+            "xLive": f"https://x.com/search?q={q_enc}&f=live",
+            "googleIgReels": f"https://www.google.com/search?q={google_ig_q}",
+            "googleYtShorts": f"https://www.google.com/search?q={google_yt_q}",
+        },
+    }
+
+
+def fetch_youtube_competitor_clips(api_key: str, query: str, max_results: int = 6) -> list[dict[str, Any]]:
+    if not api_key or not query:
+        return []
+    search_url = (
+        "https://www.googleapis.com/youtube/v3/search"
+        f"?part=snippet&type=video&videoDuration=short&order=viewCount"
+        f"&maxResults={max_results}&q={urllib.parse.quote(query)}&key={urllib.parse.quote(api_key)}"
+    )
+    search_data = fetch_json(search_url)
+    if not search_data:
+        return []
+    items = search_data.get("items", [])
+    video_ids = [it.get("id", {}).get("videoId") for it in items if it.get("id", {}).get("videoId")]
+    if not video_ids:
+        return []
+
+    stats_map: dict[str, dict[str, Any]] = {}
+    stats_url = (
+        "https://www.googleapis.com/youtube/v3/videos"
+        f"?part=statistics&id={urllib.parse.quote(','.join(video_ids))}&key={urllib.parse.quote(api_key)}"
+    )
+    stats_data = fetch_json(stats_url)
+    if stats_data:
+        for st in stats_data.get("items", []):
+            stats_map[st.get("id", "")] = st.get("statistics", {})
+
+    clips = []
+    for it in items:
+        vid = it.get("id", {}).get("videoId")
+        if not vid:
+            continue
+        sn = it.get("snippet", {})
+        st = stats_map.get(vid, {})
+        thumb = (sn.get("thumbnails", {}).get("medium") or sn.get("thumbnails", {}).get("default") or {}).get("url", "")
+        clips.append({
+            "videoId": vid,
+            "platform": "YouTube",
+            "title": html_lib.unescape(sn.get("title", ""))[:120],
+            "channel": html_lib.unescape(sn.get("channelTitle", ""))[:60],
+            "publishedAt": sn.get("publishedAt", ""),
+            "thumbnail": thumb,
+            "url": f"https://www.youtube.com/shorts/{vid}",
+            "views": int(st.get("viewCount", 0) or 0),
+            "likes": int(st.get("likeCount", 0) or 0),
+        })
+    return clips
+
+
 def parse_campaign_page(entry: dict[str, Any]) -> dict[str, Any]:
     slug = entry["slug"]
     url = entry["url"]
@@ -354,8 +439,11 @@ def parse_campaign_page(entry: dict[str, Any]) -> dict[str, Any]:
     thumbnail = html_lib.unescape(m_img.group(1)).strip() if m_img else ""
 
     # Creator / Eyebrow ("A Reach Campaign · Powered by X")
-    m_eye = re.search(r"Powered by\s+([^<\n]+)", page_html, flags=re.I)
-    creator = html_lib.unescape(m_eye.group(1)).strip() if m_eye else ""
+    m_eye = re.search(r"A Reach Campaign[^<]*Powered by\s+([^<\"'\n]+)", page_html, flags=re.I)
+    if not m_eye:
+        m_eye = re.search(r"Powered by\s+([^<\"'\n.]+)", page_html, flags=re.I)
+    creator = html_lib.unescape(m_eye.group(1)).strip().rstrip(".,;:") if m_eye else ""
+    creator = re.sub(r"\s+", " ", creator).strip()
 
     # Sections
     summary_html = extract_section(page_html, "campaign-summary")
@@ -525,6 +613,8 @@ def parse_campaign_page(entry: dict[str, Any]) -> dict[str, Any]:
         "redFlags": red_flags,
         "hooks": hooks[:10],
         "resources": resources[:12],
+        "competitorSearch": build_competitor_search(title, creator, slug, hashtags),
+        "competitorClips": [],
         "summary": meta_desc,
         "faq": " ".join(strip_tags(faq_html).split())[:350],
     }
@@ -712,6 +802,10 @@ def main() -> int:
     selected = live_entries + ended_entries
     print(f"Found {len(live_entries)} live and {len(ended_entries)} archived campaigns to sync.")
 
+    yt_api_key = os.getenv("YOUTUBE_API_KEY", "").strip()
+    if yt_api_key:
+        print("YOUTUBE_API_KEY detected: fetching live competitor YouTube Shorts for active campaigns...")
+
     campaigns: list[dict[str, Any]] = []
     errors = 0
     for idx, entry in enumerate(selected, 1):
@@ -721,6 +815,13 @@ def main() -> int:
             item["firstSeenAt"] = prev.get("firstSeenAt", now_iso) if prev else now_iso
             item["lastSyncedAt"] = now_iso
             item["isNew"] = (prev is None) if len(prev_map) > 0 else False
+
+            if yt_api_key and item["status"] == "live":
+                q = (item.get("competitorSearch") or {}).get("query", "")
+                yt_clips = fetch_youtube_competitor_clips(yt_api_key, q, max_results=6)
+                item["competitorClips"] = yt_clips or (prev.get("competitorClips", []) if prev else [])
+            elif prev and prev.get("competitorClips"):
+                item["competitorClips"] = prev.get("competitorClips", [])
 
             # Track budget movement since last sync so user sees whose budget is dropping!
             if prev and item["status"] == "live":
