@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2027-01-01T11:34:25Z",
+  "updatedAt": "2027-01-01T19:03:05Z",
   "model": "gemini-2.5-flash",
-  "count": 14,
+  "count": 22,
   "guides": {
     "cr:ee1897c4-4c17-42b8-b67e-fd3a7cc5ed40": {
       "hash": "781215872",
@@ -542,6 +542,300 @@
           "✅ क्या BOXABL का logo/watermark साफ़ दिख रहा है?",
           "✅ क्या captions लगे हैं और #ClipFarm hashtag डाला है?",
           "✅ क्या US audience के हिसाब से hook दमदार है?"
+        ]
+      }
+    },
+    "cr:36fcb21f-b84c-439f-94dd-cb9cd4ca8853": {
+      "hash": "1370554679",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-01T19:02:32Z",
+      "guide": {
+        "verdict": "JOIN",
+        "verdict_badge": "🔥 JOIN करें (Beginner CPM के लिए बढ़िया)",
+        "verdict_reason": "अच्छा $2.50 CPM और $10,451+ बजट बचा है, नए clippers के लिए बढ़िया मौका है।",
+        "summary_hi": "यह SEGA के Persona 4 Revival TGA Orchestra पर आधारित कैंपेन है। इसमें आपको Per View ($2.50 per 1K views) के हिसाब से पैसे मिलेंगे और कुल बजट $12,000 का है।",
+        "editing_rules": [
+          "✂️ वीडियो का आस्पेक्ट रेश्यो 9:16 रखें और 100% ओरिजिनल रिएक्शन या कमेंट्री जोड़ें।"
+        ],
+        "uploading_rules": [
+          "📤 TikTok, Instagram Reels या YouTube Shorts पर पोस्ट करें और Captions जरूर लगाएं।"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 टाइटल ऐसा बनाएं जो US audience का ध्यान तुरंत खींचे।",
+          "sample_title": "Persona 4 Revival at TGA Orchestra is Insane!",
+          "description_tip": "Description में SEGA और Persona 4 से जुड़े कीवर्ड्स सिंपल इंग्लिश में लिखें।",
+          "hashtags_line": "#SEGA #Persona4 #TGA #Gaming",
+          "hook_idea": "🎣 पहले 2-3 सेकंड में orchestra का सबसे शानदार म्यूजिक पार्ट दिखाएं।"
+        },
+        "avoid_risks": [
+          "⚠️ बिना अपनी कमेंट्री या रिएक्शन के सीधा वीडियो अपलोड न करें, वरना रिजेक्ट हो सकते हैं।"
+        ],
+        "checklist_hi": [
+          "✅ 9:16 वर्टिकल फॉर्मेट चेक करें",
+          "✅ Captions एडेड हैं या नहीं देखें",
+          "✅ #SEGA hashtag शामिल है"
+        ]
+      }
+    },
+    "cr:8d3ea365-38c8-4aec-aa03-cd1f97a3fad3": {
+      "hash": "4231379099",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-01T19:02:37Z",
+      "guide": {
+        "verdict": "JOIN",
+        "verdict_badge": "🔥 JOIN करें (Beginner CPM के लिए बढ़िया)",
+        "verdict_reason": "यह campaign नया है, $2 CPM दे रहा है और budget भी ज़्यादा बचा है (अंदर बहुत कम clippers हैं)।",
+        "summary_hi": "यह 'TrollHeim: Gnomes' survival game का clipping campaign है। इसमें आपको US/English audience के लिए game footage को edit करके Instagram, TikTok या YouTube पर डालना है और views के हिसाब से $2 per 1K views payout मिलेगा।",
+        "editing_rules": [
+          "✂️ Video size हमेशा 9:16 vertical रखना है।",
+          "✂️ Captions लगाना ज़रूरी है ताकि US audience को आसानी से समझ आए।",
+          "✂️ Game के best survival moments को fast-paced cut करो।"
+        ],
+        "uploading_rules": [
+          "📤 आप Instagram, TikTok और YouTube तीनों platforms पर upload कर सकते हैं।",
+          "📤 Audience requirement और submit window के लिए campaign brief ज़रूर चेक करें।",
+          "📤 MVR (Minimum Views Rule) इस Brief में साफ़ नहीं है।"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 Title छोटा और catchy होना चाहिए जो US gamers को game try करने पर मजबूर करे।",
+          "sample_title": "Surviving the wildest Gnome attack in TrollHeim!",
+          "description_tip": "Description में game का excitement दिखाओ और US audience से question पूछो।",
+          "hashtags_line": "#TrollHeim #gaming #survivalgame #gnomes",
+          "hook_idea": "🎣 शुरुआत के 2-3 सेकंड में कोई खतरनाक या funny gnome attack दिखाओ ताकि viewer scroll न कर पाए।"
+        },
+        "avoid_risks": [
+          "⚠️ Copyrighted music या unapproved footage इस्तेमाल करने से बचें।",
+          "⚠️ Bot views या fake engagement बिल्कुल न बढ़ाएं वरना account ban हो सकता है।"
+        ],
+        "checklist_hi": [
+          "✅ क्या video का aspect ratio 9:16 है?",
+          "✅ क्या English captions ठीक से लगे हैं?",
+          "✅ क्या description में #TrollHeim hashtag डाला है?"
+        ]
+      }
+    },
+    "reach:Absorber": {
+      "hash": "357747979",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-01T19:02:40Z",
+      "guide": {
+        "verdict": "JOIN",
+        "verdict_badge": "🔥 JOIN करें (Beginner CPM के लिए बढ़िया)",
+        "verdict_reason": "$1 का CPM अच्छा है और $7415+ बजट बचा है, नए clippers के लिए सही मौका है।",
+        "summary_hi": "यह Absorber के Fortnite livestreams का clipping campaign है। इसमें $1 प्रति 1K views मिलता है और payout के लिए कम से कम 10,000 views (MVR) चाहिए।",
+        "editing_rules": [
+          "✂️ सिर्फ Absorber के 17th Dec के बाद वाले Fortnite livestream फुटेज का इस्तेमाल करें, कोई बाहर की क्लिप या filler नहीं।"
+        ],
+        "uploading_rules": [
+          "📤 वीडियो TikTok, Instagram Reels और YouTube Shorts पर डालें और post करने के 30 minutes के अंदर submit करें।"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 Title में creator का नाम और Fortnite gameplay का मजेदार मोमेंट लिखें।",
+          "sample_title": "Absorber insane Fortnite clutch moment! 🤯",
+          "description_tip": "Caption में engaging text लिखें और जरूरी hashtag जरूर जोड़ें।",
+          "hashtags_line": "#absorberfortnite #fortnite #gaming",
+          "hook_idea": "🎣 शुरुआत के 2-3 सेकंड में Absorber का कोई मजेदार रिएक्शन या तगड़ा Fortnite play दिखाएं।"
+        },
+        "avoid_risks": [
+          "⚠️ किसी भी तरह का logo न लगाएं, botting न करें, और hate farming या drama captions से बचें।"
+        ],
+        "checklist_hi": [
+          "✅ क्या वीडियो सिर्फ Absorber के stream से है?",
+          "✅ क्या 9:16 vertical format में है?",
+          "✅ क्या captions में #absorberfortnite लगा है?",
+          "✅ क्या 30 minutes के अंदर submit किया?"
+        ]
+      }
+    },
+    "cr:65c6d11e-b2c6-43a0-bdd7-07eef65d6e3b": {
+      "hash": "2906180236",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-01T19:02:44Z",
+      "guide": {
+        "verdict": "JOIN",
+        "verdict_badge": "🔥 JOIN करें (Beginner CPM के लिए बढ़िया)",
+        "verdict_reason": "सिर्फ 2 active clippers हैं और बजट $9,800+ बचा है, इसलिए कॉम्पिटिशन कम है और कमाने का अच्छा मौका है।",
+        "summary_hi": "यह PBInvesting का dedicated account campaign है जिसमें आपको उनके streams और videos से 9:16 short-form clips बनाकर Instagram और TikTok पर डालने हैं। payout $1 per 1K views (per-view deal) के हिसाब से मिलेगा और max payout $300 है।",
+        "editing_rules": [
+          "✂️ Video का aspect ratio हमेशा 9:16 रखें।"
+        ],
+        "uploading_rules": [
+          "📤 Instagram और TikTok प्लेटफार्म पर ही अपलोड करें।",
+          "📤 Captions का इस्तेमाल जरूर करें।"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 Title catchy और US audience के लिए English में रखें (max 70 characters)।",
+          "sample_title": "PBInvesting trading secrets revealed!",
+          "description_tip": "Description brief के अनुसार रखें और rules फॉलो करें।",
+          "hashtags_line": "#10000",
+          "hook_idea": "🎣 पहले 2-3 सेकंड में कोई चौंकाने वाला trading moment या bold statement दिखाएं ताकि दर्शक रुक जाएं।"
+        },
+        "avoid_risks": [
+          "⚠️ Brief में साफ़ नहीं है - पर copyright और unapproved footage से बचें।"
+        ],
+        "checklist_hi": [
+          "✅ क्या वीडियो 9:16 है?",
+          "✅ क्या captions लगे हैं?",
+          "✅ क्या सही hashtag (#10000) डाला है?"
+        ]
+      }
+    },
+    "cr:7b094e71-4021-4c56-95ad-e1c0c3cd7f1a": {
+      "hash": "1008986519",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-01T19:02:50Z",
+      "guide": {
+        "verdict": "JOIN",
+        "verdict_badge": "🔥 JOIN करें (Beginner CPM के लिए बढ़िया)",
+        "verdict_reason": "अच्छा $2 CPM मिल रहा है और $3,323+ का बजट बाकी है, जो नए clippers के लिए सही है।",
+        "summary_hi": "यह campaign 'Meta-Klage' compensation के बारे में है जहाँ German courts द्वारा Meta पर केस और users को मिलने वाले मुआवजे की बात है। इसमें per_view deal है यानी हर 1K views पर $2 मिलेंगे और maximum payout $200 तक है।",
+        "editing_rules": [
+          "✂️ वीडियो का aspect ratio हमेशा 9:16 रखें और बिना फालतू के cuts के fast-paced रखें।",
+          "✂️ Captions लगाना जरूरी है, इसलिए clear और bold auto-captions का इस्तेमाल करें।",
+          "✂️ वीडियो की length brief के हिसाब से रखें और engaging बनाएं।"
+        ],
+        "uploading_rules": [
+          "📤 आप इसे Instagram, TikTok और YouTube तीनों platforms पर upload कर सकते हैं.",
+          "📤 Submit करने से पहले platform की guidelines और submit window जरूर check कर लें।",
+          "📤 MVR (Minimum Views Requirement) के बारे में Brief में साफ़ नहीं है।"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 Title में catchy US-focused hook रखें जो German courts या Meta compensation पर ध्यान खींचे।",
+          "sample_title": "Did Meta owe you money? Check this now!",
+          "description_tip": "Description में clear call-to-action दें ताकि US/English audience link check करे।",
+          "hashtags_line": "#METAKLAGE",
+          "hook_idea": "🎣 शुरुआत के 2-3 seconds में बोलें: 'If you used Facebook or Instagram in Germany, Meta might owe you cash!'"
+        },
+        "avoid_risks": [
+          "⚠️ Copyrighted या unapproved footage का इस्तेमाल करने से बचें, सिर्फ official source assets उसे करें।",
+          "⚠️ Fake views या botting का बिल्कुल इस्तेमाल न करें वरना ban हो सकते हैं।"
+        ],
+        "checklist_hi": [
+          "✅ क्या वीडियो 9:16 vertical format में है?",
+          "✅ क्या Captions properly added हैं?",
+          "✅ क्या caption में #METAKLAGE hashtag डाला है?",
+          "✅ क्या hook शुरू के 3 सेकंड में strong है?"
+        ]
+      }
+    },
+    "cr:927a5164-d7cd-48c9-9e0f-4c01d336877a": {
+      "hash": "3127956687",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-01T19:02:55Z",
+      "guide": {
+        "verdict": "JOIN",
+        "verdict_badge": "🔥 JOIN करें (Beginner CPM के लिए बढ़िया)",
+        "verdict_reason": "$1.50 का तगड़ा CPM मिल रहा है और बजट अभी काफी बचा हुआ है ($893.95)।",
+        "summary_hi": "यह ExoticLoot (Roblox marketplace) का Roblox गेमिंग कैंपेन है। इसमें आपको MM2, Adopt Me और Blox Fruits आइटम्स प्रमोट करने हैं और हर 1K views पर $1.50 मिलेंगे।",
+        "editing_rules": [
+          "✂️ वीडियो का aspect ratio 9:16 रखें और Roblox rare items को कूल तरीके से दिखाएं।",
+          "✂️ Captions लगाना जरूरी है, साफ और बड़े फॉन्ट इस्तेमाल करें।",
+          "✂️ Brief में duration साफ नहीं है, इसलिए वीडियो को क्रिस्प और फास्ट-पेस्ड रखें।"
+        ],
+        "uploading_rules": [
+          "📤 Instagram, TikTok और YouTube तीनों प्लेटफॉर्म्स पर अपलोड कर सकते हैं।",
+          "📤 MVR (Minimum Views Required) के बारे में Brief में साफ़ नहीं है।",
+          "📤 Submit window की जानकारी के लिए campaign page चेक करें।"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 Title ऐसा बनाएं जो US gamers का ध्यान खींचे और Roblox items से जुड़ा हो।",
+          "sample_title": "How I got the rarest Roblox item for cheap!",
+          "description_tip": "Description में डिस्काउंट और एक्सक्लूसिव डील्स के बारे में बताएं।",
+          "hashtags_line": "#ExoticLoot #Roblox #AdoptMe #BloxFruits #MM2",
+          "hook_idea": "🎣 पहले 2-3 सेकंड में कोई बहुत हीレア (Rare) Roblox item दिखाएं और कहें 'Get this for 90% off!'"
+        },
+        "avoid_risks": [
+          "⚠️ Brief में साफ़ नहीं है, फिर भी किसी दूसरे का copyrighted फुटेज सीधा चोरी न करें।",
+          "⚠️ Bot views या fake engagement बिल्कुल न बढ़ाएं वरना बैन हो सकते हैं।",
+          "⚠️ Child safety guidelines का पूरा ध्यान रखें क्योंकि यह Roblox गेम है।"
+        ],
+        "checklist_hi": [
+          "✅ 9:16 वर्टिकल साइज़ चेक कर लिया है?",
+          "✅ Captions ऑन हैं?",
+          "✅ #ExoticLoot hashtag डाल दिया है?"
+        ]
+      }
+    },
+    "reach:REACH": {
+      "hash": "4203309147",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-01T19:02:59Z",
+      "guide": {
+        "verdict": "CAREFUL",
+        "verdict_badge": "🟡 ध्यान से करें",
+        "verdict_reason": "यह campaign सिर्फ Reach staff के लिए है, $0.75 CPM और US audience target करना जरूरी है।",
+        "summary_hi": "यह Reach Clipping का $1,000 budget वाला campaign है। इसमें आपको US, UK जैसी native English audience को target करना है। Payout $0.75 per 1K views है और minimum 5,000 views (MVR) होने पर payout मिलता है।",
+        "editing_rules": [
+          "✂️ Video 9:16 aspect ratio में बनाएं और captions जरूर लगाएं।",
+          "✂️ किसी भी तरह का unauthorized logo इस्तेमाल न करें, सिर्फ Reach का logo allowed है।",
+          "✂️ Internal information, dashboard screenshots या staff chat कभी न दिखाएं।"
+        ],
+        "uploading_rules": [
+          "📤 TikTok, Instagram Reels, YouTube Shorts या X पर ही पोस्ट करें।",
+          "📤 Video पोस्ट करने के 30 minutes के अंदर submit करना जरूरी है।",
+          "📤 Audience कम से कम 50% US, CA, AU, UK, NZ जैसी English-speaking countries की होनी चाहिए।"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 Title में Reach या ReachClipping का mention जरूर करें और positive रखें।",
+          "sample_title": "How Reach Clipping is changing the game for creators in 2024",
+          "description_tip": "Caption में Reach को tag करें और positive details दें, negative या misleading बातें न लिखें।",
+          "hashtags_line": "#ReachClipping #ContentCreator #ClippingTips",
+          "hook_idea": "🎣 पहले 2-3 सेकंड में bold statement दें जैसे: 'How I started clipping for Reach and scaled up fast!'"
+        },
+        "avoid_risks": [
+          "⚠️ Botting या fake engagement (reposts, collab posts) का इस्तेमाल बिल्कुल न करें वरना ban हो जाएंगे।",
+          "⚠️ Reach या clients के बारे में कोई भी negative या misleading post न डालें।",
+          "⚠️ Internal data, submission numbers या earnings के screenshots leak न करें।"
+        ],
+        "checklist_hi": [
+          "✅ क्या video 9:16 vertical format में है?",
+          "✅ क्या captions properly added हैं?",
+          "✅ क्या audience US/UK targeted है?",
+          "✅ क्या posting के 30 मिनट के अंदर submit कर दिया है?"
+        ]
+      }
+    },
+    "cr:c0c37381-e244-4643-98bd-edbff4bc1465": {
+      "hash": "1147425129",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-01T19:03:05Z",
+      "guide": {
+        "verdict": "CAREFUL",
+        "verdict_badge": "🟡 ध्यान से करें",
+        "verdict_reason": "Budget कम है (72.5% khatam) और competition zyadatar 3,265 clippers ki wajah se high hai.",
+        "summary_hi": "Yeh FundingPips ka trading clipping campaign hai jisme $3 per 1K views milta hai. Total budget kaafi kam ($1,101) bacha hai aur bahut saare clippers participate kar rahe hain.",
+        "editing_rules": [
+          "✂️ Raw footage se aggressive cuts aur scroll-stopping loops banao.",
+          "📱 9:16 aspect ratio aur duration brief ke mutabiq rakho."
+        ],
+        "uploading_rules": [
+          "📤 Instagram, TikTok aur YouTube par upload karein.",
+          "✅ Captions lagana zaroori hai.",
+          "⏳ Submit window aur MVR requirement: Brief मॏबाटिक Brief में साफ़ नहीं है."
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 Trading psychology ya chart setup par focus karte hue catchy English title likhein.",
+          "sample_title": "How to Pass Any Prop Firm Challenge in 2024",
+          "description_tip": "US audience ko target karne ke liye trading tips aur clear CTA ke sath description likhein.",
+          "hashtags_line": "#Fundingpips",
+          "hook_idea": "🎣 Pehle 2-3 seconds mein koi bada trading fail ya insane profit reveal dikhakar hook karo."
+        },
+        "avoid_risks": [
+          "⚠️ Low remaining budget ki wajah se payout jaldi band ho sakta hai.",
+          "⚠️ Copyright ya unapproved footage use karne se reject ho sakte hain."
+        ],
+        "checklist_hi": [
+          "✅ 9:16 vertical video size check kiya?",
+          "✅ #Fundingpips hashtag add kiya?",
+          "✅ Captions properly lagi hain?"
         ]
       }
     }
