@@ -2159,10 +2159,15 @@
       const ready = window.ClipRadarAI.hasApiKey();
       const pMeta = window.ClipRadarAI.PROVIDERS[cfg.provider] || window.ClipRadarAI.PROVIDERS.gemini;
 
-      if ($("aiTopDot")) $("aiTopDot").classList.toggle("ready", ready);
+      const sharedCount = window.ClipRadarAI?.getSharedCount ? window.ClipRadarAI.getSharedCount() : 0;
+      if ($("aiTopDot")) $("aiTopDot").classList.toggle("ready", ready || sharedCount > 0);
       if ($("aiKeyStatusBadge")) {
-        $("aiKeyStatusBadge").textContent = ready ? `✅ Connected · ${cfg.provider.toUpperCase()} (${cfg.model})` : "⚠️ Key Not Set";
-        $("aiKeyStatusBadge").className = `badge ${ready ? "opp-strong" : "opp-skip"}`;
+        $("aiKeyStatusBadge").textContent = ready
+          ? `✅ Browser Key · ${cfg.provider.toUpperCase()} (${cfg.model})`
+          : sharedCount > 0
+          ? `✅ Auto-Sync Active · ${sharedCount} Hindi Guides Ready`
+          : "⚠️ Key Not Set";
+        $("aiKeyStatusBadge").className = `badge ${ready || sharedCount > 0 ? "opp-strong" : "opp-skip"}`;
       }
       if ($("aiCacheCount")) $("aiCacheCount").textContent = String(window.ClipRadarAI.getCacheCount());
       if ($("aiBaseUrlWrap")) $("aiBaseUrlWrap").style.display = cfg.provider === "custom" ? "flex" : "none";
@@ -2396,5 +2401,12 @@
   });
 
   bindEvents();
+  if (window.ClipRadarAI?.loadSharedGuides) {
+    window.ClipRadarAI.loadSharedGuides().then(() => {
+      updateAiStatusUi();
+      renderCampaigns();
+      if (state.openCampaignId) openDetailDrawer(state.openCampaignId);
+    });
+  }
   loadData();
 })();

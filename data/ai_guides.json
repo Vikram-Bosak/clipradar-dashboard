@@ -1,0 +1,243 @@
+{
+  "updatedAt": "2027-01-01T04:38:50Z",
+  "model": "gemini-2.5-flash",
+  "count": 6,
+  "guides": {
+    "cr:ee1897c4-4c17-42b8-b67e-fd3a7cc5ed40": {
+      "hash": "781215872",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-01T04:38:33Z",
+      "guide": {
+        "verdict": "JOIN",
+        "verdict_badge": "🔥 JOIN करें (Beginner CPM के लिए बढ़िया)",
+        "verdict_reason": "अच्छा $5 CPM, कम active clippers (4) और काफी budget बचा है ($4,658)।",
+        "summary_hi": "यह Hera - AI Motion Graphics का UGC कैंपेन है जो per-view model पर काम करता है। इसमें आपको US/English audience के लिए AI tool को promote करना है और हर 1K views पर $5 मिलेंगे।",
+        "editing_rules": [
+          "✂️ 9:16 aspect ratio में video बनाएं और duration brief के हिसाब से रखें।",
+          "✂️ Captions लगाना ज़रूरी है ताकि US audience को आसानी से समझ आए।",
+          "✂️ Discord join करके source assets और full rules campaign page से download करें।"
+        ],
+        "uploading_rules": [
+          "📤 Instagram, TikTok और YouTube तीनों platforms पर upload कर सकते हैं.",
+          "📤 MVR (Minimum Views Requirement) Brief में साफ़ नहीं है.",
+          "📤 Sign-up के लिए viewers को discord.gg/3vvyeZaATd join karne ko bole."
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 Title catchy रखें जो AI motion graphics और Hera AI के बारे में बताए।",
+          "sample_title": "Create crazy AI motion graphics with Hera AI 🤯",
+          "description_tip": "Description में discord link और sign-up call to action जरूर दें।",
+          "hashtags_line": "#Hera",
+          "hook_idea": "🎣 पहले 2-3 सेकंड में कोई हैरान कर देने वाला AI animation दिखाकर hook बनाएं।"
+        },
+        "avoid_risks": [
+          "⚠️ Brief में साफ़ नहीं है (कोई specific ban risk mention नहीं है, फिर भी unapproved footage और bot views से बचें)।"
+        ],
+        "checklist_hi": [
+          "✅ क्या video 9:16 vertical format में है?",
+          "✅ क्या captions properly added हैं?",
+          "✅ क्या #Hera hashtag use किया है?"
+        ]
+      }
+    },
+    "cr:5f708159-a7e9-457c-9791-850f60fb513a": {
+      "hash": "90921078",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-01T04:38:36Z",
+      "guide": {
+        "verdict": "JOIN",
+        "verdict_badge": "🔥 JOIN करें (Beginner CPM के लिए बढ़िया)",
+        "verdict_reason": "$4.0 का बढ़िया CPM मिल रहा है और पूरा $2000 बजट बचा है, नए clippers के लिए सही मौका।",
+        "summary_hi": "यह Nixly [UGC] कैंपेन है जिसे Reachify agency चला रही है। इसमें आपको US/English audience के लिए Instagram और TikTok पर 9:16 वीडियो डालने हैं और हर 1K views पर $4 मिलेंगे।",
+        "editing_rules": [
+          "✂️ वीडियो का format हमेशा 9:16 vertical रखें.",
+          "✂️ Captions लगाना ज़रूरी है, साफ और बड़े फॉन्ट इस्तेमाल करें.",
+          "✂️ वीडियो की duration brief के हिसाब से रखें।"
+        ],
+        "uploading_rules": [
+          "📤 Instagram और TikTok दोनों platforms पर अपलोड कर सकते हैं.",
+          "📤 MVR (Min Views) requirement Brief में साफ़ नहीं है.",
+          "📤 Submit window की जानकारी के लिए campaign brief चेक करें।"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 Title ऐसा बनाएं जो US audience को तुरंत समझ आए और क्लिक करने पर मजबूर करे.",
+          "sample_title": "How Nixly changed my daily routine forever",
+          "description_tip": "Caption में वीडियो से जुड़ा engaging सवाल पूछें ताकि comments बढ़ें।",
+          "hashtags_line": "#Nixly #ugc #trending",
+          "hook_idea": "🎣 शुरुआत के 2-3 सेकंड में कोई चौंकाने वाला fact या सवाल रखें ताकि viewer वीडियो छोड़े नहीं।"
+        },
+        "avoid_risks": [
+          "⚠️ Child safety guidelines का उल्लंघन न करें.",
+          "⚠️ Copyrighted या unapproved footage इस्तेमाल करने से बचें.",
+          "⚠️ Bot views या fake engagement बिल्कुल न बढ़ाएं वरना ban हो जाएंगे।"
+        ],
+        "checklist_hi": [
+          "✅ Video aspect ratio 9:16 check कर लिया है?",
+          "✅ Captions properly added हैं?",
+          "✅ Required hashtag #Nixly डाल दिया है?",
+          "✅ US audience के हिसाब से hook दमदार है?"
+        ]
+      }
+    },
+    "cr:776d2a5b-943c-4e20-9488-98efa75424cb": {
+      "hash": "2622740347",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-01T04:38:40Z",
+      "guide": {
+        "verdict": "JOIN",
+        "verdict_badge": "🔥 JOIN करें (Beginner CPM के लिए बढ़िया)",
+        "verdict_reason": "$4.0 का CPM नया clipper के लिए बहुत अच्छा है और budget भी बाकी है।",
+        "summary_hi": "यह Groups Watcher tool का campaign है जो home service owners (plumbers, roofers आदि) को Facebook group leads के बारे में alert भेजता है। Payout per_view model पर $4 प्रति 1K views मिलता है।",
+        "editing_rules": [
+          "✂️ 9:16 vertical video format रखें और duration brief के हिसाब से रखें।",
+          "✂️ Slideshow style में videos बनाएँ जो plumbers, roofers, HVAC जैसे home service owners से बात करें।",
+          "✂️ Captions लगाना अनिवार्य है ताकि US audience बिना sound के भी समझ सके।"
+        ],
+        "uploading_rules": [
+          "📤 आप Facebook, Instagram, TikTok और YouTube किसी भी platform पर upload कर सकते हैं।",
+          "📤 MVR (Minimum Views Requirement) brief में साफ़ नहीं है, इसलिए campaign page चेक करें।",
+          "📤 Submit window details के लिए campaign brief को अच्छे से पढ़ें।"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 Title ऐसा रखें जो target audience (contractors/service owners) को तुरंत समझ आए।",
+          "sample_title": "How to get Facebook group leads in 60 seconds",
+          "description_tip": "Description में Groups Watcher tool के बारे में बताएं और lead generation का फायदा समझाएं।",
+          "hashtags_line": "#Groups",
+          "hook_idea": "🎣 पहले 2-3 सेकंड में बोलें: 'Plumbers and roofers, stop missing Facebook group leads!'"
+        },
+        "avoid_risks": [
+          "⚠️ अन्य creators के submissions छुपे हुए हैं, इसलिए rules को ध्यान से पढ़कर original slideshow बनाएं।",
+          "⚠️ Copyright issues से बचने के लिए unapproved footage या दूसरे की content copy न करें।",
+          "⚠️ Botting या fake views का इस्तेमाल बिल्कुल न करें वरना ban हो सकते हैं।"
+        ],
+        "checklist_hi": [
+          "✅ क्या video 9:16 vertical format में है?",
+          "✅ क्या Captions ठीक से लगे हैं?",
+          "✅ क्या #Groups hashtag जोड़ा गया है?",
+          "✅ क्या content home service owners को target कर रहा है?"
+        ]
+      }
+    },
+    "cr:fcfc98d5-6897-4e4e-9992-ca32bbf320d9": {
+      "hash": "639229321",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-01T04:38:43Z",
+      "guide": {
+        "verdict": "JOIN",
+        "verdict_badge": "🔥 JOIN करें (Beginner CPM के लिए बढ़िया)",
+        "verdict_reason": "$3 CPM और अच्छा budget बाकी होने के कारण नए clippers के लिए यह campaign बहुत बढ़िया है।",
+        "summary_hi": "यह 'DAISE POP UP' कैंपेन है जिसमें आपको The DAISE Sweet Spot के viral pop-up फुटेज (Manchester और Chicago stops) से Gen Z के लिए 9:16 क्लिप्स बनाने हैं। इसमें आपको हर 1,000 views पर $3 मिलेंगे और max payout $600 तक है।",
+        "editing_rules": [
+          "✂️ वीडियो का Aspect Ratio हमेशा 9:16 रखें और Check brief के अनुसार सही duration बनाएं।",
+          "✂️ Captions लगाना अनिवार्य है, इसलिए साफ और आकर्षक auto-captions का इस्तेमाल करें।",
+          "✂️ Gen Z audience को ध्यान में रखते हुए pop-up footage से FOMO (Fear of Missing Out) क्रिएट करें।"
+        ],
+        "uploading_rules": [
+          "📤 सिर्फ Instagram और TikTok platforms पर ही वीडियो अपलोड करें।",
+          "📤 Submit window और audience requirements के लिए campaign brief को अच्छे से चेक करें।",
+          "📤 MVR (Minimum Views Requirement) इस brief में साफ़ नहीं है।"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 Title ऐसा बनाएं जो US English audience को तुरंत आकर्षित करे और max 70 characters का हो।",
+          "sample_title": "Inside the viral DAISE Pop Up Sweet Spot! ✨",
+          "description_tip": "Description में DAISE pop-up और beauty/collectible vibe के बारे में एक छोटी और आकर्षक लाइन लिखें।",
+          "hashtags_line": "#DAISE #daisepopup #genzbeauty #manchester #chicago",
+          "hook_idea": "🎣 वीडियो के पहले 2-3 सेकंड में सबसे चौंकाने वाला pop-up विजुअल या 'POV: You found the ultimate beauty pop-up' जैसी लाइन बोलकर हुक करें।"
+        },
+        "avoid_risks": [
+          "⚠️ बिना अप्रूव्ड या अनऑथराइज्ड फुटेज का इस्तेमाल करने से बचें, केवल official source assets का उपयोग करें।",
+          "⚠️ किसी भी तरह की fake views या botting तकनीक का इस्तेमाल न करें वरना ban हो सकते हैं।",
+          "⚠️ Child safety और copyright guidelines का पूरा पालन करें।"
+        ],
+        "checklist_hi": [
+          "✅ क्या वीडियो 9:16 वर्टिकल फॉर्मेट में है?",
+          "✅ क्या Captions ठीक से जोड़ी गई हैं?",
+          "✅ क्या टाइटल और required hashtag (#DAISE) सही से जोड़ा गया है?",
+          "✅ क्या Instagram या TikTok पर ही अपलोड किया जा रहा है?"
+        ]
+      }
+    },
+    "cr:401d05a9-5b6a-4d21-b95e-e593cced9f31": {
+      "hash": "2652458575",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-01T04:38:47Z",
+      "guide": {
+        "verdict": "JOIN",
+        "verdict_badge": "🔥 JOIN करें (Beginner CPM के लिए बढ़िया)",
+        "verdict_reason": "$2.50 CPM beginner के लिए अच्छा है और पूरा $1000 बजट बाकी है।",
+        "summary_hi": "यह BuyPacks का Pokémon pack openings कैंपेन है। इसमें आपको official videos को clip करके Pokémon cards opening दिखानी है। Payout per view के हिसाब से मिलेगा यानी $2.50 प्रति 1K views।",
+        "editing_rules": [
+          "✂️ 9:16 vertical video बनाएं और official source assets इस्तेमाल करें।",
+          "✂️ वीडियो में साफ़-साफ़ buypacks.co.uk लिखा दिखना चाहिए।",
+          "✂️ कोई भी gambling words (जैसे bet, slots, spins, jackpot) बिल्कुल इस्तेमाल न करें।"
+        ],
+        "uploading_rules": [
+          "📤 Instagram और YouTube पर ही अपलोड करें।",
+          "📤 Captions लगाना ज़रूरी है।",
+          "📤 MVR और submit window की पूरी जानकारी campaign brief में देखें (Brief में साफ़ नहीं है)।"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 Title ऐसा बनाएं जो US audience को Pokémon opening देखने के लिए तुरंत खींच ले।",
+          "sample_title": "Opening Free Pokémon Packs Online!",
+          "description_tip": "Description या caption में buypacks.co.uk website ज़रूर mention करें।",
+          "hashtags_line": "#BuyPacks #Pokemon #PokemonCards",
+          "hook_idea": "🎣 शुरुआत के 2-3 सेकंड में rare Pokémon card या pack opening का सबसे रोमांचक हिस्सा दिखाएं।"
+        },
+        "avoid_risks": [
+          "⚠️ Gambling से जुड़े किसी भी शब्द का इस्तेमाल न करें वरना रिजेक्ट हो सकते हैं.",
+          "⚠️ Brief में साफ़ नहीं है (child safety या unapproved footage के नियम कैंपेन पेज पर चेक करें)."
+        ],
+        "checklist_hi": [
+          "✅ क्या वीडियो 9:16 format में है?",
+          "✅ क्या buypacks.co.uk screen और caption दोनों में है?",
+          "✅ क्या कोई gambling word इस्तेमाल नहीं हुआ?",
+          "✅ क्या #BuyPacks hashtag लगा दिया है?"
+        ]
+      }
+    },
+    "cr:20d56579-a0c2-46dd-96d3-3f68df810602": {
+      "hash": "3864337831",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-01T04:38:50Z",
+      "guide": {
+        "verdict": "JOIN",
+        "verdict_badge": "🔥 JOIN करें (Beginner CPM के लिए बढ़िया)",
+        "verdict_reason": "$1.50 CPM और $115K+ बजट बचा है, नए clippers के लिए US audience को टारगेट करने का अच्छा मौका है।",
+        "summary_hi": "यह Modo Rips app का कैंपियन है जिसमें आपको card opening, prizes और movie theater में Pikachu वाले viral moments को 9:16 vertical video में एडिट करके डालना है। Views के हिसाब से पैसे मिलते हैं।",
+        "editing_rules": [
+          "✂️ वीडियो 9:16 aspect ratio में रखो और duration brief के हिसाब से रखो",
+          "✂️ Captions लगाना कंपलसरी है, US audience के लिए auto-captions का इस्तेमाल करो",
+          "✂️ सबसे अच्छे card pulls और hype moments को वीडियो में सबसे आगे रखो"
+        ],
+        "uploading_rules": [
+          "📤 Instagram, TikTok और YouTube तीनों platforms पर अपलोड कर सकते हो",
+          "📤 MVR (Minimum Views Required): Brief में साफ़ नहीं है",
+          "📤 Submit window और full rules campaign page unlock करने के बाद देखें"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 Title catchy रखो जिसमें card pull या Pikachu hype दिखे",
+          "sample_title": "Pulling God Cards in a Movie Theater! 😱🔥",
+          "description_tip": "Description में video content से जुड़ा engagement सवाल पूछो",
+          "hashtags_line": "#ClipFarm #modorips #cardopening #pokemon",
+          "hook_idea": "🎣 पहले 2-3 सेकंड में सबसे बड़ा card pull या shocking reaction दिखाओ ताकि audience रुक जाए"
+        },
+        "avoid_risks": [
+          "⚠️ Logo rule: Brief में साफ़ नहीं है",
+          "⚠️ Copyrighted unapproved footage या fake views/botting बिल्कुल इस्तेमाल न करें",
+          "⚠️ Child safety guidelines का ध्यान रखें क्योंकि Pikachu/Cards content kids को भी दिख सकता है"
+        ],
+        "checklist_hi": [
+          "✅ वीडियो 9:16 ratio में है?",
+          "✅ Captions properly added हैं?",
+          "✅ Required hashtag #ClipFarm डाला है?",
+          "✅ First 3 seconds का Hook मजबूत है?"
+        ]
+      }
+    }
+  }
+}

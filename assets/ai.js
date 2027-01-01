@@ -12,7 +12,7 @@
     gemini: {
       label: "Google Gemini (Free tier best)",
       defaultModel: "gemini-2.5-flash",
-      models: ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.5-pro"],
+      models: ["gemini-2.5-flash", "gemini-2.5-pro"],
       keyPlaceholder: "AIzaSy...",
       keyHelpUrl: "https://aistudio.google.com/apikey",
       keyHelpLabel: "Google AI Studio से Free Key लें ↗",
@@ -123,13 +123,44 @@
     return String(h >>> 0);
   }
 
+  let sharedGuides = {};
+  let sharedUpdatedAt = null;
+
+  async function loadSharedGuides() {
+    try {
+      const res = await fetch(`data/ai_guides.json?_=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) return 0;
+      const doc = await res.json();
+      if (doc && typeof doc.guides === "object") {
+        sharedGuides = doc.guides;
+        sharedUpdatedAt = doc.updatedAt || null;
+        return Object.keys(sharedGuides).length;
+      }
+    } catch {}
+    return 0;
+  }
+
+  function getSharedCount() {
+    return Object.keys(sharedGuides).length;
+  }
+
   function getCachedGuide(campaign) {
     if (!campaign || !campaign.id) return null;
+    const h = campaignHash(campaign);
     const cache = getCache();
-    const entry = cache[campaign.id];
-    if (!entry || !entry.guide) return null;
-    if (entry.hash && entry.hash !== campaignHash(campaign)) return null;
-    return entry;
+    const localEntry = cache[campaign.id];
+    if (localEntry && localEntry.guide && (!localEntry.hash || localEntry.hash === h)) {
+      return { ...localEntry, source: "browser" };
+    }
+    const sharedEntry = sharedGuides[campaign.id];
+    if (sharedEntry && sharedEntry.guide && (!sharedEntry.hash || sharedEntry.hash === h)) {
+      return { ...sharedEntry, source: "auto-sync" };
+    }
+    // Fallback to shared guide even if campaign metadata shifted slightly
+    if (sharedEntry && sharedEntry.guide) {
+      return { ...sharedEntry, source: "auto-sync" };
+    }
+    return null;
   }
 
   function setCachedGuide(campaign, guide, meta) {
@@ -426,7 +457,7 @@
           <strong>${escHtml(g.verdict_badge)}</strong>
           ${g.verdict_reason ? `<div class="ai-verdict-reason">${escHtml(g.verdict_reason)}</div>` : ""}
         </div>
-        <span class="ai-meta-chip">${entry.fromCache ? "⚡ Cached" : "✨ Fresh"} · ${escHtml(entry.model || entry.provider || "AI")}</span>
+        <span class="ai-meta-chip">${entry.source === "auto-sync" ? "⚡ Auto-Synced" : (entry.fromCache ? "⚡ Cached" : "✨ Fresh")} · ${escHtml(entry.model || entry.provider || "AI")}</span>
       </div>
       ${g.summary_hi ? `<div class="ai-summary-box"><strong>🎯 एक नज़र में समझें:</strong><p>${escHtml(g.summary_hi)}</p></div>` : ""}
       <div class="ai-cards-grid">
@@ -474,6 +505,8 @@
     getConfig,
     saveConfig,
     hasApiKey,
+    loadSharedGuides,
+    getSharedCount,
     getCachedGuide,
     clearCache,
     getCacheCount,
