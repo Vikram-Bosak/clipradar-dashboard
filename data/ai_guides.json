@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2027-01-01T04:38:50Z",
+  "updatedAt": "2027-01-01T11:34:25Z",
   "model": "gemini-2.5-flash",
-  "count": 6,
+  "count": 14,
   "guides": {
     "cr:ee1897c4-4c17-42b8-b67e-fd3a7cc5ed40": {
       "hash": "781215872",
@@ -236,6 +236,312 @@
           "✅ Captions properly added हैं?",
           "✅ Required hashtag #ClipFarm डाला है?",
           "✅ First 3 seconds का Hook मजबूत है?"
+        ]
+      }
+    },
+    "cr:1315a1a0-f644-438d-a38b-8a2c3049be6e": {
+      "hash": "1673436247",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-01T11:33:56Z",
+      "guide": {
+        "verdict": "JOIN",
+        "verdict_badge": "🔥 JOIN करें (Beginner CPM के लिए बढ़िया)",
+        "verdict_reason": "$3.0 का अच्छा CPM मिल रहा है और $702.8 बजट बाकी है, जो नए clippers के लिए बढ़िया है।",
+        "summary_hi": "यह CrownCards (ClipMatrix) का per_view कैंपेन है। इसमें आपको US/English दर्शकों के लिए 9:16 वीडियो बनानी होगी और हर 1K views पर $1 से $3 तक का payout मिलेगा।",
+        "editing_rules": [
+          "✂️ वीडियो का आस्पेक्ट रेशियो 9:16 रखें और सही से Captions जोड़ें।",
+          "✂️ वीडियो में CrownCards के visuals और सभी 3 promo codes जरूर दिखाएं।"
+        ],
+        "uploading_rules": [
+          "📤 Instagram, TikTok या YouTube Shorts पर अपलोड करें।",
+          "📤 Brief में साफ़ नहीं है"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 Title हमेशा अंग्रेजी में और catchy रखें ताकि US audience तुरंत क्लिक करे.",
+          "sample_title": "Get Free Rewards With CrownCards Now!",
+          "description_tip": "Description में promo codes और Call to Action साफ़-साफ़ लिखें।",
+          "hashtags_line": "#CrownCards",
+          "hook_idea": "🎣 वीडियो के पहले 2-3 सेकंड में कुछ ऐसा दिखाएं जिससे यूजर रुक जाए, जैसे 'How I got free cards using CrownCards'."
+        },
+        "avoid_risks": [
+          "⚠️ Brief में साफ़ नहीं है"
+        ],
+        "checklist_hi": [
+          "✅ क्या वीडियो 9:16 वर्टिकल है?",
+          "✅ क्या Captions लगे हैं?",
+          "✅ क्या सभी 3 promo codes शामिल किए हैं?",
+          "✅ क्या #CrownCards hashtag जोड़ा है?"
+        ]
+      }
+    },
+    "cr:dce2699a-6425-420f-a123-26c2dbf17cc9": {
+      "hash": "4055302934",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-01T11:34:00Z",
+      "guide": {
+        "verdict": "JOIN",
+        "verdict_badge": "🔥 JOIN करें (Beginner CPM के लिए बढ़िया)",
+        "verdict_reason": "$2 CPM बहुत बढ़िया है और सिर्फ 1 clipper active है, यानी competition बहुत कम है!",
+        "summary_hi": "यह Jeffree Star के Korean makeup (LAKA) review पर short clips बनाने का campaign है। इसमें आपको $2 per 1K views मिलेंगे और max payout प्रति post $200 तक है। Budget अभी पूरा बचा हुआ है।",
+        "editing_rules": [
+          "✂️ Provided footage का इस्तेमाल करें और 9:16 aspect ratio रखें",
+          "✂️ Screen पर brand या product का नाम साफ़-साफ़ दिखाएं",
+          "✂️ Captions का इस्तेमाल जरूर करें क्योंकि यह mandatory है"
+        ],
+        "uploading_rules": [
+          "📤 Instagram Reels और TikTok पर upload करें",
+          "📤 US और Canada की 40%+ audience टारगेट करें",
+          "📤 Post करने से पहले campaign का Notion brief जरूर पढ़ लें"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 Title में brand (LAKA) और Jeffree Star का नाम रखें जो US audience को तुरंत अट्रैक्ट करे",
+          "sample_title": "Jeffree Star Reacts To LAKA Makeup! 😱",
+          "description_tip": "Caption में brand या product का नाम मेंशन करें और English में engaging text लिखें",
+          "hashtags_line": "#Jeffree #Laka #MakeupReview #BeautyTok",
+          "hook_idea": "🎣 शुरुआत के 2-3 सेकंड में Jeffree Star का shock या excitement वाला reaction दिखाएं"
+        },
+        "avoid_risks": [
+          "⚠️ Brief में साफ़ नहीं है (कॉपीराइट या बैन रिस्क की पूरी जानकारी Notion brief में देखें)",
+          "⚠️ 40% US/Canada audience requirement पूरी न होने पर views count नहीं होंगे"
+        ],
+        "checklist_hi": [
+          "✅ क्या video 9:16 vertical format में है?",
+          "✅ क्या Captions और brand/product name on-screen जोड़ा गया है?",
+          "✅ क्या #Jeffree hashtag लगाया गया है?"
+        ]
+      }
+    },
+    "cr:6dab6e9b-38ef-42b9-90d9-1ef99ea19ced": {
+      "hash": "1175312067",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-01T11:34:05Z",
+      "guide": {
+        "verdict": "JOIN",
+        "verdict_badge": "🔥 JOIN करें (Beginner CPM के लिए बढ़िया)",
+        "verdict_reason": "बजट काफी बचा है ($4,146+), competing clippers सिर्फ 13 हैं और $2 CPM नया clipper के लिए बेहतरीन है।",
+        "summary_hi": "यह campaign 'fomo x Clip Farm' द्वारा 'Creator Aura Edits' के लिए है। इसमें Maurits, Orangie और Insentos जैसे FOMO creators के lifestyle और success पर cinematic 9:16 edits बनाने हैं। Pay per view model के तहत $0.50 से $2 प्रति 1000 views मिलेंगे।",
+        "editing_rules": [
+          "✂️ Maurits, Orangie और Insentos के lifestyle, trading और travel के clips पर cinematic और polished 'aura edits' बनाएं",
+          "✂️ वीडियो का aspect_ratio हमेशा 9:16 रखें जो TikTok, Instagram और YouTube Shorts पर natively fit हो",
+          "✂️ Captions लगाना जरूरी है, इसलिए engaging auto-captions का इस्तेमाल करें"
+        ],
+        "uploading_rules": [
+          "📤 Instagram, TikTok और YouTube तीनों platforms पर upload कर सकते हैं",
+          "📤 Submit window और duration के लिए brief चेक करें",
+          "📤 US/English audience को target करें ताकि high CPM मिले"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 Title catchy रखें जो US audience का ध्यान खींचे",
+          "sample_title": "Inside the insane lifestyle of FOMO traders 🚀",
+          "description_tip": "Description brief और engaging रखें",
+          "hashtags_line": "#fomoxClipFarm #fomo #trading #lifestyle",
+          "hook_idea": "🎣 पहले 2-3 सेकंड में creator की किसी luxury travel या flex moment को दिखाएं ताकि viewer scroll न करे"
+        },
+        "avoid_risks": [
+          "⚠️ Brief में साफ़ नहीं है - copyright strike से बचने के लिए approved source assets ही इस्तेमाल करें",
+          "⚠️ Unapproved footage या fake views/botting का इस्तेमाल बिल्कुल न करें वरना ban हो सकते हैं"
+        ],
+        "checklist_hi": [
+          "✅ वीडियो 9:16 vertical format में है?",
+          "✅ Captions properly added हैं?",
+          "✅ Required hashtag '#fomoxClipFarm' description में डाला है?",
+          "✅ US/English audience के हिसाब से hook strong है?"
+        ]
+      }
+    },
+    "reach:Sisters": {
+      "hash": "2662708677",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-01T11:34:09Z",
+      "guide": {
+        "verdict": "CAREFUL",
+        "verdict_badge": "🟡 ध्यान से करें",
+        "verdict_reason": "$1.50 CPM अच्छा है और बजट बचा है, लेकिन सिर्फ dedicated Hamden Sisters अकाउंट होना ज़रूरी है और audience USA/UK की होनी चाहिए।",
+        "summary_hi": "यह Hamden Sisters का clipping कैंपेन है जिसमें आपको उनके YouTube वीडियो से छोटे 9:16 क्लिप्स काट कर Instagram Reels और YouTube Shorts पर डालने हैं। $1.50 प्रति 1K views मिलता है, और payout के लिए कम से कम 10,000 views (MVR) होने चाहिए।",
+        "editing_rules": [
+          "✂️ वीडियो सिर्फ दिए गए YouTube लिंक (FML – Surviving Christmas) से ही लें और लंबा uncut फुटेज न डालें।",
+          "✂️ किसी भी प्रकार का Logo या water-mark वीडियो में नहीं होना चाहिए, यह बैन है।",
+          "✂️ AI-generated वीडियो का इस्तेमाल बिल्कुल न करें और सिर्फ English captions/text रखें।"
+        ],
+        "uploading_rules": [
+          "📤 वीडियो केवल Instagram Reels और YouTube Shorts पर ही अपलोड करें।",
+          "📤 पोस्ट करने के 30 मिनट के अंदर क्लिप को प्लेटफॉर्म पर सबमिट कर दें।",
+          "📤 आपका अकाउंट पूरी तरह से Hamden Sisters पर themed/branded होना चाहिए, वरना वीडियो reject हो जाएगा।",
+          "📤 Instagram पर @watchfml को टैग करें और बायो में लिंक (https://fmlproductions.com/pqucdj) लगाना अनिवार्य है।"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 Title छोटा और English में रखें जो US audience को तुरंत समझ आए.",
+          "sample_title": "Hamden Sisters funniest moment ever! 😂",
+          "description_tip": "Description साफ़ रखें और किसी भी तरह की hate-farming या drama framing न करें।",
+          "hashtags_line": "#HamdenSisters",
+          "hook_idea": "🎣 शुरुआत के 2-3 सेकंड में कोई बहुत मज़ेदार या चौंकाने वाला quote दिखाएं ताकि दर्शक रुक जाएं।"
+        },
+        "avoid_risks": [
+          "⚠️ Botting या fake views/engagement का इस्तेमाल करने पर तुरंत पेमेंट रद्द होगी।",
+          "⚠️ अगर आपका अकाउंट सिर्फ Hamden Sisters के नाम से थीम किया हुआ नहीं है, तो रिजेक्शन तय है।",
+          "⚠️ किसी भी तरह का Logo, non-English text या hate-farming/rage-bait caption इस्तेमाल न करें।"
+        ],
+        "checklist_hi": [
+          "✅ क्या वीडियो 9:16 ratio और short highlights format में है?",
+          "✅ क्या अकाउंट पूरी तरह Hamden Sisters themed है और Instagram bio में ज़रूरी लिंक लगा है?",
+          "✅ क्या वीडियो में कोई Logo या AI content तो नहीं है?",
+          "✅ क्या 30 मिनट के भीतर पोस्ट सबमिट कर दी गई है?"
+        ]
+      }
+    },
+    "cr:eaa90991-b29d-4713-9985-92e2f5b72912": {
+      "hash": "2113942700",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-01T11:34:12Z",
+      "guide": {
+        "verdict": "JOIN",
+        "verdict_badge": "🔥 JOIN करें (Beginner CPM के लिए बढ़िया)",
+        "verdict_reason": "$1.50 CPM और सिर्फ 7 active clippers होने से competition बहुत कम है, नया clipper आसानी से शुरू कर सकता है।",
+        "summary_hi": "यह campaign 'pips.orbs.world' फ्री ब्राउज़र गेम का है। इसमें आपको गेम खेलते हुए शॉर्ट्स (IG, TikTok, YT) बनाने हैं। Payout $1.50 per 1K views है और budget अभी लगभग पूरा ($1963 बाकी) बचा है।",
+        "editing_rules": [
+          "✂️ वीडियो 9:16 vertical format में रखें और साफ real gameplay दिखाएं।",
+          "✂️ Face के साथ या Faceless, दोनों चलेगा लेकिन background में clear voiceover होना चाहिए जिसमें 'Pips' बोलना ज़रूरी है।"
+        ],
+        "uploading_rules": [
+          "📤 Instagram, TikTok और YouTube तीनों platforms पर upload कर सकते हैं।",
+          "📤 Captions लगाना अनिवार्य (required) है ताकि US audience आसानी से समझ सके।",
+          "📤 MVR और Submit window के लिए brief check करें क्योंकि data में साफ़ नहीं है।"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 Title catchy और US English audience के लिए relatable होना चाहिए ताकि पहले 2 सेकंड में क्लिक आ जाए।",
+          "sample_title": "I found the best free browser game to play in class!",
+          "description_tip": "Description में गेम खेलने का लिंक और call to action दें ताकि लोग click करें।",
+          "hashtags_line": "#pipsorbsworld #freegames #browsergames #gaming",
+          "hook_idea": "🎣 वीडियो के शुरुआत में बोलें: 'Stop scrolling if you are bored, this free browser game has no downloads!'"
+        },
+        "avoid_risks": [
+          "⚠️ Brief में साफ़ नहीं है - किसी भी copyright music या unapproved footage का इस्तेमाल न करें।",
+          "⚠️ Fake views या botting बिल्कुल न करें वरना account ban हो सकता है।"
+        ],
+        "checklist_hi": [
+          "✅ क्या वीडियो 9:16 ratio में है?",
+          "✅ क्या voiceover में 'Pips' बोला गया है?",
+          "✅ क्या captions और required hashtag (#pipsorbsworld) add किया है?"
+        ]
+      }
+    },
+    "cr:6cde2caf-af73-43a9-8821-c6ee0621d4e7": {
+      "hash": "1366161895",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-01T11:34:17Z",
+      "guide": {
+        "verdict": "JOIN",
+        "verdict_badge": "🔥 JOIN करें (Beginner CPM के लिए बढ़िया)",
+        "verdict_reason": "US/English audience के लिए $1.50 का अच्छा CPM मिल रहा है और competition अभी बहुत कम (सिर्फ 5 clippers) है।",
+        "summary_hi": "यह campaign Brandi Carlile की performances और Amy Poehler के साथ interview पर आधारित है। इसमें आपको $1.50 per 1K views के हिसाब से payout मिलेगा और कुल budget अभी काफी बचा हुआ है।",
+        "editing_rules": [
+          "✂️ 9:16 vertical video format इस्तेमाल करें और duration brief के हिसाब से रखें।",
+          "✂️ Approved folders से ही footage लें और official campaign sound हर post पर attach करें।",
+          "✂️ Captions लगाना अनिवार्य (required) है, इसलिए clear English captions रखें।"
+        ],
+        "uploading_rules": [
+          "📤 Instagram और TikTok platforms पर ही videos upload करें।",
+          "📤 US या English-speaking audience को target करें ताकि views अच्छे आएं।",
+          "📤 MVR (Minimum Views Required) के लिए brief चेक करें क्योंकि यह डेटा में साफ़ नहीं है।"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 Title catchy रखें जो US audience को emotional या funny लगे.",
+          "sample_title": "Brandi Carlile & Amy Poehler funniest moment ever!",
+          "description_tip": "Description में video का highlight लिखें और US English viewers को engage करें।",
+          "hashtags_line": "#Brandi #brandicarlile #amypoehler #livemusic",
+          "hook_idea": "🎣 Video के पहले 2-3 सेकंड में Brandi का कोई सबसे funny या emotional dialogue दिखाएं ताकि viewer रुक जाए।"
+        },
+        "avoid_risks": [
+          "⚠️ Brief में साफ़ नहीं है - unapproved footage या copyright material इस्तेमाल करने से बचें।"
+        ],
+        "checklist_hi": [
+          "✅ क्या आपने approved folder की footage इस्तेमाल की है?",
+          "✅ क्या official campaign sound attach किया है?",
+          "✅ क्या captions और #Brandi hashtag सही से लगाया है?"
+        ]
+      }
+    },
+    "cr:44ebdcd6-04d3-4f66-8026-5b31b390fd6b": {
+      "hash": "2880076108",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-01T11:34:20Z",
+      "guide": {
+        "verdict": "JOIN",
+        "verdict_badge": "🔥 JOIN करें (Beginner CPM के लिए बढ़िया)",
+        "verdict_reason": "$2 CPM और अच्छा budget remaining होने के कारण नए clippers के लिए यह campaign सही है।",
+        "summary_hi": "यह Kim Constable की fan page clipping campaign है। इसमें आपको उनके YouTube videos से clips काटकर Instagram, TikTok और YouTube पर upload करने हैं। Payout per view ($2 per 1K views) के हिसाब से मिलता है।",
+        "editing_rules": [
+          "✂️ Video का aspect ratio 9:16 रखें और पहली 1-2 second में strong hook लगाएं।",
+          "✂️ Captions लगाना अनिवार्य है, इसलिए auto-captions का सही इस्तेमाल करें।",
+          "✂️ केवल Kim Constable का content इस्तेमाल करें, कोई product promotion या medical claims मत करें।"
+        ],
+        "uploading_rules": [
+          "📤 Instagram, TikTok और YouTube तीनों platforms पर upload कर सकते हैं।",
+          "📤 Caption में @kimconstableofficial को tag करें और अपने bio में उनका YouTube link रखें।",
+          "📤 Minimum views (MVR) और submit window की जानकारी के लिए brief check करें।"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 Title ऐसा बनाएं जो US audience को 1 second में hook कर ले और midlife fat loss या mindset से जुड़ा हो।",
+          "sample_title": "How to lose fat in midlife without starving #Kim",
+          "description_tip": "Description short रखें और relevant keywords के साथ official tag जोड़ें।",
+          "hashtags_line": "#Kim",
+          "hook_idea": "🎣 Video की शुरुआत में Kim का कोई controversial या shocking fat loss / mindset statement रखें।"
+        },
+        "avoid_risks": [
+          "⚠️ Medical claims या health advice खुद से जोड़कर मत बताएं, सिर्फ original content रखें.",
+          "⚠️ बिना approved footage या mixed content upload करने से ban हो सकते हैं।"
+        ],
+        "checklist_hi": [
+          "✅ Video 9:16 format में है या नहीं?",
+          "✅ Captions properly added हैं या नहीं?",
+          "✅ @kimconstableofficial tagged है और #Kim hashtag लगा है या नहीं?"
+        ]
+      }
+    },
+    "cr:e07ca345-5e90-4109-b362-61f890454142": {
+      "hash": "506621457",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-01T11:34:25Z",
+      "guide": {
+        "verdict": "JOIN",
+        "verdict_badge": "🔥 JOIN करें (Beginner CPM के लिए बढ़िया)",
+        "verdict_reason": "बजट काफी बचा है ($24,941), active clippers बहुत कम हैं (सिर्फ 4), और $0.50 CPM beginner के लिए अच्छा है।",
+        "summary_hi": "यह BOXABL कंपनी की कैंपेन है जिसमें उनके फोल्ड होने वाले फैक्ट्री-मेड घरों पर वीडियो बनाने हैं। इसमें आपको Per View के हिसाब से $0.50 प्रति 1K views मिलेंगे, और इसका कुल बजट $25,000 है जिसमें से अभी लगभग पूरा बजट बाकी है।",
+        "editing_rules": [
+          "✂️ वीडियो का format 9:16 vertical रखें और duration brief के हिसाब से रखें।",
+          "✂️ वीडियो में BOXABL का brand logo या watermark साफ़ और हर समय दिखना ज़रूरी है।",
+          "✂️ उनके दिए गए source assets और factory-made folding homes वाले फुटेज का ही इस्तेमाल करें।"
+        ],
+        "uploading_rules": [
+          "📤 आप इसे Instagram, TikTok, X (Twitter) और YouTube पर अपलोड कर सकते हैं।",
+          "📤 वीडियो में auto-captions का इस्तेमाल करना ज़रूरी है ताकि US audience को आसानी हो।",
+          "📤 MVR (Minimum Views Required) requirement: Brief में साफ़ नहीं है।"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 Title ऐसा बनाएं जो US audience की curiosity बढ़ाए और घर कैसे fold होते हैं यह दिखाए।",
+          "sample_title": "This Factory-Made Folding House Changes Everything! 🤯",
+          "description_tip": "Description में video का main point लिखें और spelling/grammar सही रखें।",
+          "hashtags_line": "#ClipFarm #Boxabl #TinyHome #ModularHome",
+          "hook_idea": "🎣 शुरुआती 2-3 सेकंड में हैरान करने वाला शॉट दिखाएं, जैसे: 'यह घर पूरा फोल्ड होकर ट्रक में आ जाता है!'"
+        },
+        "avoid_risks": [
+          "⚠️ Watermark या logo वीडियो से हटना नहीं चाहिए, वरना clip reject हो जाएगी।",
+          "⚠️ Unapproved footage या fake views/botting का इस्तेमाल बिल्कुल न करें।",
+          "⚠️ Copyright या child safety के नियमों का उल्लंघन न हो।"
+        ],
+        "checklist_hi": [
+          "✅ क्या वीडियो 9:16 aspect ratio में है?",
+          "✅ क्या BOXABL का logo/watermark साफ़ दिख रहा है?",
+          "✅ क्या captions लगे हैं और #ClipFarm hashtag डाला है?",
+          "✅ क्या US audience के हिसाब से hook दमदार है?"
         ]
       }
     }
