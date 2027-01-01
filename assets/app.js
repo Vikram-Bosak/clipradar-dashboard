@@ -63,6 +63,7 @@
   };
 
   const $ = (id) => document.getElementById(id);
+  let updateAiStatusUi = () => {};
 
   function loadStore(key, fallback) {
     try {
@@ -960,6 +961,7 @@
               ${window.ClipRadarPro ? window.ClipRadarPro.scoreBadgeHtml(c) : ""}
               ${c.source === "clipfarm" ? `<span class="badge badge-hub-clipfarm">🟠 Clip Farm</span>` : c.source === "discover" ? `<span class="badge badge-hub-discover">🟣 ${esc(c.agency || "Discover")}</span>` : c.source === "reachclipping" ? `<span class="badge badge-hub-reach">🔵 Reach</span>` : `<span class="badge badge-manual">MANUAL</span>`}
               ${c.isNew ? `<span class="badge badge-new">नया</span>` : ""}
+              ${window.ClipRadarAI?.getCachedGuide?.(c) ? `<span class="badge badge-ai-ready" title="AI Hindi Guide ready">🤖 AI</span>` : ""}
             </div>
             <span class="badge ${c.dealType === "pool" ? "badge-pool" : "badge-cpm"}">${esc(payShort)}</span>
           </div>
@@ -1369,10 +1371,35 @@
       });
     }
 
+    const aiCachedEntry = window.ClipRadarAI?.getCachedGuide ? window.ClipRadarAI.getCachedGuide(c) : null;
+    const aiSectionHtml = `
+      <div class="detail-section ai-guide-section" id="aiGuideSection">
+        <div class="ai-guide-head">
+          <h3>🤖 AI Simple Hindi Guide (Editing · Upload · SEO · Risks)</h3>
+          <div class="btn-row-tight" style="flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-primary" id="btnAiAnalyzeNow">${aiCachedEntry ? "🔄 Re-analyze" : "✨ AI से हिंदी में समझाएं"}</button>
+            <button type="button" class="btn btn-sm btn-ghost ${aiCachedEntry ? "" : "hidden"}" id="btnAiCopyGuide">📋 Guide Copy</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="btnAiChangeKeyFromDetail">🔑 Key बदलें</button>
+          </div>
+        </div>
+        <div id="aiGuideBody">
+          ${aiCachedEntry
+            ? window.ClipRadarAI.renderGuideHtml({ ...aiCachedEntry, fromCache: true })
+            : window.ClipRadarAI?.hasApiKey?.()
+            ? `<div class="ai-loading-box">✨ ऊपर <strong>AI से हिंदी में समझाएं</strong> दबाएं (या Auto-analyze चालू होने पर तुरंत बनेगा)।</div>`
+            : `<div class="ai-empty-cta">
+                <span>🔑 आसान हिंदी + Emoji में Editing, Uploading, SEO और Reject Risks समझने के लिए एक बार अपनी <strong>LLM API Key</strong> (Gemini / Groq Free) जोड़ें।</span>
+                <button type="button" class="btn btn-sm btn-primary" id="btnAiSetupNow">🔑 API Key जोड़ें</button>
+              </div>`}
+        </div>
+      </div>
+    `;
+
     const container = $("detailPageContent");
     container.innerHTML = `
       ${heroHtml}
       ${verdictHtml}
+      ${aiSectionHtml}
       ${budgetSectionHtml}
       <div class="detail-grid-2">
         <div class="detail-section">
@@ -1445,6 +1472,84 @@
       navigator.clipboard?.writeText(txt);
       showToast("📋 Ready Caption copy हो गया!");
     });
+
+    // AI Simple Hindi Guide actions inside campaign detail view
+    const openAiSettingsCard = () => {
+      state.openCampaignId = null;
+      showMainView("settings");
+      setTimeout(() => {
+        $("aiSettingsCard")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        $("aiApiKey")?.focus();
+      }, 60);
+    };
+    $("btnAiChangeKeyFromDetail")?.addEventListener("click", openAiSettingsCard);
+    $("btnAiSetupNow")?.addEventListener("click", openAiSettingsCard);
+
+    let activeAiEntry = aiCachedEntry;
+    const runAiForCurrentCampaign = async (forceRefresh = false) => {
+      if (!window.ClipRadarAI) return;
+      if (!window.ClipRadarAI.hasApiKey()) {
+        openAiSettingsCard();
+        showToast("पहले अपनी LLM API Key जोड़ें (Gemini / Groq Free)");
+        return;
+      }
+      const bodyEl = $("aiGuideBody");
+      const btnEl = $("btnAiAnalyzeNow");
+      const copyBtn = $("btnAiCopyGuide");
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.textContent = "⏳ AI सोच रहा है…";
+      }
+      if (bodyEl) {
+        bodyEl.innerHTML = `<div class="ai-loading-box">🤖 AI इस campaign के सभी Editing, Uploading, SEO &amp; Safety Rules को आसान हिंदी में तैयार कर रहा है…</div>`;
+      }
+      try {
+        const res = await window.ClipRadarAI.analyzeCampaign(c, forceRefresh);
+        activeAiEntry = res;
+        if (state.openCampaignId !== id) return;
+        if (bodyEl) {
+          bodyEl.innerHTML = window.ClipRadarAI.renderGuideHtml(res);
+          bodyEl.querySelectorAll("[data-copy]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              navigator.clipboard?.writeText(btn.dataset.copy);
+              showToast(`Copy हुआ: ${btn.dataset.copy}`);
+            });
+          });
+        }
+        if (copyBtn) copyBtn.classList.remove("hidden");
+        if (btnEl) btnEl.textContent = "🔄 Re-analyze";
+        updateAiStatusUi();
+        renderCampaigns();
+        if (!res.fromCache) showToast("✨ AI Hindi Guide तैयार हो गई!");
+      } catch (err) {
+        if (state.openCampaignId !== id) return;
+        const msg = err?.message === "NO_API_KEY" ? "API Key सेट नहीं है।" : (err?.message || "Unknown AI error");
+        if (bodyEl) {
+          bodyEl.innerHTML = `<div class="ai-empty-cta" style="color:#fca5a5;">
+            <span>❌ AI Error: ${esc(msg)}</span>
+            <button type="button" class="btn btn-sm btn-primary" id="btnAiFixErrKey">🔑 API Key बदलें</button>
+          </div>`;
+          $("btnAiFixErrKey")?.addEventListener("click", openAiSettingsCard);
+        }
+        if (btnEl) btnEl.textContent = "🔄 दोबारा Try करें";
+      } finally {
+        if (btnEl) btnEl.disabled = false;
+      }
+    };
+
+    $("btnAiAnalyzeNow")?.addEventListener("click", () => runAiForCurrentCampaign(true));
+    $("btnAiCopyGuide")?.addEventListener("click", () => {
+      if (!activeAiEntry?.guide || !window.ClipRadarAI) return;
+      navigator.clipboard?.writeText(window.ClipRadarAI.formatGuideAsText(c, activeAiEntry.guide));
+      showToast("📋 पूरी AI Hindi Guide copy हो गई!");
+    });
+    if (
+      !aiCachedEntry &&
+      window.ClipRadarAI?.hasApiKey?.() &&
+      window.ClipRadarAI.getConfig().autoAnalyzeOnOpen
+    ) {
+      runAiForCurrentCampaign(false);
+    }
 
     $("btnSaveNote")?.addEventListener("click", () => {
       const note = $("drawerNoteInput").value;
@@ -1925,6 +2030,18 @@
       renderCampaigns();
       showToast(opts.msg || "Preset लागू हो गया!");
     };
+    $("presetBeginnerCpm")?.addEventListener("click", () => {
+      $("filterDealType").value = "per_view";
+      $("filterStatus").value = "live";
+      $("filterBudget").value = "all";
+      if ($("toggleHideDead")) $("toggleHideDead").checked = true;
+      state.activeCategory = "all";
+      $("sortBy").value = "opp_score";
+      renderTimeCounts();
+      renderCategories();
+      renderCampaigns();
+      showToast("💵 Beginner CPM Mode: सिर्फ़ अच्छे Live CPM campaigns (Pool & Dead छुपे हुए)!");
+    });
     $("presetBestMoney")?.addEventListener("click", () => applyPreset("core", { direct: true, budget: "fresh", msg: "🔥 Best Fresh Money (Core + Direct Join + <50% Spent)" }));
     $("presetLogo")?.addEventListener("click", () => applyPreset("logo", { budget: "fresh", msg: "🏷️ Fresh Logo / Watermark Campaigns" }));
     $("presetPodcast")?.addEventListener("click", () => applyPreset("podcast", { budget: "fresh", msg: "🎙️ Fresh Podcast Campaigns" }));
@@ -2034,6 +2151,197 @@
       renderKPIs();
       showToast("✓ Clip save हो गई!");
     });
+
+    // AI Rules Engine (LLM API Key) settings wiring
+    updateAiStatusUi = () => {
+      if (!window.ClipRadarAI) return;
+      const cfg = window.ClipRadarAI.getConfig();
+      const ready = window.ClipRadarAI.hasApiKey();
+      const pMeta = window.ClipRadarAI.PROVIDERS[cfg.provider] || window.ClipRadarAI.PROVIDERS.gemini;
+
+      if ($("aiTopDot")) $("aiTopDot").classList.toggle("ready", ready);
+      if ($("aiKeyStatusBadge")) {
+        $("aiKeyStatusBadge").textContent = ready ? `✅ Connected · ${cfg.provider.toUpperCase()} (${cfg.model})` : "⚠️ Key Not Set";
+        $("aiKeyStatusBadge").className = `badge ${ready ? "opp-strong" : "opp-skip"}`;
+      }
+      if ($("aiCacheCount")) $("aiCacheCount").textContent = String(window.ClipRadarAI.getCacheCount());
+      if ($("aiBaseUrlWrap")) $("aiBaseUrlWrap").style.display = cfg.provider === "custom" ? "flex" : "none";
+      if ($("aiApiKey") && document.activeElement !== $("aiApiKey")) {
+        $("aiApiKey").placeholder = pMeta.keyPlaceholder || "API Key...";
+      }
+      if ($("aiKeyHelpLink")) {
+        if (pMeta.keyHelpUrl) {
+          $("aiKeyHelpLink").href = pMeta.keyHelpUrl;
+          $("aiKeyHelpLink").textContent = pMeta.keyHelpLabel;
+          $("aiKeyHelpLink").style.display = "inline";
+        } else {
+          $("aiKeyHelpLink").style.display = "none";
+        }
+      }
+      if ($("aiModelSuggestions")) {
+        $("aiModelSuggestions").innerHTML = (pMeta.models || []).map((m) => `<option value="${esc(m)}"></option>`).join("");
+      }
+    };
+
+    const loadAiFormFromConfig = () => {
+      if (!window.ClipRadarAI) return;
+      const cfg = window.ClipRadarAI.getConfig();
+      if ($("aiProvider")) $("aiProvider").value = cfg.provider;
+      if ($("aiModel")) $("aiModel").value = cfg.model || "";
+      if ($("aiBaseUrl")) $("aiBaseUrl").value = cfg.baseUrl || "";
+      if ($("aiApiKey")) $("aiApiKey").value = cfg.apiKey || "";
+      if ($("aiAutoAnalyze")) $("aiAutoAnalyze").checked = cfg.autoAnalyzeOnOpen !== false;
+      if ($("aiOnlyGoodCpm")) $("aiOnlyGoodCpm").checked = cfg.onlyGoodCpm !== false;
+      updateAiStatusUi();
+    };
+
+    const readAiForm = () => ({
+      provider: $("aiProvider")?.value || "gemini",
+      model: ($("aiModel")?.value || "").trim(),
+      baseUrl: ($("aiBaseUrl")?.value || "").trim(),
+      apiKey: ($("aiApiKey")?.value || "").trim(),
+      autoAnalyzeOnOpen: $("aiAutoAnalyze") ? $("aiAutoAnalyze").checked : true,
+      onlyGoodCpm: $("aiOnlyGoodCpm") ? $("aiOnlyGoodCpm").checked : true,
+    });
+
+    const setAiMsg = (text, tone = "") => {
+      const el = $("aiSettingsMsg");
+      if (!el) return;
+      el.textContent = text;
+      el.className = `ai-settings-msg ${tone}`.trim();
+    };
+
+    $("btnOpenAiKey")?.addEventListener("click", () => {
+      state.openCampaignId = null;
+      showMainView("settings");
+      loadAiFormFromConfig();
+      setTimeout(() => {
+        $("aiSettingsCard")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        $("aiApiKey")?.focus();
+      }, 60);
+    });
+
+    $("aiProvider")?.addEventListener("change", () => {
+      if (!window.ClipRadarAI) return;
+      const p = $("aiProvider").value;
+      const pMeta = window.ClipRadarAI.PROVIDERS[p] || window.ClipRadarAI.PROVIDERS.gemini;
+      if ($("aiModel")) $("aiModel").value = pMeta.defaultModel || "";
+      if ($("aiBaseUrlWrap")) $("aiBaseUrlWrap").style.display = p === "custom" ? "flex" : "none";
+      if ($("aiApiKey")) $("aiApiKey").placeholder = pMeta.keyPlaceholder || "API Key...";
+      if ($("aiKeyHelpLink")) {
+        if (pMeta.keyHelpUrl) {
+          $("aiKeyHelpLink").href = pMeta.keyHelpUrl;
+          $("aiKeyHelpLink").textContent = pMeta.keyHelpLabel;
+          $("aiKeyHelpLink").style.display = "inline";
+        } else {
+          $("aiKeyHelpLink").style.display = "none";
+        }
+      }
+      if ($("aiModelSuggestions")) {
+        $("aiModelSuggestions").innerHTML = (pMeta.models || []).map((m) => `<option value="${esc(m)}"></option>`).join("");
+      }
+    });
+
+    $("btnToggleAiKeyVis")?.addEventListener("click", () => {
+      const inp = $("aiApiKey");
+      if (!inp) return;
+      inp.type = inp.type === "password" ? "text" : "password";
+    });
+
+    $("btnAiSaveOnly")?.addEventListener("click", () => {
+      if (!window.ClipRadarAI) return;
+      window.ClipRadarAI.saveConfig(readAiForm());
+      updateAiStatusUi();
+      setAiMsg("✅ API Key & settings इस browser में save हो गईं!", "ok");
+      showToast("✅ AI Key save हो गई");
+    });
+
+    $("btnAiSaveAndTest")?.addEventListener("click", async () => {
+      if (!window.ClipRadarAI) return;
+      const form = readAiForm();
+      if (!form.apiKey) {
+        setAiMsg("⚠️ पहले API Key paste करें।", "err");
+        $("aiApiKey")?.focus();
+        return;
+      }
+      const btn = $("btnAiSaveAndTest");
+      btn.disabled = true;
+      setAiMsg("⏳ API Key Save और Test हो रही है…");
+      try {
+        const saved = window.ClipRadarAI.saveConfig(form);
+        const testRes = await window.ClipRadarAI.testApiKey(saved);
+        updateAiStatusUi();
+        setAiMsg(`✅ Connected & Working! (${testRes.provider.toUpperCase()} · ${testRes.model}) — अब किसी भी campaign को खोलकर आसान हिंदी Rules देखें!`, "ok");
+        showToast("✅ AI API Key काम कर रही है!");
+      } catch (err) {
+        updateAiStatusUi();
+        setAiMsg(`❌ Key Test Fail: ${err.message} — दूसरी Key या Model चुनकर दोबारा try करें।`, "err");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    $("btnAiClearKey")?.addEventListener("click", () => {
+      if (!window.ClipRadarAI) return;
+      window.ClipRadarAI.saveConfig({ apiKey: "" });
+      if ($("aiApiKey")) $("aiApiKey").value = "";
+      updateAiStatusUi();
+      setAiMsg("🗑️ API Key हटा दी गई। जब चाहें नई Key जोड़ें।");
+      showToast("AI Key हटाई गई");
+    });
+
+    $("btnAiClearCache")?.addEventListener("click", () => {
+      if (!window.ClipRadarAI) return;
+      window.ClipRadarAI.clearCache();
+      updateAiStatusUi();
+      renderCampaigns();
+      setAiMsg("🧹 AI Cache साफ़ कर दिया गया।");
+      showToast("AI Cache cleared");
+    });
+
+    $("btnAiBatchAnalyze")?.addEventListener("click", async () => {
+      if (!window.ClipRadarAI) return;
+      if (!window.ClipRadarAI.hasApiKey()) {
+        setAiMsg("⚠️ पहले API Key डालकर Save करें।", "err");
+        $("aiApiKey")?.focus();
+        return;
+      }
+      const onlyGood = $("aiOnlyGoodCpm") ? $("aiOnlyGoodCpm").checked : true;
+      const all = getAllCampaigns().filter((c) => c.status === "live");
+      const filtered = onlyGood ? all.filter((c) => window.ClipRadarAI.isWorthAnalyzingForBeginner(c)) : all;
+      const sorted = filtered
+        .slice()
+        .sort((a, b) => (window.ClipRadarPro?.computeOpportunityScore(b).score || 0) - (window.ClipRadarPro?.computeOpportunityScore(a).score || 0));
+      const todo = sorted.filter((c) => !window.ClipRadarAI.getCachedGuide(c)).slice(0, 5);
+      if (!todo.length) {
+        setAiMsg("✅ Top CPM campaigns पहले से AI-analyzed (cached) हैं!", "ok");
+        return;
+      }
+      const btn = $("btnAiBatchAnalyze");
+      btn.disabled = true;
+      let done = 0;
+      let failed = 0;
+      for (const camp of todo) {
+        setAiMsg(`⏳ Analyze हो रहा है (${done + 1}/${todo.length}): ${camp.title}…`);
+        try {
+          await window.ClipRadarAI.analyzeCampaign(camp, false);
+          done++;
+        } catch (err) {
+          failed++;
+          setAiMsg(`⚠️ "${camp.title}" पर error: ${err.message}`, "err");
+          if (/401|403|429|quota|invalid/i.test(err.message || "")) break;
+        }
+        updateAiStatusUi();
+      }
+      btn.disabled = false;
+      renderCampaigns();
+      if (done > 0) {
+        setAiMsg(`✅ ${done} Top CPM campaigns की Hindi Guide तैयार हो गई! (Failed: ${failed}) — Live Campaigns tab में 🤖 AI badge देखें।`, failed ? "err" : "ok");
+        showToast(`✅ ${done} CPM campaigns AI-analyzed!`);
+      }
+    });
+
+    loadAiFormFromConfig();
 
     // Settings actions
     $("btnReloadData").addEventListener("click", () => loadData(true));

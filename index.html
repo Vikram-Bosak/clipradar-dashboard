@@ -25,6 +25,10 @@
       </div>
 
       <div class="topbar-actions">
+        <button class="btn btn-ghost" id="btnOpenAiKey" title="AI API Key जोड़ें या बदलें (Gemini / Groq / OpenRouter / OpenAI)">
+          <span class="ai-status-dot" id="aiTopDot"></span>
+          <span>🤖 AI Key</span>
+        </button>
         <button class="btn btn-ghost" id="btnThemeToggle" title="Day / Night Mode बदलें (Light / Dark)">
           <span id="themeIcon">☀️</span>
           <span id="themeText">Day</span>
@@ -107,6 +111,7 @@
 
       <!-- Smart Presets & Auto-Hide Dead Toggle -->
       <div class="preset-bar">
+        <button class="preset-btn hot" id="presetBeginnerCpm" title="नए clippers के लिए बेस्ट: सिर्फ़ Live CPM (Pool नहीं), Dead छुपाए हुए, Best Score ऊपर">💵 Beginner CPM (No Pool)</button>
         <button class="preset-btn hot" id="presetBestMoney">🔥 Best Fresh Money</button>
         <button class="preset-btn" id="presetLogo">🏷️ Fresh Logo / Watermark</button>
         <button class="preset-btn" id="presetPodcast">🎙️ Fresh Podcasts</button>
@@ -486,6 +491,63 @@
     <!-- View: Sync & Backup Settings -->
     <section id="view-settings" class="view">
       <div class="settings-grid">
+        <div class="settings-card ai-settings-card" id="aiSettingsCard" style="grid-column: 1 / -1;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+            <h3 style="margin:0;">🤖 AI Rules Engine (LLM API Key — कभी भी बदलें)</h3>
+            <span class="badge" id="aiKeyStatusBadge">Key Not Set</span>
+          </div>
+          <p class="muted">अपनी <strong>LLM API Key</strong> डालें (Free tier: <strong>Google Gemini</strong> या <strong>Groq</strong> बेस्ट हैं)। Key सिर्फ़ आपके browser के <code>localStorage</code> में save होती है — जब भी बंद हो या quota खत्म हो, यहाँ से तुरंत बदल सकते हैं। AI हर campaign के नियमों को <strong>आसान हिंदी + Emoji</strong> में ✂️ Editing, 📤 Uploading, 🔎 SEO &amp; ⚠️ Risks के साथ समझाता है।</p>
+
+          <div class="ai-form-grid">
+            <label class="ai-field">
+              <span>AI Provider</span>
+              <select id="aiProvider">
+                <option value="gemini">Google Gemini (Free Tier Best)</option>
+                <option value="groq">Groq (Ultra-Fast Free Tier)</option>
+                <option value="openrouter">OpenRouter (Free + Paid Models)</option>
+                <option value="openai">OpenAI (GPT)</option>
+                <option value="custom">Custom OpenAI-Compatible URL</option>
+              </select>
+            </label>
+            <label class="ai-field">
+              <span>Model Name</span>
+              <input type="text" id="aiModel" list="aiModelSuggestions" placeholder="gemini-2.5-flash" />
+              <datalist id="aiModelSuggestions"></datalist>
+            </label>
+            <label class="ai-field" id="aiBaseUrlWrap" style="display:none;">
+              <span>Custom Base URL (e.g. https://api.example.com/v1)</span>
+              <input type="url" id="aiBaseUrl" placeholder="https://.../v1" />
+            </label>
+            <label class="ai-field ai-key-field">
+              <span>API Key <a id="aiKeyHelpLink" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="ai-help-link">Google AI Studio से Free Key लें ↗</a></span>
+              <div class="ai-key-input-wrap">
+                <input type="password" id="aiApiKey" placeholder="AIzaSy..." autocomplete="off" />
+                <button type="button" class="btn btn-sm btn-ghost" id="btnToggleAiKeyVis" title="Key दिखाएं / छुपाएं">👁️</button>
+              </div>
+            </label>
+          </div>
+
+          <div class="ai-toggles-row">
+            <label class="toggle-dead">
+              <input type="checkbox" id="aiAutoAnalyze" checked />
+              <span>⚡ Campaign खोलते ही AI से अपने-आप हिंदी Guide बनाएं (Cache होने पर 0 quota लगेगा)</span>
+            </label>
+            <label class="toggle-dead">
+              <input type="checkbox" id="aiOnlyGoodCpm" checked />
+              <span>🎯 Batch Scan में सिर्फ़ अच्छे Live CPM campaigns लें (Pool / Dead / Low-CPM छोड़ें)</span>
+            </label>
+          </div>
+
+          <div class="btn-row" style="margin-top:12px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" id="btnAiSaveAndTest">🔒 Save &amp; Test Key</button>
+            <button type="button" class="btn btn-ghost" id="btnAiSaveOnly">💾 Save Only</button>
+            <button type="button" class="btn btn-ghost" id="btnAiBatchAnalyze">⚡ Top 5 CPM Analyze करें</button>
+            <button type="button" class="btn btn-ghost" id="btnAiClearCache">🧹 Cache साफ़ (<span id="aiCacheCount">0</span>)</button>
+            <button type="button" class="btn btn-ghost" id="btnAiClearKey" style="color:#f87171;">🗑️ Key हटाएं</button>
+          </div>
+          <div id="aiSettingsMsg" class="ai-settings-msg muted" style="margin-top:10px;"></div>
+        </div>
+
         <div class="settings-card">
           <h3>🔄 Auto-Sync Status (Budget Tracking)</h3>
           <p class="muted">GitHub Actions हर <strong>15 मिनट</strong> में <code>scripts/sync_reach.py</code> चलाकर नया budget और नए campaigns update करता है — और बताता है किसका budget कम हुआ और किसका top-up हुआ।</p>
@@ -675,6 +737,7 @@
   </footer>
 
   <script src="assets/pro.js"></script>
+  <script src="assets/ai.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>
