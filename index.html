@@ -116,9 +116,9 @@
         <button class="preset-btn" id="presetLogo">🏷️ Fresh Logo / Watermark</button>
         <button class="preset-btn" id="presetPodcast">🎙️ Fresh Podcasts</button>
         <button class="preset-btn" id="presetGaming">🎮 Fresh Gaming / GTA</button>
-        <label class="toggle-dead" title="जिन campaigns में $100 से कम बचा है या 95%+ खर्च हो गया है, उन्हें छुपाएं">
+        <label class="toggle-dead" title="जिन campaigns का budget खत्म ($150 से कम या 95%+ spent) है या जो ended हैं, उन्हें ऊपर की Fresh list से हटाकर नीचे अलग section में रखें">
           <input type="checkbox" id="toggleHideDead" checked />
-          <span>🙈 Dead छुपाएं (&lt;$100 / 95%+)</span>
+          <span>🙈 Budget खत्म छुपाएं (&lt;$150 / 95%+)</span>
         </label>
       </div>
 
@@ -243,12 +243,24 @@
         </div>
       </section>
 
-      <!-- Campaign Cards Grid -->
+      <!-- Campaign Cards Grid (Active Live Only) -->
       <div id="campaignGrid" class="campaign-grid"></div>
       <div id="emptyState" class="empty-state hidden">
-        <p>😕 इस filter के हिसाब से कोई campaign नहीं मिला।</p>
+        <p>😕 इस filter के हिसाब से कोई active campaign नहीं मिला।</p>
         <button class="btn btn-primary" id="btnEmptyReset">सभी Live Campaigns दिखाएं</button>
       </div>
+
+      <!-- Separate Bottom Archive Section: Ended / Budget Khatam -->
+      <section id="endedCampaignsSection" class="ended-archive-section hidden" aria-label="Ended and exhausted campaigns">
+        <div class="ended-archive-head">
+          <div>
+            <h3>🏁 Ended / Budget Khatam (<span id="endedSectionCount">0</span>)</h3>
+            <p class="muted" style="font-size:12.5px;margin:2px 0 0;">ये campaigns खत्म हो चुके हैं या इनका budget लगभग ख़त्म है — इसलिए इन्हें ऊपर Fresh list से हटाकर अलग नीचे रखा गया है।</p>
+          </div>
+          <button type="button" class="btn btn-sm btn-ghost" id="btnToggleEndedSection">दिखाएं / छुपाएं</button>
+        </div>
+        <div id="endedCampaignGrid" class="campaign-grid ended-grid"></div>
+      </section>
     </section>
 
     <!-- View: Latest Launches Timeline (3h / 7h / 10h / 24h / Today / Yesterday / Date) -->

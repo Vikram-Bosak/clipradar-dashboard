@@ -424,7 +424,13 @@
     const pickDate = $("launchTabDate")?.value || "";
     const catFilter = $("launchTabCat")?.value || "all";
 
-    let live = getAllCampaigns().filter((c) => c.status === "live");
+    let live = getAllCampaigns().filter((c) => c.status === "live" && !window.ClipRadarPro?.isExhaustedOrEnded?.(c));
+    const endedOrOut = getAllCampaigns().filter((c) => {
+      if (!window.ClipRadarPro?.isExhaustedOrEnded?.(c)) return false;
+      if (catFilter === "core") return (c.categories || [c.primaryCategory]).some((x) => CORE_NICHES.has(x));
+      if (catFilter !== "all") return (c.categories || [c.primaryCategory]).includes(catFilter);
+      return true;
+    });
     if (catFilter === "core") {
       live = live.filter((c) => (c.categories || [c.primaryCategory]).some((x) => CORE_NICHES.has(x)));
     } else if (catFilter !== "all") {
@@ -491,14 +497,15 @@
         { title: `📅 10 से 24 घंटे पहले (Last 24 Hours) · ${g24.length}`, items: g24 },
         { title: `🌙 कल (Yesterday IST) · ${gYest.length}`, items: gYest },
         { title: `🗓️ इससे पहले Launch हुए (Top 12) · ${gEarlier.length}`, items: gEarlier },
-        { title: `🔵 Reach Clipping (Exact launch time website पर नहीं, tracked time से) · ${gReach.length}`, items: gReach },
+        { title: `🔵 Reach Clipping (Active Live — exact time site पर नहीं) · ${gReach.length}`, items: gReach },
+        { title: `🏁 Ended / Budget Khatam (सबसे नीचे — Reference Only) · ${endedOrOut.length}`, items: endedOrOut, isEndedGroup: true },
       ];
     }
 
     wrap.innerHTML = groups.map((g) => `
-      <div class="tl-group">
+      <div class="tl-group ${g.isEndedGroup ? "tl-group-ended" : ""}">
         <div class="tl-head"><h3>${esc(g.title)}</h3></div>
-        ${g.items.length ? `<div class="campaign-grid">${g.items.map(buildCardHtml).join("")}</div>` : `<div class="tl-empty">इस समय में कोई नया campaign launch नहीं मिला। (Auto-sync हर ~15 मिनट में नया चेक करता है!)</div>`}
+        ${g.items.length ? `<div class="campaign-grid ${g.isEndedGroup ? "ended-grid" : ""}">${g.items.map(buildCardHtml).join("")}</div>` : `<div class="tl-empty">इस समय में कोई नया campaign launch नहीं मिला। (Auto-sync हर ~15 मिनट में नया चेक करता है!)</div>`}
       </div>
     `).join("");
     bindCardEvents(wrap);
@@ -731,7 +738,7 @@
 
   function renderKPIs() {
     const all = getAllCampaigns();
-    const live = all.filter((c) => c.status === "live");
+    const live = all.filter((c) => c.status === "live" && !window.ClipRadarPro?.isExhaustedOrEnded?.(c));
     const totalBudget = live.reduce((s, c) => s + Number(c.budget?.total || 0), 0);
     const totalRemaining = live.reduce((s, c) => s + Number(c.budget?.remaining || 0), 0);
     const fresh = live.filter((c) => Number(c.budget?.spentPct || 0) < 50).length;
@@ -886,11 +893,12 @@
       const spentPct = Number(c.budget?.spentPct || 0);
       const rem = Number(c.budget?.remaining || 0);
       const delta = Number(c.budget?.spentDelta || 0);
-      if (budgetFilter === "fresh" && !(c.status === "live" && spentPct < 50)) return false;
-      if (budgetFilter === "mid" && !(c.status === "live" && spentPct >= 50 && spentPct < 70)) return false;
+      const isOut = window.ClipRadarPro?.isExhaustedOrEnded ? window.ClipRadarPro.isExhaustedOrEnded(c) : c.status === "ended";
+      if (budgetFilter === "fresh" && !(c.status === "live" && !isOut && spentPct < 50)) return false;
+      if (budgetFilter === "mid" && !(c.status === "live" && !isOut && spentPct >= 50 && spentPct < 70)) return false;
       if (budgetFilter === "low" && !(c.status === "live" && spentPct >= 70)) return false;
-      if (budgetFilter === "burning" && !(c.status === "live" && delta > 0)) return false;
-      if (budgetFilter === "min2k" && !(c.status === "live" && rem >= 2000)) return false;
+      if (budgetFilter === "burning" && !(c.status === "live" && !isOut && delta > 0)) return false;
+      if (budgetFilter === "min2k" && !(c.status === "live" && !isOut && rem >= 2000)) return false;
 
       if (q) {
         const hay = [
@@ -907,6 +915,11 @@
     });
 
     list.sort((a, b) => {
+      // ALWAYS push ended / budget-exhausted campaigns below active live campaigns
+      const aOut = window.ClipRadarPro?.isExhaustedOrEnded?.(a) ? 1 : 0;
+      const bOut = window.ClipRadarPro?.isExhaustedOrEnded?.(b) ? 1 : 0;
+      if (aOut !== bOut) return aOut - bOut;
+
       if (sortBy === "opp_score") {
         const sa = window.ClipRadarPro ? window.ClipRadarPro.computeOpportunityScore(a).score : 0;
         const sb = window.ClipRadarPro ? window.ClipRadarPro.computeOpportunityScore(b).score : 0;
@@ -937,6 +950,8 @@
     const b = c.budget || {};
     const pct = Number(b.spentPct || 0);
     const isEnded = c.status === "ended";
+    const isBudgetOut = !isEnded && Boolean(window.ClipRadarPro?.isDeadCampaign?.(c));
+    const isInactive = isEnded || isBudgetOut;
     const payShort = c.cpm ? `$${c.cpm}/1K` : (c.dealType === "pool" ? "Pool Split" : "Per View");
 
     const thumbHtml = c.thumbnail
@@ -951,13 +966,13 @@
       }).join("");
 
     return `
-      <article class="card ${c.isNew ? "is-new" : ""} ${isEnded ? "is-ended" : ""}" data-id="${esc(c.id)}">
+      <article class="card ${c.isNew && !isInactive ? "is-new" : ""} ${isInactive ? "is-ended" : ""}" data-id="${esc(c.id)}">
         <div class="card-thumb-wrap">
           ${thumbHtml}
           <div class="card-thumb-overlay"></div>
           <div class="thumb-badges-top">
             <div class="badges-row">
-              ${isEnded ? `<span class="badge badge-ended">खत्म</span>` : `<span class="badge badge-live-dot">● LIVE</span>`}
+              ${isEnded ? `<span class="badge badge-ended">🏁 ENDED</span>` : isBudgetOut ? `<span class="badge badge-budget-out">💸 BUDGET KHATAM</span>` : `<span class="badge badge-live-dot">● LIVE</span>`}
               ${window.ClipRadarPro ? window.ClipRadarPro.scoreBadgeHtml(c) : ""}
               ${c.source === "clipfarm" ? `<span class="badge badge-hub-clipfarm">🟠 Clip Farm</span>` : c.source === "discover" ? `<span class="badge badge-hub-discover">🟣 ${esc(c.agency || "Discover")}</span>` : c.source === "reachclipping" ? `<span class="badge badge-hub-reach">🔵 Reach</span>` : `<span class="badge badge-manual">MANUAL</span>`}
               ${c.isNew ? `<span class="badge badge-new">नया</span>` : ""}
@@ -1071,16 +1086,49 @@
 
   function renderCampaigns() {
     const list = getFilteredCampaigns();
-    $("resultsCount").textContent = `${list.length} campaign${list.length === 1 ? "" : "s"} दिख रहे हैं`;
+    const activeList = list.filter((c) => !window.ClipRadarPro?.isExhaustedOrEnded?.(c));
+    const endedList = list.filter((c) => window.ClipRadarPro?.isExhaustedOrEnded?.(c));
+
+    const statusMode = $("filterStatus")?.value || "live";
     const grid = $("campaignGrid");
-    if (!list.length) {
+    const endedSec = $("endedCampaignsSection");
+    const endedGrid = $("endedCampaignGrid");
+    const endedCount = $("endedSectionCount");
+
+    if (statusMode === "ended") {
+      $("resultsCount").textContent = `${endedList.length} Ended / Budget Khatam campaign${endedList.length === 1 ? "" : "s"} दिख रहे हैं`;
+    } else {
+      const extraNote = endedList.length ? ` · (${endedList.length} Ended/Budget Khatam नीचे अलग section में)` : "";
+      $("resultsCount").textContent = `${activeList.length} active live campaign${activeList.length === 1 ? "" : "s"} दिख रहे हैं${extraNote}`;
+    }
+
+    if (!activeList.length && !endedList.length) {
       grid.innerHTML = "";
+      if (endedSec) endedSec.classList.add("hidden");
       $("emptyState").classList.remove("hidden");
       return;
     }
-    $("emptyState").classList.add("hidden");
-    grid.innerHTML = list.map(buildCardHtml).join("");
-    bindCardEvents(grid);
+
+    if (!activeList.length && statusMode !== "ended") {
+      grid.innerHTML = "";
+      $("emptyState").classList.remove("hidden");
+    } else {
+      $("emptyState").classList.add("hidden");
+      grid.innerHTML = activeList.map(buildCardHtml).join("");
+      bindCardEvents(grid);
+    }
+
+    if (endedSec && endedGrid) {
+      if (endedList.length > 0) {
+        endedSec.classList.remove("hidden");
+        if (endedCount) endedCount.textContent = String(endedList.length);
+        endedGrid.innerHTML = endedList.map(buildCardHtml).join("");
+        bindCardEvents(endedGrid);
+      } else {
+        endedSec.classList.add("hidden");
+        endedGrid.innerHTML = "";
+      }
+    }
   }
 
   function renderWatchlist() {
@@ -2347,6 +2395,10 @@
     });
 
     loadAiFormFromConfig();
+
+    $("btnToggleEndedSection")?.addEventListener("click", () => {
+      $("endedCampaignGrid")?.classList.toggle("hidden");
+    });
 
     // Settings actions
     $("btnReloadData").addEventListener("click", () => loadData(true));

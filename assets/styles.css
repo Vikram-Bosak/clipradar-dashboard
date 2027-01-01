@@ -1584,6 +1584,56 @@ select:focus, input:focus, textarea:focus { border-color: var(--blue); }
 
 .hidden { display: none !important; }
 
+/* Ended / Budget Khatam Separate Archive Section */
+.badge-budget-out {
+  background: rgba(239, 68, 68, 0.24);
+  color: #fecaca;
+  border: 1px solid rgba(239, 68, 68, 0.55);
+}
+.ended-archive-section {
+  margin-top: 28px;
+  padding: 18px;
+  border-radius: 16px;
+  border: 1px dashed rgba(239, 68, 68, 0.4);
+  background: rgba(239, 68, 68, 0.04);
+}
+.ended-archive-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.ended-archive-head h3 {
+  margin: 0;
+  color: #fca5a5;
+  font-size: 16px;
+}
+.ended-grid .card {
+  opacity: 0.72;
+  filter: saturate(0.6);
+}
+.ended-grid .card:hover {
+  opacity: 0.95;
+  filter: saturate(1);
+}
+.tl-group-ended {
+  border: 1px dashed rgba(239, 68, 68, 0.35);
+  background: rgba(239, 68, 68, 0.03);
+}
+.tl-group-ended .tl-head h3 {
+  color: #fca5a5;
+}
+[data-theme="light"] .badge-budget-out {
+  color: #991b1b;
+  background: rgba(239, 68, 68, 0.14);
+}
+[data-theme="light"] .ended-archive-head h3,
+[data-theme="light"] .tl-group-ended .tl-head h3 {
+  color: #b91c1c;
+}
+
 /* AI Rules Engine & Simple Hindi Guide */
 .ai-status-dot {
   display: inline-block;

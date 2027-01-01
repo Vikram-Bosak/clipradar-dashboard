@@ -102,12 +102,22 @@
     return `<span class="burn-eta ${cls}">⏳ Burn: ${rateTxt} · ${etaTxt} में खत्म</span>`;
   }
 
-  // Feature #3: Dead Campaign Detector
+  // Feature #3: Dead / Exhausted / Ended Campaign Detector
   function isDeadCampaign(c) {
+    if (!c) return false;
     if (c.status !== "live") return false;
     const b = c.budget || {};
-    if (Number(b.total || 0) <= 0) return false;
-    return Number(b.remaining || 0) < 100 || Number(b.spentPct || 0) >= 95;
+    const total = Number(b.total || 0);
+    const rem = Number(b.remaining || 0);
+    const spentPct = Number(b.spentPct || 0);
+    if (total <= 0) return false;
+    return rem < 150 || (spentPct >= 95 && rem < 500);
+  }
+
+  function isExhaustedOrEnded(c) {
+    if (!c) return false;
+    if (c.status === "ended") return true;
+    return isDeadCampaign(c);
   }
 
   // Feature #5: 30-Minute Submit Countdown Timer with Sound + Notification
@@ -393,6 +403,7 @@ function doPost(e) {
     scoreBadgeHtml,
     formatBurnEta,
     isDeadCampaign,
+    isExhaustedOrEnded,
     parseMinutesFromWindow,
     startSubmitTimer,
     stopSubmitTimer,
