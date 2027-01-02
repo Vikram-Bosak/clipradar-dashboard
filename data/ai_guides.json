@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2027-01-02T00:41:36Z",
+  "updatedAt": "2027-01-02T07:07:46Z",
   "model": "gemini-2.5-flash",
-  "count": 30,
+  "count": 37,
   "guides": {
     "cr:ee1897c4-4c17-42b8-b67e-fd3a7cc5ed40": {
       "hash": "781215872",
@@ -1142,6 +1142,271 @@
           "✅ Captions properly added हैं?",
           "✅ #Listable hashtag लगा दिया है?",
           "✅ Budget और remaining limit चेक कर ली है?"
+        ]
+      }
+    },
+    "cr:5776f8a8-d3f0-4dc8-81cd-161b5eaf218d": {
+      "hash": "2837116765",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-02T07:07:26Z",
+      "guide": {
+        "verdict": "CAREFUL",
+        "verdict_badge": "🟡 ध्यान से करें",
+        "verdict_reason": "CPM $2.50 अच्छा है और बजट थोड़ा बचा है, लेकिन Gaza/humanitarian टॉपिक पर content policies का खास ध्यान रखना होगा।",
+        "summary_hi": "यह campaign NGO के humanitarian operations (जैसे Gaza operations) के clips बनाने के लिए है। Payout $2.50 per 1K views है और कुल $3500 के बजट में से $1082.9 बाकी है।",
+        "editing_rules": [
+          "✂️ 9:16 vertical video बनाएं और video fast-paced रखें",
+          "✂️ Captions लगाना अनिवार्य है, bold और readable fonts इस्तेमाल करें",
+          "✂️ Brief के मुताबिक सही source assets का ही इस्तेमाल करें"
+        ],
+        "uploading_rules": [
+          "📤 Platforms: Facebook, Instagram, TikTok, और YouTube पर पोस्ट करें",
+          "📤 MVR (Minimum View Requirement): Brief में साफ़ नहीं है",
+          "📤 Submit Window: Brief में साफ़ नहीं है"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 Title catchy और English में रखें जो US audience को emotional appeal दे",
+          "sample_title": "Inside the humanitarian operations on the ground 🌍",
+          "description_tip": "Description clear रखें और relevant details जोड़ें",
+          "hashtags_line": "#FRANCE #humanitarian #aid",
+          "hook_idea": "🎣 पहले 2-3 सेकंड में कोई shocking ground reality या emotional question दिखाएं"
+        },
+        "avoid_risks": [
+          "⚠️ Child safety guidelines या graphic violence policies का उल्लंघन न करें",
+          "⚠️ Copyrighted unapproved footage इस्तेमाल करने से बचें",
+          "⚠️ Bot views या artificial engagement बिल्कुल न बढ़ाएं"
+        ],
+        "checklist_hi": [
+          "✅ Video 9:16 aspect ratio में है या नहीं check करें",
+          "✅ Required hashtag (#FRANCE) description में डाला है या नहीं",
+          "✅ Captions properly synced हैं या नहीं"
+        ]
+      }
+    },
+    "cr:d2faac69-c6a1-45e9-9c12-6e31055a700d": {
+      "hash": "3046955812",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-02T07:07:29Z",
+      "guide": {
+        "verdict": "JOIN",
+        "verdict_badge": "🔥 JOIN करें (Beginner CPM के लिए बढ़िया)",
+        "verdict_reason": "अच्छी remaining budget ($987) और सिर्फ 8 active clippers के साथ competition कम है, $1 CPM beginner के लिए सही है।",
+        "summary_hi": "यह 'DJMIAMI' के गाने 'Vive Bonito' का बीच, स्पैनिश कोट्स और लिरिक्स वीडियो कैंपेन है। इसमें आपको प्रति 1K views पर $1 मिलता है और अधिकतम payout $150 तक है।",
+        "editing_rules": [
+          "✂️ वीडियो का aspect ratio 9:16 रखें और sunset vibes, beach या travel lifestyle वाली क्लिप्स यूज़ करें।",
+          "✂️ स्क्रीन पर 'Vive bonito' टेक्स्ट और line-by-line lyrics ज़रूर दिखाएं।"
+        ],
+        "uploading_rules": [
+          "📤 Instagram और TikTok दोनों प्लेटफॉर्म्स पर पोस्ट कर सकते हैं।",
+          "📤 Captions लगाना अनिवार्य है, brief के अनुसार सही सबमिशन विंडो फॉलो करें।"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 Title हमेशा US audience को ध्यान में रखकर catchy और English में रखें जो 70 characters से ज़्यादा न हो।",
+          "sample_title": "Vive bonito beach sunset vibes 🌴🌅",
+          "description_tip": "Description में स्पैनिश कोट्स या buenos días vibe वाली बातें लिखें ताकि US audience connect कर सके।",
+          "hashtags_line": "#DJMIAMI",
+          "hook_idea": "🎣 वीडियो के पहले 2-3 सेकंड में सुंदर beach sunset और 'Vive bonito' text का strong hook दिखाएं।"
+        },
+        "avoid_risks": [
+          "⚠️ Brief में साफ़ नहीं है - पर copyright-free beach footage और official assets ही यूज़ करें।"
+        ],
+        "checklist_hi": [
+          "✅ क्या वीडियो 9:16 vertical format में है?",
+          "✅ क्या स्क्रीन पर 'Vive bonito' और captions दिख रहे हैं?",
+          "✅ क्या title में #DJMIAMI hashtag डाला गया है?"
+        ]
+      }
+    },
+    "cr:32ed6e76-8908-4c67-a3b4-bf4b1983ed4a": {
+      "hash": "145419604",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-02T07:07:31Z",
+      "guide": {
+        "verdict": "JOIN",
+        "verdict_badge": "🔥 JOIN करें (Beginner CPM के लिए बढ़िया)",
+        "verdict_reason": "अच्छਾ $1.50 CPM, $5,652+ बजट बाकी है और competition भी सिर्फ 72 clippers का है।",
+        "summary_hi": "यह Kitsch beauty brand और Friends of Normie podcast का campaign है। इसमें आपको rescue cats और Kitsch Kittens drop वाले podcast moments के clips बनाकर Instagram, TikTok और YouTube पर अपलोड करने हैं। Views के हिसाब से पैसे मिलते हैं।",
+        "editing_rules": [
+          "✂️ Video size हमेशा 9:16 vertical रखें.",
+          "✂️ Duration brief के हिसाब से रखें और Kitsch product/brand को साफ दिखाएं.",
+          "✂️ Captions लगाना जरूरी है ताकि US audience को आसानी से समझ आए।"
+        ],
+        "uploading_rules": [
+          "📤 Instagram, TikTok और YouTube तीनों platforms पर upload कर सकते हैं.",
+          "📤 MVR (Min Views Requirement): Brief में साफ़ नहीं है.",
+          "📤 Submit window और full rules join करने के बाद campaign page से चेक करें।"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 Title छोटा, catchy और US audience के लिए relatable होना चाहिए.",
+          "sample_title": "How this beauty brand is saving rescue cats 🐱",
+          "description_tip": "Description में clear context दें और Kitsch beauty brand के बारे में बताएं।",
+          "hashtags_line": "#ClipFarm #Kitsch #RescueCats #Podcast",
+          "hook_idea": "🎣 Video के पहले 2-3 सेकंड में cat rescue या surprising podcast moment दिखाएं ताकि viewer रुक जाए।"
+        },
+        "avoid_risks": [
+          "⚠️ Copyright footage या unapproved clips इस्तेमाल करने से बचें।",
+          "⚠️ Bot views या fake engagement बिल्कुल न बढ़ाएं वरना ban हो जाएंगे।",
+          "⚠️ Child safety guidelines का पूरा ध्यान रखें।"
+        ],
+        "checklist_hi": [
+          "✅ क्या video 9:16 aspect ratio में है?",
+          "✅ क्या Captions ठीक से लगे हैं?",
+          "✅ क्या required hashtag #ClipFarm डाला है?",
+          "✅ क्या Kitsch brand और rescue cat mission video में दिख रहा है?"
+        ]
+      }
+    },
+    "cr:508cacc7-530a-42f5-95b4-9b9c59488cbc": {
+      "hash": "2210354139",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-02T07:07:34Z",
+      "guide": {
+        "verdict": "JOIN",
+        "verdict_badge": "🔥 JOIN करें (Beginner CPM के लिए बढ़िया)",
+        "verdict_reason": "अच्छा CPM ($1), कम active clippers (2) और बचा हुआ budget ($891+) नए clippers के लिए इसे बढ़िया मौका बनाते हैं।",
+        "summary_hi": "यह Will Clarke के गाने 'Dance With Me' का music/dance edit कैंपेन है। इसमें आपको official assets या repo से 9:16 वीडियो बनाकर TikTok और Instagram पर पोस्ट करना है। आपको हर 1K views पर $1 का payout मिलेगा।",
+        "editing_rules": [
+          "✂️ वीडियो का aspect ratio 9:16 रखें और पहले 2 सेकंड में जबरदस्त Hook लगाएं।",
+          "✂️ Drop आते ही सबसे तगड़ा और high-energy वाला हिस्सा दिखाएं।"
+        ],
+        "uploading_rules": [
+          "📤 TikTok और Instagram दोनों platforms पर पोस्ट करें।",
+          "📤 Caption में @djwillclarke को ज़रूर tag करें।"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 Title हमेशा छोटा, आकर्षक और US audience के music vibe से जुड़ा होना चाहिए।",
+          "sample_title": "When the drop hits different 🔥 #Will",
+          "description_tip": "Captions लगाना अनिवार्य है, इसलिए auto-captions का इस्तेमाल करें जो साफ दिखें।",
+          "hashtags_line": "#Will #DanceWithMe #WillClarke #EDMTikTok",
+          "hook_idea": "🎣 पहले 2 सेकंड में गाने का सबसे तेज़ beat drop या crowd reaction दिखाएं ताकि audience scroll न करे।"
+        },
+        "avoid_risks": [
+          "⚠️ Brief में साफ़ नहीं है - पर copyright-free official assets ही इस्तेमाल करें और fake views/botting से बचें।"
+        ],
+        "checklist_hi": [
+          "✅ 9:16 vertical video size check कर लिया है?",
+          "✅ पहले 2 सेकंड में strong hook लगा है?",
+          "✅ @djwillclarke tag किया है और #Will hashtag लगाया है?",
+          "✅ Captions properly added हैं?"
+        ]
+      }
+    },
+    "cr:d5db90ee-b239-4e2f-8b01-ea432d25a563": {
+      "hash": "2358062174",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-02T07:07:37Z",
+      "guide": {
+        "verdict": "JOIN",
+        "verdict_badge": "🔥 JOIN करें (Beginner CPM के लिए बढ़िया)",
+        "verdict_reason": "अच्छा CPM ($1/1K views) और कम active clippers (7) हैं, इसलिए competition बहुत कम है।",
+        "summary_hi": "यह campaign Swizztech के गाने \"Vodka Only (Club Mix)\" के प्रमोशन के लिए है। इसमें आपको GTA VI, पार्टी, या क्लब वाले वीडियो पर यह गाना लगाकर Instagram और TikTok पर डालना है। हर 1000 views पर आपको $1 मिलेगा।",
+        "editing_rules": [
+          "✂️ वीडियो 9:16 vertical format में रखें और 21+ audience को ध्यान में रखकर एडिट करें।",
+          "✂️ गाने को शुरुआत में रखें और minimal commentary या बिना आवाز के सीधे गाने पर फोकस करें।",
+          "✂️ Official sound का ही इस्तेमाल करें और Captions ज़रूर लगाएं।"
+        ],
+        "uploading_rules": [
+          "📤 Instagram और TikTok दोनों platforms पर अपलोड कर सकते हैं।",
+          "📤 MVR (Minimum View Requirement) और submit window के लिए brief ध्यान से पढ़ें।",
+          "📤 Source assets और full rules campaign page से अनलॉक करके देखें।"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 Title छोटा और catchy रखें जो US/English audience को पार्टी या GTA vibe दे सके।",
+          "sample_title": "GTA VI Club Vibe with Vodka Only 🍸",
+          "description_tip": "Description में गाने और पार्टी का माहौल दिखाएं, साथ ही US audience के हिसाब से engaging text रखें।",
+          "hashtags_line": "#Swizztech #ClubMix #GTA6 #PartyVibes",
+          "hook_idea": "🎣 पहले 2-3 सेकंड में GTA VI का कोई धमाकेदार club scene या crazy party clip दिखाएं ताकि viewer रुक जाए।"
+        },
+        "avoid_risks": [
+          "⚠️ Unapproved footage या 21+ age rule के खिलाफ कंटेंट डालने से बचें।",
+          "⚠️ Copyright या bot views का इस्तेमाल न करें वरना payout reject हो सकता है।",
+          "⚠️ Brief में साफ़ नहीं है - कुछ नियम locked हैं, join करने के बाद पूरा brief पढ़ें।"
+        ],
+        "checklist_hi": [
+          "✅ Official sound select किया है या नहीं?",
+          "✅ 9:16 aspect ratio और captions लगे हैं या नहीं?",
+          "✅ Required hashtag (#Swizztech) डाला है या नहीं?",
+          "✅ First 2-3 sec hook strong है या नहीं?"
+        ]
+      }
+    },
+    "cr:18a8213e-7e3f-4d13-a532-2cead64c2ebd": {
+      "hash": "3831173519",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-02T07:07:40Z",
+      "guide": {
+        "verdict": "JOIN",
+        "verdict_badge": "🔥 JOIN करें (Beginner CPM के लिए बढ़िया)",
+        "verdict_reason": "बजट काफी बाकी है ($3240+), CPM $0.50 है और competition भी कम (सिर्फ 43 clippers) है!",
+        "summary_hi": "यह Skin.Club CS2 गेमिंग का campaign है। इसमें आपको Counter-Strike 2 के funny moments, insane plays या memes क्लिप करके US/English audience के लिए Instagram, TikTok और YouTube पर डालने हैं। इसमें payout per-view ($0.50 per 1K views) मिलता है।",
+        "editing_rules": [
+          "✂️ वीडियो का aspect ratio हमेशा 9:16 vertical रखें",
+          "✂️ Captions लगाना जरूरी है, साफ और readable फोंट इस्तेमाल करें",
+          "✂️ गेमिंग के मज़ेदार moments या insane plays को तेज़ी से एडिट करें"
+        ],
+        "uploading_rules": [
+          "📤 Instagram, TikTok और YouTube तीनों प्लेटफॉर्म्स पर अपलोड कर सकते हैं",
+          "📤 MVR (Minimum Views Requirement): Brief में साफ़ नहीं है",
+          "📤 Submit Window: Brief में साफ़ नहीं है"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 Title ऐसा बनाएं जो US के CS2 गेमर्स का ध्यान खींचे",
+          "sample_title": "Insane CS2 moment that broke my PC 🤯",
+          "description_tip": "Description में गेमिंग से जुड़ा छोटा औरंगेजिंग सवाल पूछें",
+          "hashtags_line": "#SkinClub #cs2 #counterstrike",
+          "hook_idea": "🎣 वीडियो के पहले 2-3 सेकंड में सबसे खतरनाक या फनी CS2 क्लिप दिखाएं ताकि लोग स्क्रॉल न करें"
+        },
+        "avoid_risks": [
+          "⚠️ Copyrighted या चोरी किया हुआ unapproved फुटेज इस्तेमाल न करें",
+          "⚠️ बोटिंग (fake views/bots) का इस्तेमाल बिल्कुल न करें वरना बैन हो जाएंगे",
+          "⚠️ Child safety guidelines का पूरा ध्यान रखें"
+        ],
+        "checklist_hi": [
+          "✅ क्या वीडियो 9:16 vertical format में है?",
+          "✅ क्या Captions ठीक से दिख रहे हैं?",
+          "✅ क्या #SkinClub hashtag लगाया है?"
+        ]
+      }
+    },
+    "cr:66e35ada-546a-4fb6-be9e-9974798c03f3": {
+      "hash": "3190681450",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-02T07:07:43Z",
+      "guide": {
+        "verdict": "JOIN",
+        "verdict_badge": "🔥 JOIN करें (Beginner CPM के लिए बढ़िया)",
+        "verdict_reason": "अच्छा $1/1K views का CPM है और अभी बजट भी काफी बचा हुआ है।",
+        "summary_hi": "यह Countdown NYE '26 न्यू ईयर इवेंट का कैंपेन है जिसमें आपको ऑफिशियल फुटेज को एडिट या रीपोस्ट करके US ऑडियंस के लिए TikTok और Instagram पर डालना है। इसमें आपको हर 1000 व्यूज पर $1 मिलेगा और मैक्सिमम payout $150 है।",
+        "editing_rules": [
+          "✂️ वीडियो का आस्पेक्ट रेशियो हमेशा 9:16 रखें और ऑफिशियल एसेट्स से ही क्लिप्स बनाएं।",
+          "✂️ ब्रीफ के अनुसार वीडियो पर कैप्शन्स (Captions) लगाना जरूरी है।"
+        ],
+        "uploading_rules": [
+          "📤 Instagram और TikTok दोनों प्लेटफॉर्म्स पर वीडियो अपलोड कर सकते हैं।",
+          "📤 @countdownnye को कैप्शन में टैग करना जरूरी है।",
+          "📤 US/English ऑडियंस को टारगेट करें ताकि सही व्यूज और CPM मिले।"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 टाइटल में US ऑडियंस के लिए न्यू ईयर का हाइप और एक्साइटमेंट दिखना चाहिए।",
+          "sample_title": "Countdown NYE 2026 is going to be insane! 🔥",
+          "description_tip": "ब्रीफ के अनुसार फन और इंगेजिंग कैप्शन लिखें जैसे 'oh we will so be there.'",
+          "hashtags_line": "#Countdown #NYE2026 #NewYear",
+          "hook_idea": "🎣 वीडियो के पहले 2-3 सेकंड में सबसे शानदार और एनर्जेटिक न्यू ईयर मोमेंट दिखाएं।"
+        },
+        "avoid_risks": [
+          "⚠️ Brief में साफ़ नहीं है - किसी भी तरह की अनअप्रूव्ड फुटेज या बॉट व्यूज का इस्तेमाल न करें वरना पेमेंट रुक सकती है।"
+        ],
+        "checklist_hi": [
+          "✅ 9:16 साइज चेक कर लें",
+          "✅ @countdownnye टैग लगा दिया है या नहीं देख लें",
+          "✅ #Countdown hashtag डालना न भूलें"
         ]
       }
     }
