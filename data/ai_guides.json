@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2027-01-02T07:07:46Z",
+  "updatedAt": "2027-01-02T14:27:15Z",
   "model": "gemini-2.5-flash",
-  "count": 37,
+  "count": 39,
   "guides": {
     "cr:ee1897c4-4c17-42b8-b67e-fd3a7cc5ed40": {
       "hash": "781215872",
@@ -1407,6 +1407,82 @@
           "✅ 9:16 साइज चेक कर लें",
           "✅ @countdownnye टैग लगा दिया है या नहीं देख लें",
           "✅ #Countdown hashtag डालना न भूलें"
+        ]
+      }
+    },
+    "cr:8cc23999-2d01-4003-b44d-3ccbdcfb989e": {
+      "hash": "29383441",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-02T14:26:58Z",
+      "guide": {
+        "verdict": "CAREFUL",
+        "verdict_badge": "🟡 ध्यान से करें",
+        "verdict_reason": "CPM $2 अच्छा है लेकिन budget काफी कम बचा है (only $310 remaining), इसलिए competition में view आना मुश्किल हो सकता है।",
+        "summary_hi": "यह Sparkle Photo Editor का campaign है जिसमें G7X look और AI Retake features दिखाने हैं। इसमें per_view deal है जहाँ $2 per 1K views मिलता है और payout max $800 तक जा सकता है।",
+        "editing_rules": [
+          "✂️ 9:16 vertical video बनाएं और Sparkle app के features (जैसे AI Retake और vintage photo restore) साफ दिखाएं।",
+          "✂️ Captions लगाना अनिवार्य है, इसलिए auto-captions जरूर यूज़ करें।"
+        ],
+        "uploading_rules": [
+          "📤 Instagram, TikTok और YouTube तीनों platforms पर upload कर सकते हैं.",
+          "📤 MVR (Minimum Views Required): Brief में साफ़ नहीं है।"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 Title ऐसा रखें जो US audience को curiosity दे और ऐप का main feature तुरंत बताए।",
+          "sample_title": "How to get the vintage G7X camera look instantly",
+          "description_tip": "Description में app features के बारे में बताएं और US audience को target करें।",
+          "hashtags_line": "#Sparkle #photoeditor #airetake #g7x",
+          "hook_idea": "🎣 वीडियो के शुरू के 2-3 सेकंड में unedited vs Sparkle AI Retake का फर्क दिखाएं।"
+        },
+        "avoid_risks": [
+          "⚠️ Copyrighted या unapproved footage इस्तेमाल न करें।",
+          "⚠️ Bot views या fake engagement से बचें वरना ban हो सकते हैं।"
+        ],
+        "checklist_hi": [
+          "✅ क्या video 9:16 format में है?",
+          "✅ क्या captions on हैं?",
+          "✅ क्या सही hashtag #Sparkle जोड़ा गया है?",
+          "✅ क्या US audience के हिसाब से hook स्ट्रॉन्ग है?"
+        ]
+      }
+    },
+    "cr:8b871c87-7a03-44be-9bcd-382f73ed34a7": {
+      "hash": "1628011783",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-02T14:27:12Z",
+      "guide": {
+        "verdict": "JOIN",
+        "verdict_badge": "🔥 JOIN करें (Beginner CPM के लिए बढ़िया)",
+        "verdict_reason": "$1 CPM और $3,736 से ज़्यादा budget बचा होने के कारण नए clippers के लिए यह अच्छा मौका है।",
+        "summary_hi": "यह Jordan Welch का clipping कैंपेन है जिसे ClipHaus मैनेज कर रहा है। इसमें आपको दिए गए source videos से Instagram Reels और TikTok के लिए 9:16 shorts बनाने हैं, और हर 1K views पर आपको $1 मिलेगा।",
+        "editing_rules": [
+          "✂️ वीडियो का aspect_ratio हमेशा 9:16 रखें",
+          "✂️ Captions लगाना ज़रूरी है, इसलिए clear English captions का इस्तेमाल करें",
+          "✂️ ऐसे edits बनाएं जो engaging हों और लोग पूरा देखें"
+        ],
+        "uploading_rules": [
+          "📤 सिर्फ Instagram Reels और TikTok पर ही upload करें",
+          "📤 MVR और submit window की पूरी जानकारी campaign brief में check करें",
+          "📤 US/English audience को target करें"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 Title हमेशा छोटा, catchy और US audience के हिसाब से रखें",
+          "sample_title": "How Jordan Welch makes $10k/month",
+          "description_tip": "Description में video का main point लिखें और viewers को engage करें",
+          "hashtags_line": "#JORDAN",
+          "hook_idea": "🎣 शुरुआत के 2-3 seconds में Jordan की कोई shocking success line या money reveal दिखाएं"
+        },
+        "avoid_risks": [
+          "⚠️ Brief में साफ़ नहीं है - copyright या unapproved footage के लिए campaign page के rules ध्यान से पढ़ें",
+          "⚠️ Botting या fake views बिल्कुल न करें वरना ban हो सकते हैं"
+        ],
+        "checklist_hi": [
+          "✅ 9:16 vertical video size check किया?",
+          "✅ English captions ठीक से लग गए हैं?",
+          "✅ #JORDAN hashtag add कर दिया है?",
+          "✅ Instagram या TikTok पर सही से upload हो गया है?"
         ]
       }
     }
