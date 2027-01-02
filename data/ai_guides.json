@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2027-01-01T19:03:05Z",
+  "updatedAt": "2027-01-02T00:41:36Z",
   "model": "gemini-2.5-flash",
-  "count": 22,
+  "count": 30,
   "guides": {
     "cr:ee1897c4-4c17-42b8-b67e-fd3a7cc5ed40": {
       "hash": "781215872",
@@ -836,6 +836,312 @@
           "✅ 9:16 vertical video size check kiya?",
           "✅ #Fundingpips hashtag add kiya?",
           "✅ Captions properly lagi hain?"
+        ]
+      }
+    },
+    "cr:8c8542f8-5c6c-4d80-bb9b-91519d597b3c": {
+      "hash": "1824724554",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-02T00:41:09Z",
+      "guide": {
+        "verdict": "JOIN",
+        "verdict_badge": "🔥 JOIN करें (Beginner CPM के लिए बढ़िया)",
+        "verdict_reason": "$2.50 CPM अच्छा है और budget अभी $4,221 बचा है, इसलिए नए clippers के लिए मौका है।",
+        "summary_hi": "यह Eneba गेमिंग स्टोर का per-view कैंपेन है। US audience को सस्ते गेम्स और gift cards खरीदने के लिए promote करना है और ne.ba/clip link शेयर करना है। Payout views के हिसाब से मिलेगा।",
+        "editing_rules": [
+          "✂️ Video हमेशा 9:16 vertical format में बनाएं।",
+          "✂️ Captions का इस्तेमाल ज़रूर करें ताकि US audience आसानी से समझ सके।"
+        ],
+        "uploading_rules": [
+          "📤 TikTok, Instagram Reels और YouTube Shorts तीनों platforms पर पोस्ट कर सकते हैं।",
+          "📤 MVR और submit window की डिटेल brief में साफ़ नहीं है, इसलिए campaign page चेक करें।"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 Title छोटा और आकर्षक रखें जिसमें gamer discount का ज़िक्र हो।",
+          "sample_title": "How to never pay full price for games 🎮🔥",
+          "description_tip": "Description में ne.ba/clip link और CLIP code ज़रूर mention करें।",
+          "hashtags_line": "#Eneba #Ad",
+          "hook_idea": "🎣 पहले 2-3 सेकंड में दिखाएं कि कोई महंगा गेम आधे दाम में कैसे मिल रहा है।"
+        },
+        "avoid_risks": [
+          "⚠️ Brief में साफ़ नहीं है (कॉपीराइट या अनapproved फुटेज से बचें और #Ad लगाना न भूलें)।"
+        ],
+        "checklist_hi": [
+          "✅ 9:16 aspect ratio check किया?",
+          "✅ #Eneba और #Ad hashtags डाले?",
+          "✅ Link (ne.ba/clip) और code CLIP add किया?"
+        ]
+      }
+    },
+    "cr:188c3e39-7850-4896-94df-e7a5be0cfec3": {
+      "hash": "3929365070",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-02T00:41:12Z",
+      "guide": {
+        "verdict": "JOIN",
+        "verdict_badge": "🔥 JOIN करें (Beginner CPM के लिए बढ़िया)",
+        "verdict_reason": "अच्छी remaining budget ($74K+) और $1 CPM मिलने के कारण यह नए clippers के लिए बढ़िया है।",
+        "summary_hi": "यह Boxabl official clipping campaign है जिसे Clip Farm मैनेज कर रहा है। इसमें आपको factory tours और home walkthroughs जैसी approved footage को 9:16 vertical shorts में एडिट करके US ऑडियंस के लिए डालना है। पेमेंट per_view ($1 per 1K views) मॉडल पर काम करती है।",
+        "editing_rules": [
+          "✂️ वीडियो का format हमेशा 9:16 vertical रखना है",
+          "✂️ Boxabl को हर क्लिप में main star दिखाना है",
+          "✂️ Captions लगाना जरूरी है",
+          "✂️ Kanye West की footage इस्तेमाल करना strictly prohibited है"
+        ],
+        "uploading_rules": [
+          "📤 इन platforms पर अपलोड कर सकते हैं: Instagram, TikTok, X, YouTube",
+          "📤 MVR (Min Views Requirement) और duration के लिए campaign brief चेक करें",
+          "📤 Audience requirement US/English target करें"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 Title catchy और US English audience के लिए relevant होना चाहिए",
+          "sample_title": "Inside Elon Musk's Tiny Prefab House",
+          "description_tip": "Caption engaging लिखें ताकि audience रुक कर पूरा वीडियो देखे",
+          "hashtags_line": "#ClipFarm #Boxabl #TinyHome",
+          "hook_idea": "🎣 पहले 2-3 सेकंड में घर का सबसे हैरान करने वाला हिस्सा दिखाएं ताकि hook मजबूत बने"
+        },
+        "avoid_risks": [
+          "⚠️ Kanye West की footage बिल्कुल इस्तेमाल न करें",
+          "⚠️ Unapproved footage या दूसरे creators की direct copy डालने से बचें"
+        ],
+        "checklist_hi": [
+          "✅ वीडियो 9:16 aspect ratio में है?",
+          "✅ Boxabl product/factory पर फोकस है?",
+          "✅ Captions ठीक से लगे हैं?",
+          "✅ #ClipFarm hashtag डाला गया है?"
+        ]
+      }
+    },
+    "cr:aa0b3e29-0080-42c8-9e0d-a1cce1d3a738": {
+      "hash": "351704445",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-02T00:41:15Z",
+      "guide": {
+        "verdict": "JOIN",
+        "verdict_badge": "🔥 JOIN करें (Beginner CPM के लिए बढ़िया)",
+        "verdict_reason": "अच्छा $2.40 CPM और अभी भी $13,966+ का budget बचा है, इसलिए नए clippers के लिए मौका है।",
+        "summary_hi": "यह SEGA के 'STRANGER THAN HEAVEN Minami Story Trailer' का clipping कैंपेन है। इसमें आपको पर-व्यू ($2.40 per 1K views) पैसा मिलता है और आप TikTok, Instagram, और YouTube पर 9:16 वीडियो पोस्ट कर सकते हैं।",
+        "editing_rules": [
+          "✂️ सोर्स ट्रेलर से सबसे exciting और dramatic हिस्से को 9:16 ratio में काटें।",
+          "✂️ वीडियो की duration brief के हिसाब से रखें और Captions जरूर लगाएं क्योंकि यह जरूरी है।"
+        ],
+        "uploading_rules": [
+          "📤 Instagram, TikTok, और YouTube Shorts तीनों प्लेटफॉर्म्स पर अपलोड कर सकते हैं।",
+          "📤 MVR और submit window की पूरी जानकारी के लिए join करने के बाद brief चेक करें।"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 Title में गेम का नाम और trailer का intriguing हिस्सा लिखें ताकि US audience क्लिक करे।",
+          "sample_title": "The darkest SEGA story yet... 😱 #SEGA",
+          "description_tip": "Description साफ-सुथरी रखें और US English audience को ध्यान में रखकर लिखें।",
+          "hashtags_line": "#SEGA",
+          "hook_idea": "🎣 शुरुआत के 2-3 सेकंड में सबसे चौंकाने वाला cinematic scene या dialogue दिखाएं।"
+        },
+        "avoid_risks": [
+          "⚠️ Brief में साफ़ नहीं है - पर copyright और unapproved footage से बचें, केवल official trailer assets इस्तेमाल करें।"
+        ],
+        "checklist_hi": [
+          "✅ क्या वीडियो 9:16 vertical format में है?",
+          "✅ क्या Captions ऑन हैं?",
+          "✅ क्या टाइटल में सही hashtags (#SEGA) जोड़े गए हैं?",
+          "✅ क्या official source assets का ही उपयोग किया गया है?"
+        ]
+      }
+    },
+    "cr:6e8cb2c6-7724-44a4-83da-66697acb20af": {
+      "hash": "4160838005",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-02T00:41:19Z",
+      "guide": {
+        "verdict": "CAREFUL",
+        "verdict_badge": "🟡 ध्यान से करें",
+        "verdict_reason": "बजट का 79.2% खत्म हो चुका है और सिर्फ $3,736 बचा है, इसलिए जल्दी काम करना होगा।",
+        "summary_hi": "यह Split-Screen UGC कंटेंट कैंपेन है जो US/English ऑडियंस को टारगेट करता है। इसमें आपको प्रति 1K views पर $1.50 से $3 तक का payout मिलता है और max payout $500 है।",
+        "editing_rules": [
+          "✂️ 9:16 vertical aspect ratio इस्तेमाल करें।",
+          "✂️ English captions लगाना ज़रूरी है।",
+          "✂️ Split-screen UGC फॉर्मेट का सही से पालन करें।"
+        ],
+        "uploading_rules": [
+          "📤 Instagram, TikTok, X और YouTube पर अपलोड कर सकते हैं।",
+          "📤 Tier 1 (US/English) ऑडियंस को टारगेट करें।",
+          "📤 Brief में साफ़ नहीं है कि submit window क्या है।"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 Title ऐसा रखें जो US ऑडियंस को तुरंत समझ आए और क्लिक करने पर मजबूर करे।",
+          "sample_title": "Wait for the split screen ending! 🤯",
+          "description_tip": "Engaging caption लिखें और viewers को comment करने के लिए बोलें।",
+          "hashtags_line": "#SplitScreen",
+          "hook_idea": "🎣 वीडियो के पहले 2-3 सेकंड में कुछ ऐसा दिखाएं कि यूजर स्क्रॉल न कर पाए।"
+        },
+        "avoid_risks": [
+          "⚠️ बजट बहुत कम बचा है, कैंपेन कभी भी बंद हो सकता है.",
+          "⚠️ Brief में साफ़ नहीं है कि unapproved footage या copyright पर क्या पेनल्टी है.",
+          "⚠️ दूसरे क्रिएटर्स की सबमिशन छुपी हुई हैं, इसलिए अपना ओरिजिनल काम रखें।"
+        ],
+        "checklist_hi": [
+          "✅ क्या वीडियो 9:16 ratio में है?",
+          "✅ क्या English captions और #SplitScreen लगा है?",
+          "✅ क्या US/English ऑडियंस को टारगेट किया है?"
+        ]
+      }
+    },
+    "cr:0e318545-21bd-4889-99f5-12de0e01aae0": {
+      "hash": "3419437723",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-02T00:41:22Z",
+      "guide": {
+        "verdict": "JOIN",
+        "verdict_badge": "🔥 JOIN करें (Beginner CPM के लिए बढ़िया)",
+        "verdict_reason": "इस कैंपेन का CPM $1.0 तक है और बजट लगभग पूरा बचा है, जो नए क्लिपर्स के लिए शानदार मौका है।",
+        "summary_hi": "यह fomo x ClipFarm का creator clipping कैंपेन है। इसमें आपको US/English ऑडियंस के लिए फाउंडर्स और ट्रेडर्स के पॉडकास्ट/इंटरव्यू की क्लिप्स बनाकर Instagram, TikTok और YouTube पर डालनी हैं। इसमें भुगतान पर-व्यू (per-view) मॉडल पर मिलता है।",
+        "editing_rules": [
+          "✂️ वीडियो का आस्पेक्ट रेशियो हमेशा 9:16 रखें",
+          "✂️ पॉडकास्ट के सबसे रोमांचक और वाइल्ड ट्रेड्स या कहानियों को काटें",
+          "✂️ कैप्शन्स (Captions) लगाना अनिवार्य है, टेक्स्ट साफ़ और बड़ा होना चाहिए",
+          "✂️ वीडियो की लंबाई brief के हिसाब से रखें"
+        ],
+        "uploading_rules": [
+          "📤 आप Instagram, TikTok और YouTube तीनों प्लेटफॉर्म्स पर वीडियो अपलोड कर सकते हैं",
+          "📤 इसके लिए कोई अलग डेडिकेटेड पेज बनाने की ज़रूरत नहीं है",
+          "📤 MVR (Minimum Views Required) की जानकारी Brief में साफ़ नहीं है",
+          "📤 सबमिट करने का समय और विंडो Brief में चेक करें"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 टाइटल ऐसा बनाएं जो US ऑडियंस की उत्सुकता बढ़ाए और max 70 characters का हो",
+          "sample_title": "He turned $1,000 into millions overnight 🤯",
+          "description_tip": "डिस्क्रिप्शन में वीडियो के टॉपिक से जुड़ा एक छोटा और आकर्षक कैप्शन लिखें",
+          "hashtags_line": "#fomoxClipFarm #podcast #trading #crypto #entrepreneur",
+          "hook_idea": "🎣 वीडियो के शुरूआती 2-3 सेकंड में सबसे चौंकाने वाला नंबर या स्टेटमेंट स्क्रीन पर दिखाएं"
+        },
+        "avoid_risks": [
+          "⚠️ बिना अप्रूव्ड सोर्स फुटेज या रैंडम वीडियो इस्तेमाल करने से बचें",
+          "⚠️ किसी भी तरह की बॉट व्यूइंग या फेक एंगेजमेंट का इस्तेमाल न करें",
+          "⚠️ चाइल्ड सेफ्टी और कॉपीराइट नियमों का पूरा ध्यान रखें"
+        ],
+        "checklist_hi": [
+          "✅ क्या वीडियो 9:16 फॉर्मेट में है?",
+          "✅ क्या कैप्शन्स ठीक से लग गए हैं?",
+          "✅ क्या टाइटल और #fomoxClipFarm हैशटैग लगा दिया है?",
+          "✅ क्या फुटेज अप्रूव्ड सोर्स से है?"
+        ]
+      }
+    },
+    "cr:72400b5a-845f-4120-8ddb-fa0ebd675f4e": {
+      "hash": "3377345510",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-02T00:41:25Z",
+      "guide": {
+        "verdict": "JOIN",
+        "verdict_badge": "🔥 JOIN करें (Beginner CPM के लिए बढ़िया)",
+        "verdict_reason": "यह campaign $1 CPM और US/English audience के लिए नया है, इसलिए beginners आसानी से views ला सकते हैं।",
+        "summary_hi": "यह SKARS Lyric Clipping Campaign है जहाँ आपको artist SKARS के गानों पर lyric edits बनाने हैं। इसमें प्रति 1000 views पर $1 payout मिलता है और budget अभी काफी बचा हुआ है।",
+        "editing_rules": [
+          "✂️ Video size हमेशा 9:16 vertical रखें ताकि Reels और TikTok पर सही दिखे।",
+          "✂️ Captions का इस्तेमाल करना ज़रूरी है ताकि US audience को lyrics आसानी से समझ आएँ।",
+          "✂️ गाने के सबसे catchyहिस्से को edit में इस्तेमाल करें।"
+        ],
+        "uploading_rules": [
+          "📤 Videos को Instagram Reels और TikTok दोनों platforms पर upload करें।",
+          "📤 MVR (Minimum Views Required) के लिए brief को campaign page पर join करके check करें।"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 Title छोटा और catchy रखें जो US viewers को song vibe से कनेक्ट करे।",
+          "sample_title": "This unreleased SKARS song hits different 😭🔥",
+          "description_tip": "Description में song का vibe लिखें और audience को engage करें।",
+          "hashtags_line": "#SKARS #lyricedit #newsong #vibes",
+          "hook_idea": "🎣 शुरुआत के 2-3 सेकंड में सबसे emotional या energetic lyric line दिखाएं।"
+        },
+        "avoid_risks": [
+          "⚠️ Brief में साफ़ नहीं है - copyright या unapproved footage के खास rules campaign page पर चेक करें।"
+        ],
+        "checklist_hi": [
+          "✅ क्या video 9:16 aspect ratio में है?",
+          "✅ क्या captions on हैं?",
+          "✅ क्या #SKARS hashtag लगाया है?"
+        ]
+      }
+    },
+    "cr:f460c271-fa15-4af4-8de3-4b13c448747d": {
+      "hash": "3772640076",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-02T00:41:30Z",
+      "guide": {
+        "verdict": "JOIN",
+        "verdict_badge": "🔥 JOIN करें (Beginner CPM के लिए बढ़िया)",
+        "verdict_reason": "यस कैंपेन का CPM $2.50 है और बजट अभी भी $2,371 बाकी है, जो नए क्लिपर्स के लिए बहुत अच्छा मौका है।",
+        "summary_hi": "यह 'Skel100x clips' का पर-व्यू कैंपेन है जिसमें आपको luxury lifestyle, tech और crypto पर fast-paced short-form वीडियो बनाने हैं। इसमें आपको हर 1K views पर $2.50 मिलेंगे और मैक्सिमम payout $250 तक है।",
+        "editing_rules": [
+          "✂️ पहले 1 सेकंड में ही एक दम strong hook और fast-paced editing रखें।",
+          "✂️ वीडियो 9:16 aspect ratio में बनाएं और पूरी वीडियो पर captions ज़रूर लगाएं।",
+          "✂️ Luxury lifestyle, supercars, jets, business, tech और crypto पर फोकस करें।"
+        ],
+        "uploading_rules": [
+          "📤 Instagram, TikTok, X और YouTube पर अपलोड करें।",
+          "📤 IG पर @skel100x और X पर @skel को टैग करना न भूलें।",
+          "📤 MVR और submit window की पूरी जानकारी brief में साफ़ नहीं है, campaign page चेक करें।"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 Title हमेशा US audience के लिए English में catchy और 70 कैरेक्टर से कम का रखें।",
+          "sample_title": "Inside the $100M Skel100x Luxury Lifestyle",
+          "description_tip": "Caption साफ और engagement बढ़ाने वाला लिखें ताकि US audience पूरी वीडियो देखे।",
+          "hashtags_line": "#Skel100x #luxury #tech #crypto",
+          "hook_idea": "🎣 पहले 2-3 सेकंड में कोई हैरान करने वाला luxury fact बोलें या दिखाएं ताकि दर्शक रुक जाए।"
+        },
+        "avoid_risks": [
+          "⚠️ बिना captions के वीडियो अपलोड न करें, यह reject हो सकता है।",
+          "⚠️ Unapproved footage या botting का इस्तेमाल बिल्कुल न करें।",
+          "⚠️ Copyright issues से बचने के लिए safe source assets का ही उपयोग करें।"
+        ],
+        "checklist_hi": [
+          "✅ वीडियो 9:16 vertical format में है?",
+          "✅ पहले 1 सेकंड में strong hook लगा है?",
+          "✅ Captions पूरी वीडियो पर on-screen हैं?",
+          "✅ सही handles (@skel100x / @skel) टैग किए हैं और #Skel100x hashtag लगा है?"
+        ]
+      }
+    },
+    "cr:0ac1cf8c-9b76-4ae4-843a-bc81b4797440": {
+      "hash": "1439011117",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "createdAt": "2027-01-02T00:41:36Z",
+      "guide": {
+        "verdict": "JOIN",
+        "verdict_badge": "🔥 JOIN करें (Beginner CPM के लिए बढ़िया)",
+        "verdict_reason": "यह kampaign beginner clippers के लिए अच्छा है क्योंकि इसमें $1 CPM और $14,465 का budget बाकी है।",
+        "summary_hi": "यह 'Listable Slideshows' campaign AI slideshows post करने से जुड़ा है। इसमें आपको US/English audience के लिए TikTok पर video बनानी है और हर 1000 views पर $1 payout मिलता है।",
+        "editing_rules": [
+          "✂️ 9:16 aspect ratio में video बनाएं और Captions जरूर लगाएं।",
+          "✂️ Slideshows fast-paced और engaging होनी चाहिए ताकि retention अच्छा मिले।"
+        ],
+        "uploading_rules": [
+          "📤 केवल TikTok platform पर ही video upload करें।",
+          "📤 Submit window और duration के लिए brief जरूर चेक करें।",
+          "📤 Audience requirement के लिए Content Rewards brief देखें।"
+        ],
+        "seo_rules": {
+          "title_tip": "🔎 Title catchy और US audience के हिसाब से curiosity पैदा करने वाला होना चाहिए।",
+          "sample_title": "Things you won't believe actually exist!",
+          "description_tip": "Description clear रखें और video के बारे में बताएं।",
+          "hashtags_line": "#Listable",
+          "hook_idea": "🎣 Video के शुरू के 2-3 सेकंड में सबसे अजीब या shocking slide दिखाएं ताकि viewer रुक जाए।"
+        },
+        "avoid_risks": [
+          "⚠️ Brief में साफ़ नहीं है (कॉपीराइट या अन्य रिस्क के लिए campaign rules अच्छे से पढ़ें)।",
+          "⚠️ Unapproved footage या botting का इस्तेमाल न करें।"
+        ],
+        "checklist_hi": [
+          "✅ TikTok पर video 9:16 format में है?",
+          "✅ Captions properly added हैं?",
+          "✅ #Listable hashtag लगा दिया है?",
+          "✅ Budget और remaining limit चेक कर ली है?"
         ]
       }
     }
